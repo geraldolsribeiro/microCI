@@ -1,19 +1,49 @@
 # 🎨 clang-format plugin
 
-## What it does
+## Overview
 
-Format C++ source files as part of a pipeline.
+The **microCI** `clang-format` plugin formats C++ source files as part of a pipeline.
+Use it to keep style consistent while preserving the same portable pipeline definition across environments.
 
-## Why it exists
+## Features
 
-Use `clang-format` to keep style consistent while preserving the same portable pipeline definition across environments.
+* **Glob-driven formatting** — formats files matched by `source` patterns in the workspace.
+* **Inline formatting** — `clang-format -i` rewrites files in place; errors are tolerated.
+
+## Setup and configuration
+
+Add a pipeline step in `.microCI.yml` and configure the `clang-format` plugin under `plugin`.
+
+### Specific configuration
+
+| Parameter |            Type | Required | Description                                                                    |
+|-----------|----------------:|---------:|--------------------------------------------------------------------------------|
+| `name`    |          string |      yes | Must be `clang-format`.                                                        |
+| `source`  | array of string |       no | Files/globs to be formatted (e.g. `src/*.cpp`, `test/*.cpp`, `include/*.hpp`). |
+
+### Configuration notes
+
+* Each source pattern is expanded with `compgen -G` before formatting.
+* Uses clang-format's `-i` flag (in-place rewrite).
+* Default image is `intmain/microci_cpp_compiler:latest`.
+* Configure the style with a `.clang-format` file in the workspace — see the `clang-format_config` page.
 
 ## Example
 
 ```yaml
 steps:
-  - name: "Format C++ sources"
+  - name: "Format C++ code with clang-format"
+    description: "Standardizes code formatting using rules"
     plugin:
       name: "clang-format"
-      sources: ["src", "include", "test"]
+      source:
+        - "src/*.cpp"
+        - "test/*.cpp"
+        - "include/*.hpp"
 ```
+
+## Notes
+
+* Files are rewritten in place; failures are printed as `clang-format error`.
+
+--8<-- "docs/snippets/common-fields.md"

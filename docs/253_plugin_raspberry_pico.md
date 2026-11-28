@@ -7,39 +7,37 @@ Use it when your pipeline needs the Pico SDK, CMake, the ARM cross-toolchain, an
 
 ## Features
 
-* **Pico SDK environment**: ships the Raspberry Pi Pico SDK for building Pico family projects.
-    * Use case: compile firmware without installing the SDK on the host.
-* **Cross-compilation toolchain**: includes the ARM toolchain required for Pico targets.
-    * Use case: build `.elf` and `.uf2` firmware artifacts.
-* **CMake-based builds**: supports standard Pico SDK CMake workflows.
-    * Use case: configure and build projects using `cmake -S . -B build`.
-* **picotool support**: provides `picotool` for post-build inspection and firmware handling.
-    * Use case: inspect generated binaries or prepare images for deployment.
+* **Pico SDK environment** — ships the Raspberry Pi Pico SDK. Use case: compile firmware without installing the SDK on the host.
+* **Cross-compilation toolchain** — ARM toolchain required for Pico targets. Use case: build `.elf` and `.uf2` firmware artifacts.
+* **CMake-based builds** — standard Pico SDK CMake workflows. Use case: `cmake -S . -B build`.
+* **picotool support** — provides `picotool` for post-build inspection and firmware handling. Use case: inspect generated binaries or prepare images for deployment.
 
-## Setup & Configuration
+## Setup and configuration
 
-To use the plugin, configure a step in `.microCI.yml` with:
-* `docker: "intmain/microci_raspberry_pico:latest"`
-* `plugin.name: "raspberry_pico"`
-* `plugin.board`: target board selector (`pico`, `pico_w`, `pico2`, `pico2_w`)
-* `plugin.bash`: shell commands executed inside the container
+Add a pipeline step in `.microCI.yml` and configure the `raspberry_pico` plugin under `plugin`.
 
-### Configuration reference
+### Specific configuration
 
-| Parameter | Required | Description |
-|---|---:|---|
-| `steps[].name` | yes | Human-readable step name shown in logs (for example, `Build Raspberry Pi Pico firmware`) |
-| `steps[].docker` | yes | Docker image that provides the Pico build environment |
-| `steps[].plugin.name` | yes | Must be `raspberry_pico` |
-| `steps[].plugin.board` | no | Target board variant (`pico`, `pico_w`, `pico2`, `pico2_w`) |
-| `steps[].plugin.bash` | yes | Shell script run by the step |
+| Parameter |   Type |    Required | Description                                                                                          |
+|-----------|-------:|------------:|------------------------------------------------------------------------------------------------------|
+| `name`    | string |         yes | Must be `raspberry_pico`.                                                                            |
+| `board`   | string |          no | Target board selector (`pico`, `pico_w`, `pico2`, `pico2_w`).                                        |
+| `bash`    | string | conditional | Shell script run by the step (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`      | string | conditional | Shell script run by the step (`/bin/sh`).                                                            |
 
-### Environment variables
+### Environment variables (in-container)
 
 | Variable | Value | Purpose |
 |---|---|---|
-| `PICO_SDK_PATH` | `/opt/pico-sdk` | Location of the Pico SDK |
-| `picotool_DIR` | `/opt/picotool` | Location of `picotool` |
+| `PICO_SDK_PATH` | `/opt/pico-sdk` | Location of the Pico SDK. |
+| `picotool_DIR` | `/opt/picotool` | Location of `picotool`. |
+| `PICO_BOARD` | board name | Set by the parser when `board` is valid. |
+
+### Configuration notes
+
+* The board name is validated against `pico`, `pico_w`, `pico2`, `pico2_w`; an invalid board triggers a debug warning (not an error).
+* The default image is `intmain/microci_raspberry_pico`; network defaults to `none`, `run_as` to `user`.
+* The `info` step requires `run_as: root`, `privileged: true` and a `volumes` mount of `/dev/bus/usb` — see the template `new/raspberry_pico.yml`.
 
 ## Example
 
@@ -56,7 +54,28 @@ steps:
         cmake --build build
 ```
 
+Board information (requires USB access):
+
+```yaml
+steps:
+  - name: "Pico board Information"
+    docker: "intmain/microci_raspberry_pico:latest"
+    only: info
+    run_as: root
+    privileged: true
+    volumes:
+      - source: /dev/bus/usb
+        destination: /dev/bus/usb
+        mode: rw
+    plugin:
+      name: raspberry_pico
+      bash: |
+        /opt/picotool/picotool info > info.txt
+```
+
 ## Notes
 
 * The image is intended for Raspberry Pi Pico family firmware projects based on RP2040 and RP2350 (`pico`, `pico_w`, `pico2`, `pico2_w`).
 * The same documentation is mirrored in `dockerfiles/raspberry_pico/README.md` for image-specific usage.
+
+--8<-- "docs/snippets/common-fields.md"

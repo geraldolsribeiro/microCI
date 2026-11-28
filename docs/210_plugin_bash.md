@@ -6,33 +6,65 @@
 
 </div>
 
-## What it does
+## Overview
 
-Run custom shell commands inside a Docker container.
+The **microCI** `bash` plugin runs custom shell commands inside a Docker container.
+Use it when a step needs shell commands and you want the execution environment to stay explicit and reproducible.
 
-## Why it exists
+## Features
 
-The `bash` plugin keeps pipeline logic portable. It lets you execute the same shell step in a controlled container instead of tying it to a specific runner or host setup.
+* **Reproducible execution** — the same shell step runs in a controlled container on local machines, CI servers, and deployment systems.
+* **Isolated environment** — toolchains and dependencies live in the container, not on the host.
+* **Portability** — no host-specific runner or setup is required.
 
-That means:
+## Setup and configuration
 
-- reproducible execution
-- isolated environments
-- fewer host dependencies
-- the same step on local machines, CI servers, and deployment systems
+Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plugin`.
 
-## When to use it
+### Specific configuration
 
-Use `bash` when a step needs shell commands, but you want the execution environment to stay explicit and reproducible.
+| Parameter |            Type |    Required | Description                                                                                                    |
+|-----------|----------------:|------------:|----------------------------------------------------------------------------------------------------------------|
+| `name`    |          string |         yes | Must be `bash`.                                                                                                |
+| `bash`    |          string | conditional | Commands executed with `/bin/bash`. Alternative `sh` (`/bin/sh`) instead of this key.                          |
+| `sh`      |          string | conditional | Commands executed with `/bin/sh`. Use when the image lacks `/bin/bash`. One of `bash` or `sh` must be present. |
+| `options` | array of string |          no | Extra options appended to the shell invocation (e.g. `-e`, `-x`). Any sequence of strings.                     |
+
+### Configuration notes
+
+* Use `sh` instead of `bash` for minimalist or `/bin/sh`-only images.
+* Blank lines and lines starting with `#` are ignored in the command script.
+* All commands run inside `/microci_workspace` after `cd` is applied.
 
 ## Example
 
 ```yaml
 steps:
   - name: "Run shell commands"
-    docker: "debian:stable-slim"
+    description: "Execute commands in a container."
     plugin:
       name: bash
       bash: |
         echo 'hello from microCI'
 ```
+
+With extra shell options:
+
+```yaml
+steps:
+  - name: "Run shell commands with options"
+    plugin:
+      name: bash
+      bash: |
+        echo 'hello from microCI'
+      options:
+        - "-e"
+        - "-x"
+```
+
+## Notes
+
+* `options` arguments are appended verbatim after the shell name and `-c` in the generated script.
+* `unsafe` (299) is the host-execution counterpart; see that page.
+
+--8<-- "docs/snippets/common-fields.md"
