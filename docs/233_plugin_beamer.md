@@ -16,10 +16,6 @@ Use it when slide generation should happen inside the same pipeline that produce
 
 Add a pipeline step in `.microCI.yml` and configure the `beamer` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter         |            Type | Required | Description                                                                |
@@ -77,3 +73,5 @@ steps:
 ## Notes
 
 * No extra plugin-specific container image (`pandoc/latex:latest`).
+
+--8<-- "docs/snippets/common-fields.md"

@@ -14,10 +14,6 @@ Use it when documentation, release notes, or publishing outputs need to be gener
 
 Add a pipeline step in `.microCI.yml` and configure the `pandoc` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter   |            Type | Required | Description                                                                    |
@@ -56,3 +52,5 @@ steps:
 ## Notes
 
 * Supports any pandoc-supported input format.
+
+--8<-- "docs/snippets/common-fields.md"

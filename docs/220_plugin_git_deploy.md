@@ -14,10 +14,6 @@ Use it when the deployment target should receive a clean snapshot of the latest 
 
 Add a pipeline step in `.microCI.yml` and configure the `git_deploy` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter   |   Type | Required | Description                                                                         |
@@ -50,3 +46,5 @@ steps:
 
 * Useful for static sites and release deployments.
 * Separates repository history from the deployed files.
+
+--8<-- "docs/snippets/common-fields.md"

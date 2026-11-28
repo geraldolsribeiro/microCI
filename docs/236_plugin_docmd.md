@@ -15,10 +15,6 @@ Use it when documentation should be extracted from the same portable pipeline as
 
 Add a pipeline step in `.microCI.yml` and configure the `docmd` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter     |                           Type | Required | Description                                                                                                                         |
@@ -57,3 +53,5 @@ steps:
 ## Notes
 
 * microCI's own documentation is generated with `intmain_docmd` from the source files below.
+
+--8<-- "docs/snippets/common-fields.md"

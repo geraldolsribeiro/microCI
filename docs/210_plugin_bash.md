@@ -21,10 +21,6 @@ Use it when a step needs shell commands and you want the execution environment t
 
 Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |            Type |    Required | Description                                                                                                    |
@@ -70,3 +66,5 @@ steps:
 
 * `options` arguments are appended verbatim after the shell name and `-c` in the generated script.
 * `unsafe` (299) is the host-execution counterpart; see that page.
+
+--8<-- "docs/snippets/common-fields.md"

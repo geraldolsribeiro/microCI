@@ -17,10 +17,6 @@ Use it when your pipeline needs GCC, Clang, CMake, Ninja, cppcheck, Doxygen, Pyt
 
 To use the image, configure a step in `.microCI.yml`:
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 `cpp_compiler` is an **image**, not a dedicated step plugin — it is referenced via `docker:` and consumed through the `cpp`/`clang-format`/`cppcheck`/`clang-tidy`/`flawfinder` steps.
@@ -59,3 +55,5 @@ steps:
 ## Notes
 
 * The same image is used by the static-analysis steps (see their pages).
+
+--8<-- "docs/snippets/common-fields.md"

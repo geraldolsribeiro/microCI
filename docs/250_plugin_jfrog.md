@@ -14,10 +14,6 @@ Use it when a pipeline needs to upload, download, or manage artifacts without le
 
 Add a pipeline step in `.microCI.yml` and configure the `jfrog` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type |    Required | Description                                                                               |
@@ -51,3 +47,5 @@ steps:
 ## Notes
 
 * `envs` must include `JFROG_ACCESS_TOKEN` and `JFROG_URL` (or reference them in `envs`).
+
+--8<-- "docs/snippets/common-fields.md"

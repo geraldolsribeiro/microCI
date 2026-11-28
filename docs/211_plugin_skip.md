@@ -14,10 +14,6 @@ Use it when a pipeline is defined in YAML but a step should not execute while ke
 
 Add a pipeline step in `.microCI.yml` and set `plugin.name` to `skip`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type | Required | Description     |
@@ -45,3 +41,5 @@ steps:
 
 * No parameters are required.
 * The pipeline continues with the next step.
+
+--8<-- "docs/snippets/common-fields.md"

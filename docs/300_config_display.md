@@ -20,3 +20,5 @@ To enable execution of graphical application inside the docker container you sho
       bash: |
         qtcreator
 ```
+
+--8<-- "docs/snippets/common-fields.md"

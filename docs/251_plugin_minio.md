@@ -14,10 +14,6 @@ Use it when build artifacts, logs, or generated files need to be stored outside 
 
 Add a pipeline step in `.microCI.yml` and configure the `minio` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type |    Required | Description                                                                               |
@@ -55,3 +51,5 @@ steps:
 ## Notes
 
 * `mc alias set` is applied inside the container before the commands run.
+
+--8<-- "docs/snippets/common-fields.md"

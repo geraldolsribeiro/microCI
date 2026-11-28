@@ -16,10 +16,6 @@ Use it when your pipeline needs the Pico SDK, CMake, the ARM cross-toolchain, an
 
 Add a pipeline step in `.microCI.yml` and configure the `raspberry_pico` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type |    Required | Description                                                                                          |
@@ -81,3 +77,5 @@ steps:
 
 * The image is intended for Raspberry Pi Pico family firmware projects based on RP2040 and RP2350 (`pico`, `pico_w`, `pico2`, `pico2_w`).
 * The same documentation is mirrored in `dockerfiles/raspberry_pico/README.md` for image-specific usage.
+
+--8<-- "docs/snippets/common-fields.md"

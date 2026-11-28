@@ -14,10 +14,6 @@ Use it to keep style consistent while preserving the same portable pipeline defi
 
 Add a pipeline step in `.microCI.yml` and configure the `clang-format` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |            Type | Required | Description                                                                    |
@@ -49,3 +45,5 @@ steps:
 ## Notes
 
 * Files are rewritten in place; failures are printed as `clang-format error`.
+
+--8<-- "docs/snippets/common-fields.md"

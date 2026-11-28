@@ -15,10 +15,6 @@ It is useful when you want a lightweight, explicit pipeline that compiles source
 
 Add a pipeline step in `.microCI.yml` and configure the `cpp` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type |    Required | Description                                                                          |
@@ -61,3 +57,5 @@ steps:
 * Use `gcc` for C sources and `g++` for C++ sources.
 * Use `clang-22` and `clang++-22` to validate against Clang.
 * For a full project build, combine `cpp` with your preferred build system inside `plugin.bash`.
+
+--8<-- "docs/snippets/common-fields.md"

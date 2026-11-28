@@ -14,10 +14,6 @@ Use it when documentation should be produced as part of the same portable pipeli
 
 Add a pipeline step in `.microCI.yml` and configure the `doxygen` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter         |   Type | Required | Description                           |
@@ -51,3 +47,5 @@ steps:
 ## Notes
 
 * The generated documentation lives in the configured `output_dir`.
+
+--8<-- "docs/snippets/common-fields.md"

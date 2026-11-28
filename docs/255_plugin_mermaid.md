@@ -14,10 +14,6 @@ Use it when diagrams should be rendered as part of the same portable workflow as
 
 Add a pipeline step in `.microCI.yml` and configure the `mermaid` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter       |            Type | Required | Description                                                                                                                         |
@@ -57,3 +53,5 @@ steps:
 ## Notes
 
 * Each input file is rendered separately.
+
+--8<-- "docs/snippets/common-fields.md"

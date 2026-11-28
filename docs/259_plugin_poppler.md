@@ -13,10 +13,6 @@ It is a **configuration-based step**, not a step plugin: see the example in `new
 
 Add a pipeline step in `.microCI.yml` using the `bash` plugin with a Poppler image.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration (bash step with Poppler)
 
 | Parameter |   Type |    Required | Description                                            |
@@ -46,3 +42,5 @@ steps:
 ## Notes
 
 * Outputs Land the JPEG files under the `docs/assets` folder (relative to workspace).
+
+--8<-- "docs/snippets/common-fields.md"

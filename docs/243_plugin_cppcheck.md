@@ -14,10 +14,6 @@ Use it to catch defects early while keeping the analysis step portable and repea
 
 Add a pipeline step in `.microCI.yml` and configure the `cppcheck` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter  |            Type | Required | Description                                                                                    |
@@ -59,3 +55,5 @@ steps:
 ## Notes
 
 * `std` controls the `--std=` flag in cppcheck.
+
+--8<-- "docs/snippets/common-fields.md"

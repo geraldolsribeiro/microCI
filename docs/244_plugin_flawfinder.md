@@ -14,10 +14,6 @@ Use it when you want a portable security scan that runs as one step in the same 
  
 Add a pipeline step in `.microCI.yml` and configure the `flawfinder` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |            Type | Required | Description                                                                |
@@ -47,3 +43,5 @@ steps:
 ## Notes
 
 * Report output is `auditing/flawfinder.html` inside the workspace.
+
+--8<-- "docs/snippets/common-fields.md"

@@ -20,10 +20,6 @@ Use it when a step needs shell commands on the host (e.g. for local access to ho
 
 Add a pipeline step in `.microCI.yml` and configure the `unsafe` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 (Note: `unsafe` rejects `docker`, `network`, `volumes`, `run_as`, `devices`, and `ssh` — the restricted set above does **not** apply.)
 
 ### Specific configuration
@@ -54,3 +50,5 @@ steps:
 ## Notes
 
 * Use `unsafe` only when host execution is genuinely required; use `bash` for containers.
+
+--8<-- "docs/snippets/common-fields.md"

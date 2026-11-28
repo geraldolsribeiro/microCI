@@ -14,10 +14,6 @@ Use it when VHDL sources need to be normalized as part of the same portable work
 
 Add a pipeline step in `.microCI.yml` and configure the `vhdl-format` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter   |            Type | Required | Description                                                                         |
@@ -49,3 +45,5 @@ steps:
 ## Notes
 
 * Formatting is in-place, via the Emacs config pipeline.
+
+--8<-- "docs/snippets/common-fields.md"

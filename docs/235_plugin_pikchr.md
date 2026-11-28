@@ -14,10 +14,6 @@ Use it when diagrams should be generated as part of the same reproducible pipeli
 
 Add a pipeline step in `.microCI.yml` and configure the `pikchr` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter       |            Type | Required | Description                                             |
@@ -50,3 +46,5 @@ steps:
 ## Notes
 
 * Diagrams are written next to their source files.
+
+--8<-- "docs/snippets/common-fields.md"

@@ -18,10 +18,6 @@ Generate the skeleton with:
 microCI --new clang-format_config > .clang-format
 ```
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 (Note: this template is not a step plugin — the step-level common fields do **not** apply to `.clang-format` itself. They only apply if the formatted workspace is processed by a `clang-format` step, see the [clang-format plugin](240_plugin_clang-format.md).)
 
 ### Specific configuration (.clang-format)
@@ -48,3 +44,5 @@ ColumnLimit: 120
 ## Notes
 
 * The file must be placed in the workspace root so `clang-format` picks it up.
+
+--8<-- "docs/snippets/common-fields.md"

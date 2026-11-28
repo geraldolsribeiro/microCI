@@ -14,10 +14,6 @@ Use it when content must be rendered from structured data as part of the same po
 
 Add a pipeline step in `.microCI.yml` and configure the `template` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |                                   Type | Required | Description           |
@@ -48,3 +44,5 @@ steps:
 ## Notes
 
 * The `--out` flag is not supported; output is written via `>` redirection.
+
+--8<-- "docs/snippets/common-fields.md"

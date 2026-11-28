@@ -16,10 +16,6 @@ Use it when JavaScript builds, checks, and packaging steps should stay inside th
 
 Add a pipeline step in `.microCI.yml` and configure the `npm` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type |    Required | Description                                                                               |
@@ -59,3 +55,5 @@ steps:
 ## Notes
 
 * See `index.md` for the list of plugins.
+
+--8<-- "docs/snippets/common-fields.md"

@@ -14,10 +14,6 @@ Use it when documentation should be part of the same portable pipeline as the co
 
 Add a pipeline step in `.microCI.yml` and configure the `mkdocs_material` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter |   Type | Required | Description                                                                                                                                                                 |
@@ -69,3 +65,5 @@ steps:
 ## Notes
 
 * Documentation source is `docs/` + `mkdocs.yml`; the generated site lives in `site/`.
+
+--8<-- "docs/snippets/common-fields.md"

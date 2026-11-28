@@ -14,10 +14,6 @@ Use it when a pipeline produces deployable output that should become the content
 
 Add a pipeline step in `.microCI.yml` and configure the `git_publish` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter      |   Type | Required | Description                                                                      |
@@ -56,3 +52,5 @@ steps:
 
 * Works well for generated sites and release artifacts.
 * Keeps publishing logic inside the same pipeline definition.
+
+--8<-- "docs/snippets/common-fields.md"

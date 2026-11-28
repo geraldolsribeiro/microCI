@@ -19,10 +19,6 @@ Generate the skeleton with:
 microCI --new mkdocs_material_config > mkdocs.yml
 ```
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 (Note: this template is not a step plugin — the step-level common fields do **not** apply to `mkdocs.yml` itself. They only apply if the generated site is built by a `mkdocs_material` step, see the [mkdocs_material plugin](230_plugin_mkdocs_material.md).)
 
 ### Specific configuration (mkdocs.yml)
@@ -81,3 +77,5 @@ plugins:
 
 * `pymdownx.snippets` enables the common-configuration snippet reused across plugin pages (`docs/snippets/common-fields.md`).
 * The `site_name` default is `Site name`; edit to match the project.
+
+--8<-- "docs/snippets/common-fields.md"

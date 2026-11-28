@@ -15,10 +15,6 @@ Use it when architecture diagrams belong in the same portable workflow as the re
 
 Add a pipeline step in `.microCI.yml` and configure the `plantuml` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter       |            Type | Required | Description                                                                  |
@@ -55,3 +51,5 @@ steps:
 ## Notes
 
 * Diagrams are written under `output_folder` in the workspace (`/microci_workspace/<output_folder>`).
+
+--8<-- "docs/snippets/common-fields.md"

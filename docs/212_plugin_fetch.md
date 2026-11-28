@@ -18,10 +18,6 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 
 Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter                  |    Type |    Required | Description                                                                                         |
@@ -80,3 +76,5 @@ steps:
 ## Notes
 
 * Items are fetched sequentially in the same container.
+
+--8<-- "docs/snippets/common-fields.md"

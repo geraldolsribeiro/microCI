@@ -14,10 +14,6 @@ Use it when AsciiDoc documentation needs to be built as part of the same portabl
 
 Add a pipeline step in `.microCI.yml` and configure the `asciidoc` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter         |            Type | Required | Description                                    |
@@ -66,3 +62,5 @@ steps:
 ## Notes
 
 * Related image: `dockerfiles/asciidoc/README.md`.
+
+--8<-- "docs/snippets/common-fields.md"

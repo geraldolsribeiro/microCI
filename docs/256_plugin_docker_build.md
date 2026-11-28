@@ -14,10 +14,6 @@ Use it when the pipeline should produce and tag a local image (optionally pushed
 
 Add a pipeline step in `.microCI.yml` and configure the `docker_build` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter    |   Type | Required | Description                                            |
@@ -56,3 +52,5 @@ steps:
 ## Notes
 
 * The built image is written on the local registry/docker.
+
+--8<-- "docs/snippets/common-fields.md"

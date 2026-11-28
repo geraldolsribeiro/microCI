@@ -15,10 +15,6 @@ Use it when you want code quality checks to travel with the same pipeline defini
 
 Add a pipeline step in `.microCI.yml` and configure the `clang-tidy` plugin under `plugin`.
 
-### Common configuration
-
---8<-- "docs/snippets/common-fields.md"
-
 ### Specific configuration
 
 | Parameter        |            Type | Required | Description                                                     |
@@ -63,3 +59,5 @@ steps:
 ## Notes
 
 * Report is written to `auditing/clang-tidy/clang-tidy.log` (date is logged at the top).
+
+--8<-- "docs/snippets/common-fields.md"
