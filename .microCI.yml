@@ -129,9 +129,9 @@ steps:
         mkdir -p site/
         cp github-pages/CNAME site/
         # README for https://github.com/geraldolsribeiro/microci.dev
-        cat docs/index.md | sed 's#<center>#<div align="center">#' | sed 's#</center>#</div>#' > site/README.md
+        cat docs/index.md | sed 's#<center>#<div align="center">#' | sed 's#</center>#</div>#' | sed 's#](160_ai_agent_skill.md)#](160_ai_agent_skill/)#' > site/README.md
         # README for https://github.com/geraldolsribeiro/microCI
-        cat docs/index.md | sed 's#](images/#](docs/images/#' > README.md
+        cat docs/index.md | sed 's#](images/#](docs/images/#' | sed 's#](160_ai_agent_skill.md)#](docs/160_ai_agent_skill.md)#' > README.md
 
   - name: "Build PDF documentation"
     description: "Build PDF documentation"

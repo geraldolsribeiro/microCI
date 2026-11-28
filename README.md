@@ -44,6 +44,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [git_deploy](220_plugin_git_deploy.md)
 * [git_publish](221_plugin_git_publish.md)
 * [mkdocs_material](230_plugin_mkdocs_material.md)
+* [mkdocs_material config](231_plugin_mkdocs_material_config.md)
 * [pandoc](232_plugin_pandoc.md)
 * [beamer](233_plugin_beamer.md)
 * [plantuml](234_plugin_plantuml.md)
@@ -52,6 +53,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [doxygen](237_plugin_doxygen.md)
 * [asciidoc](238_plugin_asciidoc.md)
 * [clang-format](240_plugin_clang-format.md)
+* [clang-format config](241_plugin_clang-format_config.md)
 * [cpp](241_plugin_cpp.md)
 * [clang-tidy](242_plugin_clang-tidy.md)
 * [cppcheck](243_plugin_cppcheck.md)
@@ -61,6 +63,12 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [npm](252_plugin_npm.md)
 * [raspberry_pico](253_plugin_raspberry_pico.md)
 * [cpp compiler image](254_plugin_cpp_compiler.md)
+* [mermaid](255_plugin_mermaid.md)
+* [docker_build](256_plugin_docker_build.md)
+* [vhdl-format](257_plugin_vhdl-format.md)
+* [template](258_plugin_template.md)
+* [poppler](259_plugin_poppler.md)
+* [unsafe](299_plugin_unsafe.md)
 
 
 microCI is built around a simple idea:
@@ -111,44 +119,7 @@ microCI | bash
 
 ## AI agent skill: `microci-pipeline`
 
-An optional [skill](../skills/microci-pipeline/SKILL.md) for AI coding assistants (Cline, Claude Code, Codex CLI, Cursor, Copilot, Windsurf, OpenCode, pi, etc.) that lets you edit pipelines in plain language:
-
-> *"add a step that builds the docs with mkdocs and publishes them to github pages"*
-
-The skill teaches the agent how to add/edit `.microCI.yml` steps safely (never guessing YAML keys, always validating with `microCI -T`), and it downloads these plugin documentation pages and the canonical step templates from the repository on demand — so they always match the latest release.
-
-### Install locally
-
-Point your assistant at the `skills/microci-pipeline` folder of a clone of the repository:
-
-**Manual install (any agent):** copy or symlink the skill folder into your agent's skills directory:
-
-```bash
-# Linux / macOS — example for Claude Code (user-level)
-git clone https://github.com/geraldolsribeiro/microCI ~/microCI
-mkdir -p ~/.claude/skills
-ln -s ~/microCI/skills/microci-pipeline ~/.claude/skills/microci-pipeline
-```
-
-```powershell
-# Windows — example for Claude Code (user-level)
-git clone https://github.com/geraldolsribeiro/microCI $HOME\microCI
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\microci-pipeline" `
-  -Target "$HOME\microCI\skills\microci-pipeline"
-```
-
-Other agents use the same idea with a different skills path, e.g. `~/.codex/skills/` (Codex CLI),
-`.cursor/rules/` or `.cline/skills/` in the project (project-level install works too — just copy
-the `skills/microci-pipeline` folder there).
-
-**First use:** the skill fetches the documentation cache automatically. To pre-warm it manually:
-
-```bash
-bash skills/microci-pipeline/scripts/sync.sh          # Linux / macOS
-powershell -ExecutionPolicy Bypass -File skills/microci-pipeline/scripts/sync.ps1   # Windows
-```
-
-Cache location: `~/.cache/microci-skill` (Linux/macOS) or `%LOCALAPPDATA%\microci-skill` (Windows).
+An optional skill for AI coding assistants — see [AI agent skill: `microci-pipeline`](docs/160_ai_agent_skill.md).
 
 ## Why it matters
 
