@@ -44,6 +44,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [git_deploy](220_plugin_git_deploy.md)
 * [git_publish](221_plugin_git_publish.md)
 * [mkdocs_material](230_plugin_mkdocs_material.md)
+* [mkdocs_material config](231_plugin_mkdocs_material_config.md)
 * [pandoc](232_plugin_pandoc.md)
 * [beamer](233_plugin_beamer.md)
 * [plantuml](234_plugin_plantuml.md)
@@ -52,6 +53,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [doxygen](237_plugin_doxygen.md)
 * [asciidoc](238_plugin_asciidoc.md)
 * [clang-format](240_plugin_clang-format.md)
+* [clang-format config](241_plugin_clang-format_config.md)
 * [cpp](241_plugin_cpp.md)
 * [clang-tidy](242_plugin_clang-tidy.md)
 * [cppcheck](243_plugin_cppcheck.md)
@@ -61,6 +63,12 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [npm](252_plugin_npm.md)
 * [raspberry_pico](253_plugin_raspberry_pico.md)
 * [cpp compiler image](254_plugin_cpp_compiler.md)
+* [mermaid](255_plugin_mermaid.md)
+* [docker_build](256_plugin_docker_build.md)
+* [vhdl-format](257_plugin_vhdl-format.md)
+* [template](258_plugin_template.md)
+* [poppler](259_plugin_poppler.md)
+* [unsafe](299_plugin_unsafe.md)
 
 
 microCI is built around a simple idea:

@@ -1,8 +1,9 @@
-# ⚙️ Common configuration
+## ⚙️ Common configuration
 
-All microCI steps share the same set of fields. These are **not plugin-specific**: they apply
-to every plugin and are documented once in the shared snippet
-(`snippets/common-fields.md`) so each plugin page stays focused on its own parameters.
+All microCI steps share the same set of common fields.
+These are **not plugin-specific**: they apply to every plugin and are
+documented once in the shared snippet (`snippets/common-fields.md`) so each
+plugin page stays focused on its own parameters.
 
 <div align="center" markdown="1">
 
@@ -52,10 +53,10 @@ The generated script is plain Bash: `microCI | bash`.
 Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in `.microCI.yml`.
 They live in environment files, referenced as `"${VAR}"`:
 
-| File | Format |
-|------|--------|
-| `$HOME/.microCI.env` | `VAR=VALUE` |
-| `.env` (project root) | `VAR=VALUE` |
+| File                      | Format       |
+|---------------------------|--------------|
+| `$HOME/.microCI.env`      | `VAR=VALUE`  |
+| `.env` (project root)     | `VAR=VALUE`  |
 | `.env.yml` (project root) | `VAR: VALUE` |
 
 ## `unsafe` plugin exception

@@ -1,19 +1,53 @@
 # 🔍 doxygen plugin
 
-## What it does
+## Overview
 
-Generate API documentation from source comments.
+The **microCI** `doxygen` plugin generates API documentation from source comments.
+Use it when documentation should be produced as part of the same portable pipeline that builds and checks the code.
 
-## Why it exists
+## Features
 
-Use `doxygen` when documentation should be produced as part of the same portable pipeline that builds and checks the code.
+* **Source-comment extraction** — doxygen reads source comments to produce the API documentation.
+* **Configurable output** — `output_dir` and `doxyfile` are configurable; the Doxyfile is generated/updated automatically when missing.
+
+## Setup and configuration
+
+Add a pipeline step in `.microCI.yml` and configure the `doxygen` plugin under `plugin`.
+
+### Common configuration
+
+--8<-- "docs/snippets/common-fields.md"
+
+### Specific configuration
+
+| Parameter         |   Type | Required | Description                           |
+|-------------------|-------:|---------:|---------------------------------------|
+| `name`            | string |      yes | Must be `doxygen`.                    |
+| `doxyfile`        | string |       no | Doxyfile path (default `./Doxyfile`). |
+| `output_dir`      | string |       no | Output directory (default `doxygen`). |
+| `html.header`     | string |       no | Optional HTML header file.            |
+| `html.footer`     | string |       no | Optional HTML footer file.            |
+| `html.stylesheet` | string |       no | Optional HTML stylesheet file.        |
+
+### Configuration notes
+
+* If the Doxyfile does not exist, one is generated with `doxygen -g` before the `doxygen -u` update.
+* The generated output path is `<OUTPUT_DIRECTORY>` inside the workspace; the `doxygen.log` file is trimmed of workspace prefix.
+* `html.header`, `html.footer` and `html.stylesheet` are stored in the data template. They are not wired into the generated script — review the parser (`DoxygenPluginStepParser.cpp`) before relying on them.
 
 ## Example
 
 ```yaml
 steps:
-  - name: "Generate API documentation"
+  - name: "Build documentation with doxygen"
+    description: "Build documentation with doxygen"
+    docker: "intmain/microci_doxygen"
     plugin:
-      name: "doxygen"
-      config: "Doxyfile"
+      name: doxygen
+      doxyfile: ./Doxyfile
+      output_dir: doxygen
 ```
+
+## Notes
+
+* The generated documentation lives in the configured `output_dir`.
