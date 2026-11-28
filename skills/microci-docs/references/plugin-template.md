@@ -34,15 +34,15 @@ Add a pipeline step in `.microCI.yml` and configure the `<plugin>` plugin under 
 
 ### Common configuration
 
-{{% include "snippets/common-fields.md" %}}
+--8<-- "docs/snippets/common-fields.md"
 
 ### Specific configuration
 
 | Parameter | Type | Required | Description |
 |---|---:|---:|---|
-| `steps[].name` | string | yes | Human-readable step name shown in logs. |
-| `steps[].plugin.name` | string | yes | Must be `<plugin>`. |
-| `steps[].plugin.<specific>` | <type> | no | <description> |
+| `name` | string | yes | Human-readable step name shown in logs. |
+| `name` | string | yes | Must be `<plugin>`. |
+| `plugin.<specific>` | <type> | no | <description> |
 
 ### Configuration notes
 

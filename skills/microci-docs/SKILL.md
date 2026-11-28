@@ -18,7 +18,7 @@ Skill for writing **microCI documentation** (`docs/`) and the **canonical step t
 2. **Common section is shared, not repeated per page.** Every plugin page includes the
    reusable common-configuration snippet:
    ```
-   {{% include "snippets/common-fields.md" %}}
+   --8<-- "docs/snippets/common-fields.md"
    ```
    Do NOT re-write the common fields inline in each plugin page. When the common set changes,
    edit the snippet (`docs/snippets/common-fields.md`) once and re-verify the plugin pages.
@@ -41,7 +41,7 @@ Skill for writing **microCI documentation** (`docs/`) and the **canonical step t
 ## Features / use cases
 ## Setup & configuration
 ### Enable the plugin                  # snippet include
-{{% include "snippets/common-fields.md" %}}
+--8<-- "docs/snippets/common-fields.md"
 ### Specific configuration             # plugin-only table (name/type/required/description)
 ### Configuration notes                # plugin-specific gotchas
 ## Example                              # runnable yaml block
