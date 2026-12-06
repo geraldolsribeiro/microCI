@@ -1,0 +1,11 @@
+steps:
+  - name: "Fetch doctest header-only library"
+    description: "The fastest feature-rich C++11/14/17/20/23 single-header testing framework"
+    plugin:
+      name: "fetch"
+      target: external/include
+      items:
+        - git_archive: https://github.com/doctest/doctest.git
+          files:
+            - doctest/doctest.h
+

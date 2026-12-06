@@ -272,8 +272,12 @@ tidy:
 #   - ../help/*.txt → ../include/help/<name>.hpp (Help text as C string)
 #   - ../sh/*.sh    → ../include/sh/<name>.hpp  (Shell scripts as C string)
 #
+
+../include/help/external.hpp: ../external/*.yml
+	$(MAKE) -C ../external/
+
 NEW_HPP=$(subst ../new/,../include/new/,$(addsuffix .hpp,$(basename $(wildcard ../new/*.*))))
-HELP_HPP=$(subst ../help/,../include/help/,$(addsuffix .hpp,$(basename $(wildcard ../help/*.txt))))
+HELP_HPP=$(subst ../help/,../include/help/,$(addsuffix .hpp,$(basename $(wildcard ../help/*.txt)))) ../include/help/external.hpp
 
 # ==============================================================================
 # Section 9: Build and Optimization Tools
