@@ -158,6 +158,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "n", "new",
       "N", "number",
       "O", "only",
+      "S", "stop",
       "T", "test-config",
       "U", "update-db",
       "u", "update",
@@ -187,6 +188,7 @@ Options:
   -u,--update              Update microCI to stable stream
   -D,--update-dev          Update microCI to development stream
   -X,--uninstall           Uninstall
+  -S,--stop                Stop docker containers
   -i,--input file.yml      Load the configuration from file.yml
   -H,--home alt_home_dir   Alternative home directory
   -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
@@ -640,6 +642,14 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
       std::cout << uninstallCmd();
       return 0;
     }
+    if (cmdl[{"-S", "--stop"}]) {
+      std::cout << "docker ps -q --filter 'name=^microci_' | xargs --no-run-if-empty docker stop" << std::endl;
+      return 0;
+    }
+    if (cmdl[{"-V", "--version"}]) {
+      std::cout << microci::version() << std::endl;
+      return 0;
+    }
 
     MicroCI uCI{};
 
@@ -675,12 +685,6 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
 
     loadMicroCIEnviromentVariables(uCI, envp);
     loadGitlabEnvironmentVariables(uCI, envp);
-
-    // Print version and exit
-    if (cmdl[{"-V", "--version"}]) {
-      std::cout << microci::version() << std::endl;
-      return 0;
-    }
 
     std::map<std::string, std::string> helps;
 #define MICROCI_HELP(NAME) \
