@@ -3,6 +3,10 @@ Fetch external options:
     C++ Argh! A minimalist argument handler
     https://github.com/adishavit/argh.git
 
+  -e,--external cpp-httplib
+    A C++ header-only HTTP/HTTPS server and client library
+    https://raw.githubusercontent.com/yhirose/cpp-httplib/refs/heads/master/httplib.h
+
   -e,--external doctest
     The fastest feature-rich C++11/14/17/20/23 single-header testing framework
     https://github.com/doctest/doctest.git

@@ -862,6 +862,7 @@ sudo rm -f /usr/bin/microCI
       MICROCI_TPL(true, "lyra",          ".microCI.yml", yml, lyra);
       MICROCI_TPL(true, "nlohmann_json", ".microCI.yml", yml, nlohmann_json);
       MICROCI_TPL(true, "spdlog",        ".microCI.yml", yml, spdlog);
+      MICROCI_TPL(true, "cpp-httplib",   ".microCI.yml", yml, cpp_httplib);
       // clang-format on
 #undef MICROCI_TPL
 

@@ -1,6 +1,6 @@
 steps:
   - name: "Fetch fmt header-only library"
-    description: "Retrieve build dependencies from external sources."
+    description: "A modern formatting library"
     plugin:
       name: "fetch"
       target: external/include
