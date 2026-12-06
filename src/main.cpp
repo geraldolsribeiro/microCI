@@ -136,14 +136,15 @@
 // #include "help/template.hpp"
 // #include "help/vhdl-format.hpp"
 
-// External
-#include "external/argh.hpp"
-#include "external/doctest.hpp"
-#include "external/fmt.hpp"
-#include "external/jwt-cpp.hpp"
-#include "external/lyra.hpp"
-#include "external/nlohmann_json.hpp"
-#include "external/spdlog.hpp"
+// This file include also:
+// external/argh.hpp
+// external/doctest.hpp
+// external/fmt.hpp
+// external/jwt-cpp.hpp
+// external/lyra.hpp
+// external/nlohmann_json.hpp
+// external/spdlog.hpp
+#include "help/external.hpp"
 
 // main class
 #include "MicroCI.hpp"
@@ -177,7 +178,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
 //
 // ----------------------------------------------------------------------
 auto help() -> std::string {
-  return R"(
+  std::string mainHelp = R"(
 Options:
   -h,--help                Print this help
   -V,--version             Print the microCI version
@@ -222,35 +223,11 @@ Options:
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
   -n,--new unsafe          Create a command line step in host
 
-Fetch external options
-  -e,--external argh
-    C++ Argh! A minimalist argument handler
-    https://github.com/adishavit/argh
-
-  -e,--external doctest
-    The fastest feature-rich C++11/14/17/20/23 single-header testing framework
-    https://github.com/doctest/doctest
-
-  -e,--external fmt
-    A modern formatting library
-    https://github.com/fmtlib/fmt
-
-  -e,--external jwt-cpp
-    A header only library for creating and validating json web tokens in c++
-    https://github.com/Thalhammer/jwt-cpp
-
-  -e,--external lyra
-    A simple to use, composable, command line parser for C++ 11 and beyond
-    https://github.com/bfgroup/Lyra
-
-  -e,--external nlohmann_json
-    JSON for Modern C++
-    https://github.com/nlohmann/json
-
-  -e,--external spdlog
-    Fast C++ logging library.
-    https://github.com/gabime/spdlog
 )";
+
+  std::string externalHelp(reinterpret_cast<const char *>(external_help_txt), external_help_txt_len);
+
+  return mainHelp + externalHelp;
 }
 
 struct TemplateFile {
@@ -730,7 +707,10 @@ sudo rm -f /usr/bin/microCI
       if (pluginName.empty()) {
         std::cout << microci::banner() << help() << std::endl;
       } else {
-        if (helps.count(pluginName) == 0) {
+        if (pluginName == "external") {  // special case, external is not a plugin
+          std::string externalHelp(reinterpret_cast<const char *>(external_help_txt), external_help_txt_len);
+          std::cout << externalHelp << std::endl;
+        } else if (helps.count(pluginName) == 0) {
           std::cout << "Use microCI --help <pluginName>" << std::endl;
           for (const auto &[name, _] : helps) {
             std::cout << "microCI --help " << name << std::endl;

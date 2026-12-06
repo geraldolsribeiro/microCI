@@ -1,6 +1,6 @@
 steps:
   - name: "Fetch lyra header-only library"
-    description: "Retrieve build dependencies from external sources."
+    description: "A simple to use, composable, command line parser for C++ 11 and beyond"
     plugin:
       name: "fetch"
       target: external/include
