@@ -109,9 +109,10 @@
 #include "help/cpp.hpp"
 #include "help/unsafe.hpp"
 // #include "help/clang-format_config.hpp"
+#include "help/asciidoc.hpp"
 #include "help/clang-tidy.hpp"
 #include "help/cppcheck.hpp"
-// #include "help/docker_build.hpp"
+#include "help/docker_build.hpp"
 #include "help/docmd.hpp"
 #include "help/doxygen.hpp"
 #include "help/fetch.hpp"
@@ -120,21 +121,20 @@
 #include "help/git_publish.hpp"
 // #include "help/gitlab-ci.hpp"
 #include "help/jfrog.hpp"
-// #include "help/mermaid.hpp"
+#include "help/mermaid.hpp"
 #include "help/minio.hpp"
 #include "help/mkdocs_material.hpp"
-// #include "help/mkdocs_material_config.hpp"
+#include "help/mkdocs_material_config.hpp"
 // #include "help/mkdocs_material_index.hpp"
-#include "help/asciidoc.hpp"
 #include "help/npm.hpp"
 #include "help/pandoc.hpp"
 #include "help/pikchr.hpp"
 #include "help/plantuml.hpp"
+#include "help/poppler.hpp"
 #include "help/raspberry_pico.hpp"
-// #include "help/poppler.hpp"
 #include "help/skip.hpp"
-// #include "help/template.hpp"
-// #include "help/vhdl-format.hpp"
+#include "help/template.hpp"
+#include "help/vhdl-format.hpp"
 
 // External libraries fetch help
 #include "help/external.hpp"
@@ -690,34 +690,37 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
 #define MICROCI_HELP(NAME) \
   helps.insert(            \
       make_pair(#NAME, std::string(reinterpret_cast<const char *>(___help_##NAME##_txt), ___help_##NAME##_txt_len)));
+    MICROCI_HELP(asciidoc);
     MICROCI_HELP(bash);
     MICROCI_HELP(beamer)
-    MICROCI_HELP(cpp)
     MICROCI_HELP(clang_format);
+    // MICROCI_HELP(clang_format_config);
     MICROCI_HELP(clang_tidy);
+    MICROCI_HELP(cpp)
     MICROCI_HELP(cppcheck);
-    // MICROCI_HELP(docker_build);
+    MICROCI_HELP(docker_build);
     MICROCI_HELP(docmd);
     MICROCI_HELP(doxygen);
     MICROCI_HELP(fetch);
     MICROCI_HELP(flawfinder);
     MICROCI_HELP(git_deploy);
+    // MICROCI_HELP(gitlab_ci);
     MICROCI_HELP(git_publish);
     MICROCI_HELP(jfrog);
-    // MICROCI_HELP(mermaid);
+    MICROCI_HELP(mermaid);
     MICROCI_HELP(minio);
     MICROCI_HELP(mkdocs_material);
-    MICROCI_HELP(mkdocs_material);
-    MICROCI_HELP(mkdocs_material);
+    MICROCI_HELP(mkdocs_material_config);
+    // MICROCI_HELP(mkdocs_material_index);
     MICROCI_HELP(npm);
-    MICROCI_HELP(asciidoc);
     MICROCI_HELP(pandoc);
     MICROCI_HELP(pikchr);
     MICROCI_HELP(plantuml);
-    MICROCI_HELP(skip);
+    MICROCI_HELP(poppler);
     MICROCI_HELP(raspberry_pico);
-    // MICROCI_HELP(template);
-    // MICROCI_HELP(vhdl_format);
+    MICROCI_HELP(skip);
+    MICROCI_HELP(template);
+    MICROCI_HELP(vhdl_format);
 #undef MICROCI_HELP
 
     // Print help and exit
