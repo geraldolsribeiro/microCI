@@ -553,6 +553,60 @@ void customTerminateHandler() {
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
+auto updateCmd() -> std::string {
+  return R"(
+echo "🚀 Updating to the latest stable release..."
+set -euo pipefail
+tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
+trap 'sudo rm -f "$tmp"' EXIT
+if sudo curl -fsSL \
+  https://github.com/geraldolsribeiro/microci/releases/latest/download/microCI \
+  --retry 3 --connect-timeout 15 --max-time 300 \
+  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
+  trap - EXIT
+  microCI --version
+else
+  echo "❌ Update failed; the existing microCI binary was preserved." >&2
+  exit 1
+fi
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+auto updateDevCmd() -> std::string {
+  return R"(
+echo "🚧 Updating to the development stream..."
+set -euo pipefail
+tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
+trap 'sudo rm -f "$tmp"' EXIT
+if sudo curl -fsSL \
+  https://github.com/geraldolsribeiro/microci/releases/download/latest/microCI \
+  --retry 3 --connect-timeout 15 --max-time 300 \
+  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
+  trap - EXIT
+  microCI --version
+else
+  echo "❌ Update failed; the existing microCI binary was preserved." >&2
+  exit 1
+fi
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+auto uninstallCmd() -> std::string {
+  return R"(
+echo "🔥 Removing microCI..."
+sudo rm -f /usr/bin/microCI
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
 auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
   //{{{
 
@@ -581,48 +635,15 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     }
 
     if (cmdl[{"-u", "--update"}]) {
-      std::cout << R"(
-echo "🚀 Updating to the latest stable release..."
-set -euo pipefail
-tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
-trap 'sudo rm -f "$tmp"' EXIT
-if sudo curl -fsSL \
-  https://github.com/geraldolsribeiro/microci/releases/latest/download/microCI \
-  --retry 3 --connect-timeout 15 --max-time 300 \
-  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
-  trap - EXIT
-  microCI --version
-else
-  echo "❌ Update failed; the existing microCI binary was preserved." >&2
-  exit 1
-fi
-)";
+      std::cout << updateCmd() << std::endl;
       return 0;
     }
     if (cmdl[{"-D", "--update-dev"}]) {
-      std::cout << R"(
-echo "🚧 Updating to the development stream..."
-set -euo pipefail
-tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
-trap 'sudo rm -f "$tmp"' EXIT
-if sudo curl -fsSL \
-  https://github.com/geraldolsribeiro/microci/releases/download/latest/microCI \
-  --retry 3 --connect-timeout 15 --max-time 300 \
-  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
-  trap - EXIT
-  microCI --version
-else
-  echo "❌ Update failed; the existing microCI binary was preserved." >&2
-  exit 1
-fi
-)";
+      std::cout << updateDevCmd() << std::endl;
       return 0;
     }
     if (cmdl[{"-X", "--uninstall"}]) {
-      std::cout << R"(
-echo "🔥 Removing microCI..."
-sudo rm -f /usr/bin/microCI
-)";
+      std::cout << uninstallCmd();
       return 0;
     }
 
@@ -786,7 +807,15 @@ sudo rm -f /usr/bin/microCI
 
     // Create or update the configuration file
     auto newType = std::string{};
-    if ((cmdl({"-n", "--new"}) >> newType)) {
+    if ((cmdl({"-n", "--new"}) >> newType) or cmdl[{"-n", "--new"}]) {
+      if (newType.empty()) {
+        std::cout << "Use one of following options: " << std::endl;
+        for (const auto &pluginName : uCI.PluginNames()) {
+          std::cout << "    microCI --new " << pluginName << std::endl;
+        }
+        return 0;
+      }
+
       std::multimap<TemplateType, TemplateFile> templates;
 
 #define MICROCI_TPL(APPEND_IF_EXISTS, TYPE, FILE_NAME, FILE_EXTENSION, INCLUDE_VAR_NAME)         \
