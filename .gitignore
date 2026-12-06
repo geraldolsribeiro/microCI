@@ -42,3 +42,4 @@ test/runtime/cpp_01/prog_cpp_gcc
 test/runtime/runtime-junit.xml
 test/snapshot_cmd_new/snapshot-cmd-new-junit.xml
 test/snapshot_create_script/snapshot-create-script-junit.xml
+ansi/test
