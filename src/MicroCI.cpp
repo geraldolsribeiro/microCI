@@ -86,9 +86,28 @@ auto MicroCI::List(const std::string &fileName) const -> std::string {
     if (CI["steps"].IsSequence()) {
       std::size_t number = 1;
       for (auto step : CI["steps"]) {
-        auto name = step["name"].as<std::string>();
-        auto hhh  = std::hash<std::string>{}(name) & 0xffff;
-        ret += std::format("{:>2} {:04x} {}\n", number++, hhh, name);
+        auto name   = step["name"].as<std::string>();
+        auto plugin = step["plugin"]["name"].as<std::string>();
+        auto hhh    = std::hash<std::string>{}(name) & 0xffff;
+        std::string decorator{};
+
+        if (step["only"]) {
+          decorator = "[ONLY]";
+        }
+        if (plugin == "skip") {
+          decorator = "[SKIP]";
+        }
+        if (plugin == "unsafe") {
+          decorator = "[UNSAFE]";
+        }
+
+        if (decorator.empty()) {
+          ret +=
+              std::format("\033[32m{:>2} \033[36m{:04x} \033[32m{} \033[33m{}\033[0m\n", number++, hhh, name, plugin);
+        } else {
+          ret += std::format("\033[32m{:>2} \033[36m{:04x} \033[7;32m{}\033[0m \033[32m{} \033[33m{}\033[0m\n",
+                             number++, hhh, decorator, name, plugin);
+        }
       }
     }
   } catch (const YAML::BadFile &e) {
