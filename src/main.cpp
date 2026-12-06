@@ -803,9 +803,9 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     auto newType = std::string{};
     if ((cmdl({"-n", "--new"}) >> newType) or cmdl[{"-n", "--new"}]) {
       if (newType.empty()) {
-        std::cout << "Use one of following options: " << std::endl;
+        std::cout << "Use one of the following options: " << std::endl;
         for (const auto &pluginName : uCI.PluginNames()) {
-          std::cout << "    microCI --new " << pluginName << std::endl;
+          std::cout << std::format("    microCI --new {:20} microCI --help {}", pluginName, pluginName) << std::endl;
         }
         return 0;
       }
