@@ -136,14 +136,7 @@
 // #include "help/template.hpp"
 // #include "help/vhdl-format.hpp"
 
-// This file include also:
-// external/argh.hpp
-// external/doctest.hpp
-// external/fmt.hpp
-// external/jwt-cpp.hpp
-// external/lyra.hpp
-// external/nlohmann_json.hpp
-// external/spdlog.hpp
+// External libraries fetch help
 #include "help/external.hpp"
 
 // main class
@@ -181,6 +174,7 @@ auto help() -> std::string {
   std::string mainHelp = R"(
 Options:
   -h,--help                Print this help
+  -h,--help plugin_name    Print plugin usage
   -V,--version             Print the microCI version
   -T,--test-config         Configuration test
   -A,--activity-diagram    Generate activity diagram
@@ -196,37 +190,37 @@ Options:
   -i,--input file.yml      Load the configuration from file.yml
   -H,--home alt_home_dir   Alternative home directory
   -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
-  -n,--new skip            Create a placeholder step
-  -n,--new bash            Create a command line step
-  -n,--new cpp             Create a C++ command line build step
-  -n,--new docmd           Create a documentation step
+  -n,--new                 Print commands to create step
   -n,--new asciidoc        Create a documentation step
-  -n,--new mkdocs_material Create a documentation step
-  -n,--new doxygen         Create a documentation step
-  -n,--new pandoc          Create a document conversion step
-  -n,--new git_publish     Create a publish step
-  -n,--new git_deploy      Create a production deploy step
-  -n,--new plantuml        Create a diagram generation step
-  -n,--new pikchr          Create a diagram generation step
-  -n,--new mermaid         Create a diagram generation step
-  -n,--new clang-format    Create a code format step
-  -n,--new vhdl-format     Create a code format step
+  -n,--new bash            Create a command line step
   -n,--new beamer          Create a PDF presentation step
-  -n,--new fetch           Create a download external artfact step
-  -n,--new minio           Create a upload/download artifact step
-  -n,--new jfrog           Create a upload/download artifact step
-  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new clang-format    Create a code format step
   -n,--new clang-tidy      Create a C++ SAST step
-  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new cpp             Create a C++ command line build step
   -n,--new docker_build    Create a local docker build step
-  -n,--new template        Create a template step
+  -n,--new docmd           Create a documentation step
+  -n,--new doxygen         Create a documentation step
+  -n,--new fetch           Create a download external artfact step
+  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new git_deploy      Create a production deploy step
+  -n,--new git_publish     Create a publish step
+  -n,--new jfrog           Create a upload/download artifact step
+  -n,--new mermaid         Create a diagram generation step
+  -n,--new minio           Create a upload/download artifact step
+  -n,--new mkdocs_material Create a documentation step
+  -n,--new pandoc          Create a document conversion step
+  -n,--new pikchr          Create a diagram generation step
+  -n,--new plantuml        Create a diagram generation step
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new skip            Create a placeholder step
+  -n,--new template        Create a template step
   -n,--new unsafe          Create a command line step in host
+  -n,--new vhdl-format     Create a code format step
 
 )";
 
   std::string externalHelp(reinterpret_cast<const char *>(external_help_txt), external_help_txt_len);
-
   return mainHelp + externalHelp;
 }
 
@@ -553,6 +547,60 @@ void customTerminateHandler() {
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
+auto updateCmd() -> std::string {
+  return R"(
+echo "🚀 Updating to the latest stable release..."
+set -euo pipefail
+tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
+trap 'sudo rm -f "$tmp"' EXIT
+if sudo curl -fsSL \
+  https://github.com/geraldolsribeiro/microci/releases/latest/download/microCI \
+  --retry 3 --connect-timeout 15 --max-time 300 \
+  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
+  trap - EXIT
+  microCI --version
+else
+  echo "❌ Update failed; the existing microCI binary was preserved." >&2
+  exit 1
+fi
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+auto updateDevCmd() -> std::string {
+  return R"(
+echo "🚧 Updating to the development stream..."
+set -euo pipefail
+tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
+trap 'sudo rm -f "$tmp"' EXIT
+if sudo curl -fsSL \
+  https://github.com/geraldolsribeiro/microci/releases/download/latest/microCI \
+  --retry 3 --connect-timeout 15 --max-time 300 \
+  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
+  trap - EXIT
+  microCI --version
+else
+  echo "❌ Update failed; the existing microCI binary was preserved." >&2
+  exit 1
+fi
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+auto uninstallCmd() -> std::string {
+  return R"(
+echo "🔥 Removing microCI..."
+sudo rm -f /usr/bin/microCI
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
 auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
   //{{{
 
@@ -581,48 +629,15 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     }
 
     if (cmdl[{"-u", "--update"}]) {
-      std::cout << R"(
-echo "🚀 Updating to the latest stable release..."
-set -euo pipefail
-tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
-trap 'sudo rm -f "$tmp"' EXIT
-if sudo curl -fsSL \
-  https://github.com/geraldolsribeiro/microci/releases/latest/download/microCI \
-  --retry 3 --connect-timeout 15 --max-time 300 \
-  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
-  trap - EXIT
-  microCI --version
-else
-  echo "❌ Update failed; the existing microCI binary was preserved." >&2
-  exit 1
-fi
-)";
+      std::cout << updateCmd() << std::endl;
       return 0;
     }
     if (cmdl[{"-D", "--update-dev"}]) {
-      std::cout << R"(
-echo "🚧 Updating to the development stream..."
-set -euo pipefail
-tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
-trap 'sudo rm -f "$tmp"' EXIT
-if sudo curl -fsSL \
-  https://github.com/geraldolsribeiro/microci/releases/download/latest/microCI \
-  --retry 3 --connect-timeout 15 --max-time 300 \
-  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
-  trap - EXIT
-  microCI --version
-else
-  echo "❌ Update failed; the existing microCI binary was preserved." >&2
-  exit 1
-fi
-)";
+      std::cout << updateDevCmd() << std::endl;
       return 0;
     }
     if (cmdl[{"-X", "--uninstall"}]) {
-      std::cout << R"(
-echo "🔥 Removing microCI..."
-sudo rm -f /usr/bin/microCI
-)";
+      std::cout << uninstallCmd();
       return 0;
     }
 
@@ -786,7 +801,15 @@ sudo rm -f /usr/bin/microCI
 
     // Create or update the configuration file
     auto newType = std::string{};
-    if ((cmdl({"-n", "--new"}) >> newType)) {
+    if ((cmdl({"-n", "--new"}) >> newType) or cmdl[{"-n", "--new"}]) {
+      if (newType.empty()) {
+        std::cout << "Use one of following options: " << std::endl;
+        for (const auto &pluginName : uCI.PluginNames()) {
+          std::cout << "    microCI --new " << pluginName << std::endl;
+        }
+        return 0;
+      }
+
       std::multimap<TemplateType, TemplateFile> templates;
 
 #define MICROCI_TPL(APPEND_IF_EXISTS, TYPE, FILE_NAME, FILE_EXTENSION, INCLUDE_VAR_NAME)         \

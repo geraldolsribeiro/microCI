@@ -109,6 +109,7 @@ class MicroCI {
   [[nodiscard]] static auto DefaultVolumes() -> std::set<DockerVolume>;
   [[nodiscard]] auto DefaultEnvs() const -> const std::set<EnvironmentVariable> &;
   void RegisterPlugin(const std::string &name, std::shared_ptr<microci::PluginStepParser> pluginStepParser);
+  auto PluginNames() const -> std::set<std::string>;
 
  private:
   void initBash(const YAML::Node &CI);

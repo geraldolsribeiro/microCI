@@ -190,6 +190,17 @@ void MicroCI::RegisterPlugin(const std::string &name, std::shared_ptr<PluginStep
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
+auto MicroCI::PluginNames() const -> std::set<std::string> {
+  std::set<std::string> ret;
+  for (const auto &[key, _] : mPluginParserMap) {
+    ret.insert(key);
+  }
+  return ret;
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
 auto MicroCI::Script() -> std::stringstream & {
   if (IsValid()) {
     return mScript;
