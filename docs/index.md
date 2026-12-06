@@ -10,7 +10,16 @@
 
 </div>
 
-## Why microCI exists
+**Built for environments where trust is non-negotiable.** **microCI** runs every
+stage of the pipeline—checkout, build, test, package, deploy—entirely inside
+your own security perimeter, so source code, artifacts, credentials, and
+deployment workflows never leave your infrastructure. For defense and military
+systems, that means deterministic, reproducible builds and full supply-chain
+control without external CI providers or vendor lock-in—trusted execution that
+can run in classified or air-gapped environments.
+[Enforce sovereignty](100_sovereignty.md).
+
+## Why microCI exists?
 
 Traditional CI systems lock your workflow to a vendor:
 
@@ -18,7 +27,7 @@ Traditional CI systems lock your workflow to a vendor:
 * GitLab CI -> GitLab
 * Jenkins -> Jenkins
 
-microCI breaks that lock-in.
+**microCI** breaks that lock-in.
 
 Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 
@@ -34,7 +43,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 
 </div>
 
-## What microCI does
+## What microCI does?
 
 ### Plugins
 
@@ -71,7 +80,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [unsafe](299_plugin_unsafe.md)
 
 
-microCI is built around a simple idea:
+**microCI** is built around a simple idea:
 
 * write it once
 * review it easily
@@ -121,9 +130,9 @@ microCI | bash
 
 An optional skill for AI coding assistants — see [AI agent skill: `microci-pipeline`](160_ai_agent_skill.md).
 
-## Why it matters
+## Why it matters?
 
-microCI focuses on:
+**microCI** focuses on:
 
 * pipeline portability
 * auditability
