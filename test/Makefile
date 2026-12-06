@@ -35,6 +35,12 @@ test: \
 	snapshot_cmd_external_test \
 	runtime_test
 
+.PHONY: update
+update:
+	./snapshot_create_script/update_expected.sh
+	./snapshot_cmd_new/snapshot_update.sh
+	./snapshot_cmd_external/update_expected.sh
+
 .PHONY: snapshot_create_script_test
 snapshot_create_script_test:
 	./snapshot_create_script/test_all.sh
@@ -58,22 +64,6 @@ snapshot_cmd_external_update:
 .PHONY: runtime_test
 runtime_test:
 	./runtime/test_all.sh
-
-#  1 05b1 C++ check with clang-tidy
-#  2 ec9f C++ check with cppcheck
-#  3 92ad SAST com flawfinder
-#  4 9eba Convert pdf to jpg
-#  5 d154 Build diagrams with plantuml
-#  6 7e4a Build diagrams - pikchr
-#  7 ee7b Build HTML documentation
-#  8 e159 Documentation preview http://localhost:8000
-#  9 cb76 Configure Github pages and README
-# 10 0d3e Build PDF documentation
-# 11 a99b Publish documentation to microci.dev
-# 12 4680 C++ code format with clang-format
-# 13 b7b7 Download project dependencies
-# 14 bf1d Build microCI static version
-# 15 f82a Build docker image for microci_cpp_compiler
 
 .PHONY: test_run
 test_run:
