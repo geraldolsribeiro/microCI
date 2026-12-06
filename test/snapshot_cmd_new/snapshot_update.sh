@@ -13,10 +13,17 @@ for dir in "$script_dir"/*/; do
   [[ -f "${dir}test.sh" ]] || continue
   test_name="$(basename "$dir")"
 
-  pushd $dir >/dev/null
+  if [ "${test_name}" = "empty" ]; then
+    pushd "${dir}" >/dev/null
+    ../../../bin/microCI --new >help.txt
+    popd >/dev/null
+    continue
+  fi
+
+  pushd "${dir}" >/dev/null
   rm -f .microCI.yml
-  rm -f expected
-  ../../../bin/microCI --new $test_name
+  rm -f expected.yml
+  ../../../bin/microCI --new "${test_name}"
   mv .microCI.yml expected.yml
   popd >/dev/null
 

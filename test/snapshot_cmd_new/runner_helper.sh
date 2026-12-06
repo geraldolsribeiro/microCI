@@ -27,9 +27,16 @@ cd "$repo_root/test"
 
 # Sub-test 1: generated output vs fixture.
 tmpdir="$(mktemp -d)"
-trap 'rm -rf "$tmpdir"' EXIT
-(cd "$tmpdir" && "$repo_root/bin/microCI" --new "$plugin" >/dev/null)
-diff --color --unified "$expected_rel" "$tmpdir/.microCI.yml" >/dev/null
+trap 'rm -rf "${tmpdir}"' EXIT
+
+if [ "${plugin}" = "empty" ]; then
+  (cd "${tmpdir}" && "$repo_root/bin/microCI" --new >"${tmpdir}/help.txt")
+  diff --color --unified "$expected_rel" "${tmpdir}/help.txt" >/dev/null
+  exit 0
+fi
+
+(cd "${tmpdir}" && "$repo_root/bin/microCI" --new "$plugin" >/dev/null)
+diff --color --unified "$expected_rel" "${tmpdir}/.microCI.yml" >/dev/null
 
 # Sub-test 2: fixture vs canonical template.
 canonical_expected="$repo_root/new/${plugin}.yml"

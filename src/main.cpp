@@ -136,14 +136,7 @@
 // #include "help/template.hpp"
 // #include "help/vhdl-format.hpp"
 
-// This file include also:
-// external/argh.hpp
-// external/doctest.hpp
-// external/fmt.hpp
-// external/jwt-cpp.hpp
-// external/lyra.hpp
-// external/nlohmann_json.hpp
-// external/spdlog.hpp
+// External libraries fetch help
 #include "help/external.hpp"
 
 // main class
@@ -181,6 +174,7 @@ auto help() -> std::string {
   std::string mainHelp = R"(
 Options:
   -h,--help                Print this help
+  -h,--help plugin_name    Print plugin usage
   -V,--version             Print the microCI version
   -T,--test-config         Configuration test
   -A,--activity-diagram    Generate activity diagram
@@ -196,37 +190,37 @@ Options:
   -i,--input file.yml      Load the configuration from file.yml
   -H,--home alt_home_dir   Alternative home directory
   -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
-  -n,--new skip            Create a placeholder step
-  -n,--new bash            Create a command line step
-  -n,--new cpp             Create a C++ command line build step
-  -n,--new docmd           Create a documentation step
+  -n,--new                 Print commands to create step
   -n,--new asciidoc        Create a documentation step
-  -n,--new mkdocs_material Create a documentation step
-  -n,--new doxygen         Create a documentation step
-  -n,--new pandoc          Create a document conversion step
-  -n,--new git_publish     Create a publish step
-  -n,--new git_deploy      Create a production deploy step
-  -n,--new plantuml        Create a diagram generation step
-  -n,--new pikchr          Create a diagram generation step
-  -n,--new mermaid         Create a diagram generation step
-  -n,--new clang-format    Create a code format step
-  -n,--new vhdl-format     Create a code format step
+  -n,--new bash            Create a command line step
   -n,--new beamer          Create a PDF presentation step
-  -n,--new fetch           Create a download external artfact step
-  -n,--new minio           Create a upload/download artifact step
-  -n,--new jfrog           Create a upload/download artifact step
-  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new clang-format    Create a code format step
   -n,--new clang-tidy      Create a C++ SAST step
-  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new cpp             Create a C++ command line build step
   -n,--new docker_build    Create a local docker build step
-  -n,--new template        Create a template step
+  -n,--new docmd           Create a documentation step
+  -n,--new doxygen         Create a documentation step
+  -n,--new fetch           Create a download external artfact step
+  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new git_deploy      Create a production deploy step
+  -n,--new git_publish     Create a publish step
+  -n,--new jfrog           Create a upload/download artifact step
+  -n,--new mermaid         Create a diagram generation step
+  -n,--new minio           Create a upload/download artifact step
+  -n,--new mkdocs_material Create a documentation step
+  -n,--new pandoc          Create a document conversion step
+  -n,--new pikchr          Create a diagram generation step
+  -n,--new plantuml        Create a diagram generation step
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new skip            Create a placeholder step
+  -n,--new template        Create a template step
   -n,--new unsafe          Create a command line step in host
+  -n,--new vhdl-format     Create a code format step
 
 )";
 
   std::string externalHelp(reinterpret_cast<const char *>(external_help_txt), external_help_txt_len);
-
   return mainHelp + externalHelp;
 }
 
