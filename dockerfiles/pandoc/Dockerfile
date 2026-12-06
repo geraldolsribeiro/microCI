@@ -30,7 +30,8 @@
 FROM pandoc/latex:latest
 LABEL org.opencontainers.image.authors="Geraldo Luis da Silva Ribeiro <geraldolsribeiro@gmail.com>"
 
-RUN tlmgr update --self \
+RUN tlmgr option repository https://mirror.ctan.org/systems/texlive/tlnet \
+  && tlmgr update --self \
   && tlmgr install \
     acronym \
     bigfoot \
@@ -54,7 +55,7 @@ RUN tlmgr update --self \
     ulem \
     xargs \
     xstring
-RUN tlmgr update --self
+
 RUN apk add --no-cache bash font-hack-nerd font-opensans
 RUN texhash && updmap-sys
 RUN chmod -R o+w /opt/texlive/texdir/texmf-var \

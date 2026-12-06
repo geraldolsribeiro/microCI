@@ -27,7 +27,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-VERSION=0.2.1
+VERSION=0.2.2
 IMAGE_NAME=microci_pandoc
 PLATFORMS=linux/amd64
 
@@ -51,7 +51,7 @@ test:
 	docker run --rm intmain/$(IMAGE_NAME):latest --help
 
 .PHONY: publish
-publish: build
+publish:: build
 	docker login
 	docker push intmain/$(IMAGE_NAME):$(VERSION)
 	docker push intmain/$(IMAGE_NAME):latest
