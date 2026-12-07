@@ -23,7 +23,11 @@ run_microci() {
 }
 
 verify_runtime_output() {
-  diff --color --unified output.txt output.ref
+  # Compiler name/version varies per machine (e.g. GCC 14.2 vs 13.2);
+  # compare with version numbers normalized to X.Y
+  normalize_versions() { sed -E 's/(GCC|Clang) [0-9]+(\.[0-9]+)*/\1 X.Y/g'; }
+
+  diff --color --unified <(normalize_versions <output.txt) <(normalize_versions <output.ref)
 }
 
 rm -f output.txt

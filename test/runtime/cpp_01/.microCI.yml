@@ -13,8 +13,8 @@
 #         # Or build systems
 #         make clean
 #         # Use Clang compiler directly
-#         clang-22 prog.c -o prog_c
-#         clang++-22 prog.cpp -o prog_cpp
+#         clang prog.c -o prog_c
+#         clang++ prog.cpp -o prog_cpp
 #         ./prog_c
 #         ./prog_cpp
 #         make clean
@@ -41,7 +41,7 @@ steps:
     plugin:
       name: cpp
       bash: |
-        clang++-22 prog.cpp -o prog_cpp_clang
+        clang++ prog.cpp -o prog_cpp_clang
         ./prog_cpp_clang >> output.txt
 
   - name: "Build C application using Clang"
@@ -49,6 +49,6 @@ steps:
     plugin:
       name: cpp
       bash: |
-        clang-22 prog.c -o prog_c_clang
+        clang prog.c -o prog_c_clang
         ./prog_c_clang >> output.txt
 
