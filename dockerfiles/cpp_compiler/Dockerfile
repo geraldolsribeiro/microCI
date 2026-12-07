@@ -30,13 +30,17 @@
 FROM debian:trixie-slim
 LABEL org.opencontainers.image.authors="Geraldo Luis da Silva Ribeiro <geraldolsribeiro@gmail.com>"
 
+# Latest Clang/LLVM version available on apt.llvm.org for Debian trixie.
+# Bump this single variable to move the image to a newer toolchain.
+ARG CLANG_VERSION=23
+
 RUN set -eux; \
-  echo "2026-10-04" > /dev/null \
+  echo "2026-12-07" > /dev/null \
   && apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
   && curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg \
-  && echo "deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/trixie llvm-toolchain-trixie-23 main" > /etc/apt/sources.list.d/llvm.list \
-  && echo "deb-src [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/trixie llvm-toolchain-trixie-23 main" >> /etc/apt/sources.list.d/llvm.list \
+  && echo "deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/trixie llvm-toolchain-trixie-${CLANG_VERSION} main" > /etc/apt/sources.list.d/llvm.list \
+  && echo "deb-src [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/trixie llvm-toolchain-trixie-${CLANG_VERSION} main" >> /etc/apt/sources.list.d/llvm.list \
   && apt-get update \
   && apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -51,9 +55,9 @@ RUN set -eux; \
     cmake \
     python3 \
     python3-pip \
-    clang-23 \
-    clang-format-23 \
-    clang-tidy-23 \
+    clang-${CLANG_VERSION} \
+    clang-format-${CLANG_VERSION} \
+    clang-tidy-${CLANG_VERSION} \
     cppcheck \
     doxygen \
     lcov \
@@ -83,10 +87,11 @@ RUN mv /usr/lib/python3.13/EXTERNALLY-MANAGED /usr/lib/python3.13/EXTERNALLY-MAN
 RUN sed -i "44i\        bold = False" /usr/local/lib/python3.13/dist-packages/clang_html/clang_visualizer.py
 
 RUN set -eux; \
-  echo "2026-10-04" > /dev/null \
-  && update-alternatives --install /usr/bin/clang clang /usr/bin/clang-23 100 \
-  && update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-23 100 \
-  && update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-23 100
+  echo "2026-12-07" > /dev/null \
+  && update-alternatives --install /usr/bin/clang clang /usr/bin/clang-${CLANG_VERSION} 100 \
+  && update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-${CLANG_VERSION} 100 \
+  && update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-${CLANG_VERSION} 100 \
+  && update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-${CLANG_VERSION} 100
 
 RUN set -eux; \
   echo "2026-06-15" > /dev/null \
