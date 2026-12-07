@@ -93,6 +93,14 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v5
+      - name: Generate SHA-256 checksum
+        run: |
+          # microCI.sha256 is fetched by docs/install.sh to verify the raw binary
+          # download; the .deb/.rpm packages carry their own integrity data and
+          # are verified by apt/dnf at install time, so they need no checksum file.
+          cd microCI-linux
+          sha256sum microCI > microCI.sha256
+          cat microCI.sha256
       - uses: "marvinpinto/action-automatic-releases@latest"
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
@@ -101,6 +109,7 @@ jobs:
           title: "Development Build"
           files: |
             microCI-linux/microCI
+            microCI-linux/microCI.sha256
             microCI-windows/microCI_*.zip
             package-deb/microci_*.deb
             package-rpm/microci-*.x86_64.rpm
