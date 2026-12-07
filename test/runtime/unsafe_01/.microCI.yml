@@ -10,6 +10,6 @@ steps:
           - /etc/passwd
       bash: |
         echo 'AAA' > file.txt
-        hostname >> file.txt
-        whoami >> file.txt
+        hostname | sed 's/.*/<hostname>/' >> file.txt
+        whoami | sed 's/.*/<user>/' >> file.txt
         echo "BBB" >> file.txt

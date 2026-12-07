@@ -1,4 +1,4 @@
 AAA
-athena
-geraldo
+<hostname>
+<user>
 BBB
