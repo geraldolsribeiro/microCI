@@ -380,7 +380,7 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
 #else
       const char *home = std::getenv("HOME");
       if (home) {
-        auto globalEnvironmentFilename = std::format("{}\\.microCI.env", home);
+        auto globalEnvironmentFilename = std::format("{}/.microCI.env", home);
         LoadEnvironmentFromEnvFile(globalEnvironmentFilename);
       } else {
         struct passwd *pw = getpwuid(getuid());
