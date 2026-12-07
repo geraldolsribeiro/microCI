@@ -63,6 +63,7 @@ void AsciidocPluginStepParser::Parse(const YAML::Node &step) {
 
   auto data = mMicroCI->DefaultDataTemplate();
   data      = parseNetwork(step, data, "host");
+  data      = parseRunAs(step, data, "user");
 
   data["STEP_NAME"]        = stepName(step);
   data["FUNCTION_NAME"]    = sanitizeName(stepName(step));
