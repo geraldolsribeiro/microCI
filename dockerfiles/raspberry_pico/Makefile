@@ -27,9 +27,12 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-VERSION=0.2.0
+VERSION=0.2.1
 IMAGE_NAME=microci_raspberry_pico
-PLATFORMS=linux/amd64,linux/arm64
+# arm64 requires a registered qemu/binfmt handler on the build host
+# (docker run --privileged --rm tonistiigi/binfmt --install arm64);
+# override with PLATFORMS=linux/amd64,linux/arm64 when available
+PLATFORMS?=linux/amd64
 
 .PHONY: all
 all: publish
