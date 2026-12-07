@@ -10,7 +10,7 @@
 # macOS: installs with Homebrew (brew install geraldolsribeiro/tap/microci).
 #
 # Settings (all optional):
-#   MICROCI_VERSION  install a specific release instead of latest (e.g. 0.53.1)
+#   MICROCI_VERSION  install a specific release instead of latest (e.g. 0.53.2)
 #   MICROCI_SHA256   verify the download against this SHA-256 checksum
 #                    (otherwise the release's microCI.sha256 file is used when
 #                    published; releases without one install with a warning)
