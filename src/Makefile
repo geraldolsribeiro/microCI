@@ -284,10 +284,14 @@ HELP_HPP=$(subst ../help/,../include/help/,$(addsuffix .hpp,$(basename $(wildcar
 # ==============================================================================
 #
 # UPX is used to compress the final binary, significantly reducing its size.
-# The compressed version will automatically be used for macOS ARM builds as well.
+# It is slow, so it is skipped by default: development builds stay fast and
+# UPX compression is reserved for production/release binaries only.
+#
+#   make -C src                          # dev build, no compression (fast)
+#   make -C src USE_BIN_COMPRESSION=1    # production build, compressed binary
 
+USE_BIN_COMPRESSION ?= 0
 UPX=upx --best
-# UPX=echo  # Uncomment to disable UPX compression
 
 # ==============================================================================
 # Section 10: Single Compilation Unit Generation
@@ -341,8 +345,10 @@ $(BIN_MICROCI):: single_compilation_unit.cpp
 	$(Q)mkdir -p ../bin/
 	$(Q)$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ -o $@ $(LDLIBS)
 	$(Q)strip --strip-all $@  # Remove all debug symbols
+ifeq ($(USE_BIN_COMPRESSION),1)
 	$(Q)echo "Compressing executable with UPX"
-	$(Q)$(UPX) $@  # Compress binary with UPX
+	$(Q)$(UPX) $@  # Compress binary with UPX (production builds only)
+endif
 endif
 
 ifeq ($(IS_MAC_ARM),1)

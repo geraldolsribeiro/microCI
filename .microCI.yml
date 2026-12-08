@@ -185,7 +185,7 @@ steps:
         apt install -y xxd libyaml-cpp-dev libspdlog-dev libssl-dev libzstd-dev upx-ucl equivs devscripts git-buildpackage glow alien zlib1g-dev
         make -C docs clean
         make -C docs all
-        make -C src
+        make -C src USE_BIN_COMPRESSION=1
         chown $(id -u):$(id -g) -Rv bin/microCI
 
   - name: "Build docker image for microci_cpp_compiler"
