@@ -1,4 +1,1 @@
-gofmt: OK
-vet: OK
-ok  	greeter	TIME
 Hello, microCI!
