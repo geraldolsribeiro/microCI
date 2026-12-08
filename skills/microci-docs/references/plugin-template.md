@@ -5,7 +5,7 @@ Replace `<NNN>` (see `docs/` numbering: bash 210, skip 211, fetch 212, git_deplo
 git_publish 221, mkdocs_material 230, mkdocs_material_config 231, pandoc 232, beamer 233,
 plantuml 234, pikchr 235, docmd 236, doxygen 237, asciidoc 238, clang-format 240, cpp 241,
 clang-tidy 242, cppcheck 243, flawfinder 244, jfrog 250, minio 251, npm 252, raspberry_pico 253,
-cpp_compiler 254, unsafe 299 — and `new/` templates for plugins without docs).
+cpp_compiler 254, golang 260, unsafe 299 — and `new/` templates for plugins without docs).
 
 ## Template
 

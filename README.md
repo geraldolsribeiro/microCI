@@ -77,6 +77,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [vhdl-format](257_plugin_vhdl-format.md)
 * [template](258_plugin_template.md)
 * [poppler](259_plugin_poppler.md)
+* [golang](260_plugin_golang.md)
 * [unsafe](299_plugin_unsafe.md)
 
 

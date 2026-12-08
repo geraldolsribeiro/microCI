@@ -1,6 +1,6 @@
 ---
 name: microci-pipeline
-description: Create and edit microCI pipeline files (.microCI.yml) from plain-language requests. Covers the microCI YAML schema, all plugins (bash, unsafe, fetch, git_publish, git_deploy, mkdocs_material, pandoc, docmd, doxygen, asciidoc, beamer, plantuml, pikchr, mermaid, cpp, clang-format, clang-tidy, cppcheck, flawfinder, vhdl-format, minio, jfrog, npm, docker_build, raspberry_pico, skip), environment files, and step execution. Documentation is NOT bundled; it is fetched/resynced on demand from the upstream GitHub repo so it always matches the latest binary. Use for any task involving .microCI.yml, microCI plugins, microCI steps, or "add/edit a CI step" requests in a microCI project.
+description: Create and edit microCI pipeline files (.microCI.yml) from plain-language requests. Covers the microCI YAML schema, all plugins (bash, unsafe, fetch, git_publish, git_deploy, mkdocs_material, pandoc, docmd, doxygen, asciidoc, beamer, plantuml, pikchr, mermaid, cpp, clang-format, clang-tidy, cppcheck, flawfinder, vhdl-format, minio, jfrog, npm, docker_build, raspberry_pico, golang, skip), environment files, and step execution. Documentation is NOT bundled; it is fetched/resynced on demand from the upstream GitHub repo so it always matches the latest binary. Use for any task involving .microCI.yml, microCI plugins, microCI steps, or "add/edit a CI step" requests in a microCI project.
 ---
 
 # microCI Pipeline Skill
@@ -80,6 +80,7 @@ What should the step do?
 +-- Build C++ with makefile/cmake              -> cpp           (docs 241, template cpp.yml)
 +-- C++ static analysis                        -> clang-tidy (242) | cppcheck (243) | flawfinder (244)
 +-- Format VHDL                                -> vhdl-format   (template vhdl-format.yml)
++-- Build/test Go code                         -> golang        (docs 260, template golang.yml)
 +-- Artifact upload/download                   -> minio (251) | jfrog (250) | npm (252)
 +-- Raspberry Pi Pico firmware                 -> raspberry_pico (docs 253, template raspberry_pico.yml)
 +-- Build a docker image locally               -> docker_build  (template docker_build.yml)
@@ -140,6 +141,7 @@ Task?
 | raspberry_pico | 253_plugin_raspberry_pico.md | raspberry_pico.yml | privileged + /dev/bus/usb for load/info |
 | docker_build | — (template only) | docker_build.yml | folder/dockerfile/target/version/push |
 | vhdl-format | — (template only) | vhdl-format.yml | |
+| golang | 260_plugin_golang.md | golang.yml | docker `golang:latest` by default |
 | unsafe | 299_plugin_unsafe.md | unsafe.yml | host execution; restricted field set |
 
 When a doc and a template disagree or one is missing, prefer the **template** for key names

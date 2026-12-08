@@ -50,6 +50,7 @@ Options:
   -n,--new flawfinder      Create a C++ SAST step
   -n,--new git_deploy      Create a production deploy step
   -n,--new git_publish     Create a publish step
+  -n,--new golang          Create a Golang build step
   -n,--new jfrog           Create a upload/download artifact step
   -n,--new mermaid         Create a diagram generation step
   -n,--new minio           Create a upload/download artifact step
