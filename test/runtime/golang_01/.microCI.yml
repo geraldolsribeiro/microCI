@@ -1,0 +1,36 @@
+# NOTE: each bash line becomes its own `&&`-chained command inside the
+# container, so keep one command per line (no multi-line if/else blocks).
+steps:
+  - name: "Check Golang code formatting"
+    description: "gofmt must report no unformatted files"
+    plugin:
+      name: golang
+      bash: |
+        export GOPATH=/tmp/gopath GOCACHE=/tmp/gocache
+        test -z "$(gofmt -l .)" && echo "gofmt: OK" >> output.txt
+
+  - name: "Vet Golang code"
+    description: "go vet must pass"
+    plugin:
+      name: golang
+      bash: |
+        export GOPATH=/tmp/gopath GOCACHE=/tmp/gocache
+        go vet ./... && echo "vet: OK" >> output.txt
+
+  - name: "Test Golang code"
+    description: "go test must pass"
+    plugin:
+      name: golang
+      bash: |
+        export GOPATH=/tmp/gopath GOCACHE=/tmp/gocache
+        go test ./... 2>&1 | sed -E 's/[0-9]+(\.[0-9]+)?[sm]/TIME/g' >> output.txt
+
+  - name: "Build and run Golang application"
+    description: "Compile the program and check its output"
+    plugin:
+      name: golang
+      bash: |
+        export GOPATH=/tmp/gopath GOCACHE=/tmp/gocache
+        go build -o greeter .
+        ./greeter >> output.txt
+        rm -f greeter
