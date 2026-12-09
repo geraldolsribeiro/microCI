@@ -1,0 +1,56 @@
+# 🐹 Golang development
+
+## Overview
+
+The **microCI** `golang` plugin runs Go build, test, and tooling commands
+inside a Docker container. The default image is the official `golang:latest`,
+so no custom image is required.
+
+## Features
+
+* **Go compilation** — build packages and binaries with `go build`. Use case: compile Go projects inside a reproducible container.
+* **Testing** — run unit and integration tests with `go test`. Use case: validate code in CI without installing Go on the host.
+* **Static analysis** — `go vet`, `gofmt`, and any other Go tooling available in the image.
+* **Module management** — `go mod tidy`, `go mod verify`, and dependency workflows.
+
+## Setup and configuration
+
+Configure a step in `.microCI.yml`:
+
+| Parameter  |   Type | Required | Description                                                        |
+|------------|-------:|---------:|--------------------------------------------------------------------|
+| `name`     | string |      yes | `golang`.                                                          |
+| `bash`     | string | conditional | Shell commands inside the container. Alternative: `sh`.          |
+| `docker`   | string |       no | Docker image. Defaults to `golang:latest`.                         |
+| `volumes`  |  list  |       no | Host paths to mount into the container.                            |
+| `envs`     |  map   |       no | Environment variables for the container.                           |
+| `run_as`   | string |       no | User to run the container as (e.g. `$(id -u):$(id -g)`).           |
+| `network`  | string |       no | Docker network. Defaults to `none`.                                |
+
+## Example
+
+```yaml
+steps:
+  - name: "Build Golang application"
+    plugin:
+      name: golang
+      bash: |
+        go build -o prog .
+
+  - name: "Test and vet"
+    docker: "golang:1.24"
+    plugin:
+      name: golang
+      bash: |
+        go vet ./...
+        go test ./... -v
+```
+
+## Notes
+
+* Commands run in `/microci_workspace` (the mounted repository) via `/bin/bash`.
+* Lines starting with `#` in the `bash` block are ignored.
+* By default the container runs with `--network none`; set `network` if the
+  step needs to download modules.
+
+--8<-- "docs/snippets/common-fields.md"

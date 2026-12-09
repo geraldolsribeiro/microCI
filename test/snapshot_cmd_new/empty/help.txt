@@ -13,6 +13,7 @@ Use one of the following options:
     microCI --new flawfinder           microCI --help flawfinder
     microCI --new git_deploy           microCI --help git_deploy
     microCI --new git_publish          microCI --help git_publish
+    microCI --new golang               microCI --help golang
     microCI --new jfrog                microCI --help jfrog
     microCI --new mermaid              microCI --help mermaid
     microCI --new minio                microCI --help minio

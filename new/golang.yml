@@ -1,0 +1,30 @@
+steps:
+  - name: "Build Golang application"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go build -o prog .
+
+  - name: "Run Golang tests"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go test ./... -v
+
+  - name: "Run Golang static analysis"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go vet ./...
+        gofmt -l .
+
+  - name: "Tidy Golang modules"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go mod tidy
+        go mod verify

@@ -56,6 +56,7 @@
 #include "FlawfinderPluginStepParser.hpp"
 #include "GitDeployPluginStepParser.hpp"
 #include "GitPublishPluginStepParser.hpp"
+#include "GolangPluginStepParser.hpp"
 #include "JFrogPluginStepParser.hpp"
 #include "MinioPluginStepParser.hpp"
 #include "MkdocsMaterialPluginStepParser.hpp"
@@ -85,6 +86,7 @@
 #include "new/git_deploy.hpp"
 #include "new/git_publish.hpp"
 #include "new/gitlab-ci.hpp"
+#include "new/golang.hpp"
 #include "new/jfrog.hpp"
 #include "new/mermaid.hpp"
 #include "new/minio.hpp"
@@ -120,6 +122,7 @@
 #include "help/git_deploy.hpp"
 #include "help/git_publish.hpp"
 // #include "help/gitlab-ci.hpp"
+#include "help/golang.hpp"
 #include "help/jfrog.hpp"
 #include "help/mermaid.hpp"
 #include "help/minio.hpp"
@@ -207,6 +210,7 @@ Options:
   -n,--new flawfinder      Create a C++ SAST step
   -n,--new git_deploy      Create a production deploy step
   -n,--new git_publish     Create a publish step
+  -n,--new golang          Create a Golang build step
   -n,--new jfrog           Create a upload/download artifact step
   -n,--new mermaid         Create a diagram generation step
   -n,--new minio           Create a upload/download artifact step
@@ -672,6 +676,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     uCI.RegisterPlugin("clang-tidy", std::make_shared<ClangTidyPluginStepParser>(&uCI));
     uCI.RegisterPlugin("clang-format", std::make_shared<ClangFormatPluginStepParser>(&uCI));
     uCI.RegisterPlugin("vhdl-format", std::make_shared<VHDLFormatPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("golang", std::make_shared<GolangPluginStepParser>(&uCI));
     uCI.RegisterPlugin("fetch", std::make_shared<FetchPluginStepParser>(&uCI));
     uCI.RegisterPlugin("minio", std::make_shared<MinioPluginStepParser>(&uCI));
     uCI.RegisterPlugin("jfrog", std::make_shared<JFrogPluginStepParser>(&uCI));
@@ -706,6 +711,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     MICROCI_HELP(git_deploy);
     // MICROCI_HELP(gitlab_ci);
     MICROCI_HELP(git_publish);
+    MICROCI_HELP(golang);
     MICROCI_HELP(jfrog);
     MICROCI_HELP(mermaid);
     MICROCI_HELP(minio);
@@ -841,6 +847,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
       MICROCI_TPL(true,  "mermaid",         ".microCI.yml",  yml, mermaid);
       MICROCI_TPL(true,  "vhdl-format",     ".microCI.yml",  yml, vhdl_format);
       MICROCI_TPL(true,  "cpp",             ".microCI.yml",  yml, cpp);
+      MICROCI_TPL(true,  "golang",          ".microCI.yml",  yml, golang);
       MICROCI_TPL(true,  "clang-format",    ".microCI.yml",  yml, clang_format);
       MICROCI_TPL(false, "clang-format",    ".clang-format", yml, clang_format_config);
       MICROCI_TPL(true,  "beamer",          ".microCI.yml",  yml, beamer);
