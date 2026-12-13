@@ -114,6 +114,7 @@
 #include "help/asciidoc.hpp"
 #include "help/clang-tidy.hpp"
 #include "help/cppcheck.hpp"
+#include "help/default_docker_images.hpp"
 #include "help/docker_build.hpp"
 #include "help/docmd.hpp"
 #include "help/doxygen.hpp"
@@ -705,6 +706,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     MICROCI_HELP(clang_tidy);
     MICROCI_HELP(cpp)
     MICROCI_HELP(cppcheck);
+    MICROCI_HELP(default_docker_images);
     MICROCI_HELP(docker_build);
     MICROCI_HELP(docmd);
     MICROCI_HELP(doxygen);

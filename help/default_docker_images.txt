@@ -1,0 +1,144 @@
+
+  [38;2;189;147;249;1m# [m[38;2;189;147;249;1m🐳 Default docker images per[m[38;2;189;147;249;1m plugin[m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mOverview[m
+
+  Every pipeline step runs inside a docker container. The image used by a step is
+  resolved in this priority order:
+
+  1. The step-level [38;2;80;250;123mdocker:[m key, when present.
+  2. The plugin default image (table below), when the plugin defines one.
+  3. The global [38;2;80;250;123mdocker:[m key at the top of [38;2;80;250;123m.microCI.yml[m.
+  4. The built-in fallback: [38;2;80;250;123mdebian:stable-slim[m.
+
+  The table below lists the default image compiled into each plugin parser
+  ([38;2;80;250;123msrc/*PluginStepParser.cpp[m).
+
+  This reference is also available directly from the terminal:
+
+    microCI --help default_docker_images
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mPlugins with a compiled default[m[38;2;189;147;249;1m image[m
+
+   Plugin                                   │ Default image
+  ──────────────────────────────────────────┼─────────────────────────────────────────────────────
+   [38;2;80;250;123masciidoc[m                                 │ [38;2;80;250;123mintmain/microci_asciidoc:latest[m
+   [38;2;80;250;123mbeamer[m                                   │ [38;2;80;250;123mpandoc/latex:latest[m
+   [38;2;80;250;123mclang-format[m                             │ [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m
+   [38;2;80;250;123mclang-tidy[m                               │ [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m
+   [38;2;80;250;123mcpp[m                                      │ [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m
+   [38;2;80;250;123mcppcheck[m                                 │ [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m
+   [38;2;80;250;123mdocmd[m                                    │ [38;2;80;250;123mintmain/microci_docmd:0.3[m
+   [38;2;80;250;123mfetch[m                                    │ [38;2;80;250;123mbitnamilegacy/git:latest[m
+   [38;2;80;250;123mflawfinder[m                               │ [38;2;80;250;123mintmain/microci_flawfinder:latest[m
+   [38;2;80;250;123mgit_publish[m                              │ [38;2;80;250;123mbitnamilegacy/git:latest[m
+   [38;2;80;250;123mgolang[m                                   │ [38;2;80;250;123mgolang:latest[m
+   [38;2;80;250;123mjfrog[m                                    │ [38;2;80;250;123mreleases-docker.jfrog.io/jfrog/jfrog-cli-full-v2-jf[m
+   [38;2;80;250;123mmermaid[m                                  │ [38;2;80;250;123mintmain/microci_mermaid:latest[m
+   [38;2;80;250;123mminio[m                                    │ [38;2;80;250;123mminio/mc:latest[m
+   [38;2;80;250;123mpandoc[m                                   │ [38;2;80;250;123mintmain/microci_pandoc:latest[m
+   [38;2;80;250;123mpikchr[m                                   │ [38;2;80;250;123mintmain/microci_pikchr:latest[m
+   [38;2;80;250;123mplantuml[m                                 │ [38;2;80;250;123mintmain/microci_plantuml:latest[m
+   [38;2;80;250;123mraspberry_pico[m                           │ [38;2;80;250;123mintmain/microci_raspberry_pico[m
+   [38;2;80;250;123mtemplate[m                                 │ [38;2;80;250;123mchevdor/tera:latest[m
+   [38;2;80;250;123mvhdl-format[m                              │ [38;2;80;250;123mintmain/microci_ghdl:latest[m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mPlugins using the global default[m[38;2;189;147;249;1m image[m
+
+  These plugins have no compiled default; they use the global [38;2;80;250;123mdocker:[m key or
+  the built-in fallback [38;2;80;250;123mdebian:stable-slim[m.
+
+   Plugin                                         │ Default image
+  ────────────────────────────────────────────────┼───────────────────────────────────────────────
+   [38;2;80;250;123mbash[m                                           │ [38;2;80;250;123mdebian:stable-slim[m
+   [38;2;80;250;123mdoxygen[m                                        │ [38;2;80;250;123mdebian:stable-slim[m
+   [38;2;80;250;123mskip[m                                           │ [38;2;80;250;123mdebian:stable-slim[m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mPlugins without a[m[38;2;189;147;249;1m container[m
+
+   Plugin                             │ Behaviour
+  ────────────────────────────────────┼───────────────────────────────────────────────────────────
+   [38;2;80;250;123mdocker_build[m                       │ runs on the host; executes [38;2;80;250;123mdocker build[m directly.
+   [38;2;80;250;123mgit_deploy[m                         │ runs on the host; no docker image involved.
+   [38;2;80;250;123munsafe[m                             │ runs on the host; docker keys are rejected by the parser.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mConfiguration-based steps (no dedicated[m[38;2;189;147;249;1m parser)[m
+
+  These "plugins" are [38;2;80;250;123mbash[m steps from the [38;2;80;250;123mnew/*.yml[m templates; the image is
+  set by the template, not by a parser.
+
+   Plugin          │ Default image
+  ─────────────────┼──────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mnpm[m             │ [38;2;80;250;123mnode:16[m (set in [38;2;80;250;123mnew/npm.yml[m)
+   [38;2;80;250;123mpoppler[m         │ [38;2;80;250;123mintmain/microci_poppler:latest[m (set in [38;2;80;250;123mnew/poppler.yml[m)
+   [38;2;80;250;123mmkdocs_material[m │ [38;2;80;250;123mintmain/microci_mkdocs_material:0.4[m (hardcoded in the parser; the step-level
+                   │ [38;2;80;250;123mdocker:[m key is ignored)
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mNotes[m
+
+  • [38;2;80;250;123mraspberry_pico[m and [38;2;80;250;123mjfrog[m images carry no tag, so docker resolves the
+  implicit [38;2;80;250;123mlatest[m tag.
+  • The step-level [38;2;80;250;123mdocker:[m key always wins over the plugin default, except for
+  [38;2;80;250;123mmkdocs_material[m, whose image is fixed.
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1m⚙️ Common[m[38;2;189;147;249;1m configuration[m
+
+  All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
+  to every plugin and are documented once in the shared snippet so each plugin page stays focused
+  on its own parameters.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
+
+    [38;5;117m---[0m
+    [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
+    [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+    [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
+      - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
+        [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
+        [38;5;212mplugin[0m:                     [38;5;61m# required[0m
+          [38;5;212mname[0m: <plugin>            [38;5;61m# required; exact plugin id string[0m
+          [38;5;61m# ... plugin-specific fields (read the plugin page!)[0m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStep-level common[m[38;2;189;147;249;1m fields[m
+
+   Field       │ Description
+  ─────────────┼──────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m        │ string; required. Shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mdescription[m │ string. Free text, stored in the observability db
+   [38;2;80;250;123mdocker[m      │ string; default global [38;2;80;250;123mdocker:[m or [38;2;80;250;123mdebian:stable-slim[m. Image used for the step
+               │ container
+   [38;2;80;250;123mnetwork[m     │ [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m. [38;2;80;250;123mbridge[m/[38;2;80;250;123mhost[m when the step needs network
+               │ (fetch, apt, git push)
+   [38;2;80;250;123mrun_as[m      │ [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m in templates. User id inside the container
+   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ string; default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m. Custom ownership for outputs
+   [38;2;80;250;123menvs[m        │ map. Values may reference [38;2;80;250;123m${VAR}[m from [38;2;80;250;123m.env[m, [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
+   [38;2;80;250;123mvolumes[m     │ list of [38;2;80;250;123m{source, destination, mode}[m. [38;2;80;250;123mmode: rw[m (or ro); host paths mounted in the
+               │ container
+   [38;2;80;250;123mdevices[m     │ list of strings. E.g. [38;2;80;250;123m"/dev/dri/"[m; passed to docker
+   [38;2;80;250;123mprivileged[m  │ bool; default [38;2;80;250;123mfalse[m. Needed for picotool USB access
+   [38;2;80;250;123mssh[m         │ map [38;2;80;250;123m{copy_from, copy_to, format}[m. Inject SSH keys; [38;2;80;250;123mformat: "id_ed25519"[m etc.;
+               │ with only [38;2;80;250;123mformat[m, the key is mounted from the default location for git ops
+   [38;2;80;250;123monly[m        │ string tag. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal
+               │ runs
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
+
+  The workspace inside the container is [38;2;80;250;123m/microci_workspace[m (the repo root is mounted there).
+  The generated script is plain Bash: [38;2;80;250;123mmicroCI | bash[m.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSecrets and environment[m[38;2;189;147;249;1m files[m
+
+  Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in [38;2;80;250;123m.microCI.yml[m.
+  They live in environment files, referenced as [38;2;80;250;123m"${VAR}"[m:
+
+   File                                           │ Format
+  ────────────────────────────────────────────────┼───────────────────────────────────────────────
+   [38;2;80;250;123m$HOME/.microCI.env[m                             │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env[m (project root)                            │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env.yml[m (project root)                        │ [38;2;80;250;123mVAR: VALUE[m
+
+  [38;2;189;147;249;1m#### [m[38;2;80;250;123;1munsafe[m[38;2;189;147;249;1m plugin[m[38;2;189;147;249;1m exception[m
+
+  The [38;2;80;250;123munsafe[m plugin runs commands directly on the host and [38;2;255;184;108;1mrejects[m these step fields:
+  [38;2;80;250;123mdocker[m, [38;2;80;250;123mnetwork[m, [38;2;80;250;123mvolumes[m, [38;2;80;250;123mrun_as[m, [38;2;80;250;123mdevices[m, [38;2;80;250;123mssh[m.
+
