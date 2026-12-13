@@ -10,18 +10,22 @@ This file is excluded from the MkDocs site build (see `exclude:` in
 
 - Pages are numbered: `NNN_topic.md`, sorted by number. Keep existing
   numbering stable; pick the next free number in the right range when adding.
-  - `1xx` — core concepts (sovereignty, "what microCI does", help topic list)
-  - `200_plugins.md` — the plugin index table
-  - `21x`–`25x` — one page per plugin: `NNN_plugin_<name>.md`
-  - `26x` — reference pages (e.g. default docker images)
-  - `29x` — misc plugins (e.g. `unsafe`)
+  - Root `docs/`: `1xx` core concepts, `15x`/`16x` integrations & skills,
+    `200_plugins.md` (the plugin index table), `3xx`/`999` config pages.
+  - `docs/plugins/` — one page per plugin and plugin reference pages:
+    `NNN_plugin_<name>.md` (`21x`–`25x` plugins, `26x` reference pages such
+    as default docker images, `29x` misc such as `unsafe`).
 - `docs/snippets/` holds shared Markdown chunks included with
   `pymdownx.snippets` (e.g. `common-fields.md`). Edit the snippet, never
   an expanded copy.
-- Do not name non-plugin pages `NNN_plugin_*.md`: `docs/Makefile` globs
-  `???_plugin_*.md` and turns every match into `../help/<name>.txt`.
-- No `nav:` exists in `mkdocs.yml`; the file tree is automatic, so new pages
-  need no nav registration — but they must be discoverable (see below).
+- Do not name non-plugin pages `NNN_plugin_*.md` inside `docs/plugins/`:
+  `docs/Makefile` globs `plugins/???_plugin_*.md` and turns every match into
+  `../help/<name>.txt`.
+- No `nav:` exists in `mkdocs.yml`; the file tree is automatic (the
+  `plugins/` folder renders as its own nav section), so new pages need no
+  nav registration — but they must be discoverable (see below).
+- Cross-folder links: from `docs/plugins/` pages, links to root docs need a
+  `../` prefix; links between plugin pages stay plain relative names.
 
 ## What is generated (never edit)
 

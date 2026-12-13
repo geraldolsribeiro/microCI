@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/235_plugin_pikchr.md`
+- Plugin documentation: `docs/plugins/235_plugin_pikchr.md`
 
 ## Default plugin
 

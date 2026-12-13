@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/236_plugin_docmd.md`
+- Plugin documentation: `docs/plugins/236_plugin_docmd.md`
 
 ## Default plugin
 

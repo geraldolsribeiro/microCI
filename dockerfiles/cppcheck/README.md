@@ -21,7 +21,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/243_plugin_cppcheck.md`
+- Plugin documentation: `docs/plugins/243_plugin_cppcheck.md`
 
 ## Default plugin
 

@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/237_plugin_doxygen.md`
+- Plugin documentation: `docs/plugins/237_plugin_doxygen.md`
 
 ## Default plugin
 
