@@ -2,10 +2,10 @@ site_name: microCI Documentation
 repo_url: https://github.com/geraldolsribeiro/microCI
 repo_name: geraldolsribeiro/microCI
 edit_uri: edit/master/docs/
-# Files not published to the documentation site.
-exclude:
-  - AGENTS.md
-  - '**/.*'
+# Files not published to the documentation site (gitignore-style patterns,
+# relative to docs_dir; dot-files are always excluded).
+exclude_docs: |
+  AGENTS.md
 theme:
   name: material
   logo: assets/logo.svg
