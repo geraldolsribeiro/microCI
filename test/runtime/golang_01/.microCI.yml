@@ -25,6 +25,8 @@ steps:
       bash: |
         go test ./...
 
+  # errcheck exits non-zero when it detects silently ignored error returns:
+  # that failure is intentional and should fail the pipeline until fixed.
   - name: "Lint with errcheck"
     description: "Install errcheck with go install and lint ignored errors"
     network: bridge

@@ -23,7 +23,7 @@ Configure a step in `.microCI.yml`:
 | `bash`     | string | conditional | Shell commands inside the container. Alternative: `sh`.          |
 | `docker`   | string |       no | Docker image. Defaults to `golang:latest`.                         |
 | `volumes`  |  list  |       no | Host paths to mount into the container.                            |
-| `envs`     |  map   |       no | Environment variables for the container. Override the predefined `GOPATH` and `GOCACHE` defaults here.
+| `envs`     |  map   |       no | Environment variables for the container. Override predefined vars here. |
 | `run_as`   | string |       no | User to run the container as (e.g. `$(id -u):$(id -g)`).           |
 | `network`  | string |       no | Docker network. Defaults to `none`.                                |
 
@@ -56,6 +56,10 @@ steps:
   image defaults are not writable in that case). This enables
   `go install github.com/kisielk/errcheck@latest` followed by `errcheck ./...`
   without extra configuration. Override any of them with the `envs` key.
+* `errcheck` exits with 0 when no silently ignored errors are found and with
+  a non-zero status otherwise. That failure is intentional: it means the code
+  has unchecked error returns and the pipeline **should** fail until they are
+  handled.
 * By default the container runs with `--network none`; set `network` if the
   step needs to download modules.
 
