@@ -12,8 +12,12 @@ all: \
 	120_help.md \
 	microCI_activity_diagram.puml
 
-GLOW_STYLE=tokyo-night
-GLOW_STYLE=dracula
+# Custom dracula style (docs/glow-dracula.json) with every "default text"
+# color (#f8f8f2) removed: glow would otherwise wrap every padding word in
+# a 20-byte default color sequence, bloating the embedded help ~30x.
+# Text renders in the terminal's own foreground color; headings/links/bold
+# colors are kept. Real glow resets are preserved, so no style leaks.
+GLOW_STYLE=$(CURDIR)/glow-dracula.json
 
 # Expand MkDocs snippet markers `--8<-- "docs/snippets/x.md"` with the
 # referenced file content (paths are repo-root relative, so the leading
@@ -21,7 +25,8 @@ GLOW_STYLE=dracula
 ../help/%.txt: ???_plugin_%.md
 	@echo "Creating $@..."
 	@awk 'match($$0, /^--8<-- "([^"]+)"$$/, m) { path = m[1]; sub(/^docs\//, "", path); found = 0; while ((getline line < path) > 0) { print line; found = 1 }; close(path); if (!found) printf("snippet not found: %s\n", path) > "/dev/stderr"; next } { print }' $< | \
-	  CLICOLOR_FORCE=1 glow --width 100 --style $(GLOW_STYLE) | sed 's/[[:space:]]*$$//' > $@
+	  CLICOLOR_FORCE=1 glow --width 100 --style $(GLOW_STYLE) | \
+	  sed 's/[[:space:]]*$$//' > $@
 
 ../bin/microCI:
 	$(MAKE) -C ../src/
