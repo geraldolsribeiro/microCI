@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `git_deploy` plugin unde
 ### Specific configuration
 
 | Field       | Description                                                                                           |
-| ---         | ---                                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------------------- |
 | `name`      | string, required. Must be `git_deploy`.                                                               |
 | `repo`      | string, required. Repository URL (e.g. `git@gitlab.xyx.com.br:str/app_frontend_deploy.git`).          |
 | `git_dir`   | string, required. Location on the server where the local git repository is stored (separate-git-dir). |
@@ -34,6 +34,9 @@ Add a pipeline step in `.microCI.yml` and configure the `git_deploy` plugin unde
 ```yaml
 steps:
   - name: "Deploy application snapshot"
+    description: "Description of this step"
+    envs:                        # this plugin runs on the host (no container)
+      MY_VAR: "value"            # example environment variable
     plugin:
       name: "git_deploy"
       repo: "git@your-server.com:app_deploy.git"

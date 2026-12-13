@@ -17,10 +17,10 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
 
-   Parameter     │ Type                                   │   Required    │ Description
-  ───────────────┼────────────────────────────────────────┼───────────────┼───────────────────────
-   [38;2;80;250;123mname[m          │ string                                 │      yes      │ Must be [38;2;80;250;123mtemplate[m.
-   [38;2;80;250;123mitems[m         │ array of [data_file, template, output] │      yes      │ List of render items.
+                        │
+  ──────────────────────┼─────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m                 │ string; required. Must be [38;2;80;250;123mtemplate[m.
+   [38;2;80;250;123mitems[m                │ array of [data_file, template, output]; required. List of render items.
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
 
@@ -33,6 +33,10 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Generate files"[0m
         [38;5;212mdescription[0m: [38;5;228m"Generate output from template"[0m
+        [38;5;212mdocker[0m: [38;5;228m"chevdor/tera:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                  [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mRUST_BACKTRACE[0m: [38;5;228m"full"[0m       [38;5;61m# default environment variable[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: [38;5;228m"template"[0m
           [38;5;212mitems[0m:
@@ -49,8 +53,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

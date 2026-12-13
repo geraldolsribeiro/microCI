@@ -18,15 +18,15 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
 
-   Parameter    │     Type     │  Required   │ Description
-  ──────────────┼──────────────┼─────────────┼────────────────────────────────────────────────────
-   [38;2;80;250;123mname[m         │    string    │     yes     │ Must be [38;2;80;250;123mdocker_build[m.
-   [38;2;80;250;123mfolder[m       │    string    │     no      │ Folder with the Dockerfile (default [38;2;80;250;123mdockerfiles[m).
-   [38;2;80;250;123mdockerfile[m   │    string    │     no      │ Dockerfile name (default [38;2;80;250;123mDockerfile[m).
-   [38;2;80;250;123mtarget[m       │    string    │     no      │ Target image name (default [38;2;80;250;123mmy_image[m).
-   [38;2;80;250;123mversion[m      │    string    │     no      │ Version tag (default [38;2;80;250;123m0.1.0[m).
-   [38;2;80;250;123mis_latest[m    │     bool     │     no      │ Also tag [38;2;80;250;123m:latest[m (default [38;2;80;250;123mfalse[m).
-   [38;2;80;250;123mpush[m         │     bool     │     no      │ Push versioned (and [38;2;80;250;123m:latest[m) tags (default [38;2;80;250;123mfalse[m).
+                            │
+  ──────────────────────────┼─────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m                     │ string; required. Must be [38;2;80;250;123mdocker_build[m.
+   [38;2;80;250;123mfolder[m                   │ string; optional. Folder with the Dockerfile (default [38;2;80;250;123mdockerfiles[m).
+   [38;2;80;250;123mdockerfile[m               │ string; optional. Dockerfile name (default [38;2;80;250;123mDockerfile[m).
+   [38;2;80;250;123mtarget[m                   │ string; optional. Target image name (default [38;2;80;250;123mmy_image[m).
+   [38;2;80;250;123mversion[m                  │ string; optional. Version tag (default [38;2;80;250;123m0.1.0[m).
+   [38;2;80;250;123mis_latest[m                │ bool; optional. Also tag [38;2;80;250;123m:latest[m (default [38;2;80;250;123mfalse[m).
+   [38;2;80;250;123mpush[m                     │ bool; optional. Push versioned (and [38;2;80;250;123m:latest[m) tags (default [38;2;80;250;123mfalse[m).
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
 
@@ -42,6 +42,8 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Build docker image"[0m
         [38;5;212mdescription[0m: [38;5;228m"Builds a docker image"[0m
+        [38;5;212menvs[0m:                        [38;5;61m# this plugin runs on the host (no container)[0m
+          [38;5;212mMY_VAR[0m: [38;5;228m"value"[0m            [38;5;61m# example environment variable[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: docker_build
           [38;5;212mfolder[0m: folder_with_dockerfile
@@ -60,8 +62,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

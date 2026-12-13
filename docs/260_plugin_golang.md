@@ -17,28 +17,36 @@ so no custom image is required.
 
 Configure a step in `.microCI.yml`:
 
-| Parameter |  Type  |  Required   | Description                                                             |
-|-----------|:------:|:-----------:|-------------------------------------------------------------------------|
-| `name`    | string |     yes     | `golang`.                                                               |
-| `bash`    | string | conditional | Shell commands inside the container. Alternative: `sh`.                 |
-| `docker`  | string |     no      | Docker image. Defaults to `golang:latest`.                              |
-| `volumes` |  list  |     no      | Host paths to mount into the container.                                 |
-| `envs`    |  map   |     no      | Environment variables for the container. Override predefined vars here. |
-| `run_as`  | string |     no      | User to run the container as (e.g. `$(id -u):$(id -g)`).                |
-| `network` | string |     no      | Docker network. Defaults to `none`.                                     |
+|           |                                                                                        |
+| --------- | -------------------------------------------------------------------------------------- |
+| `name`    | string; required. `golang`.                                                            |
+| `bash`    | string; conditional. Shell commands inside the container. Alternative: `sh`.           |
+| `docker`  | string; optional. Docker image. Defaults to `golang:latest`.                           |
+| `volumes` | list; optional. Host paths to mount into the container.                                |
+| `envs`    | map; optional. Environment variables for the container. Override predefined vars here. |
+| `run_as`  | string; optional. User to run the container as (e.g. `$(id -u):$(id -g)`).             |
+| `network` | string; optional. Docker network. Defaults to `none`.                                  |
 
 ## Example
 
 ```yaml
 steps:
   - name: "Build Golang application"
+    description: "Description of this step"
+    docker: "golang:latest"       # default image for this plugin
+    network: none                 # default network for this plugin
+    envs:
+      GOPATH: "/tmp/gopath"       # default environment variable
+      GOCACHE: "/tmp/gocache"     # default environment variable
+      HOME: "/tmp"                # default environment variable
+      # PATH is also extended by default with $GOPATH/bin
     plugin:
       name: golang
       bash: |
         go build -o prog .
 
   - name: "Test and vet"
-    docker: "golang:1.24"
+    docker: "golang:1.24"    # example of pinning a specific image version
     plugin:
       name: golang
       bash: |

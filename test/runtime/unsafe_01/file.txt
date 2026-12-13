@@ -1,4 +1,2 @@
-AAA
-<hostname>
-<user>
-BBB
+unsafe-runtime
+required-ok

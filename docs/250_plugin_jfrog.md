@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `jfrog` plugin under `pl
 ### Specific configuration
 
 | Field  | Description                                                                                                    |
-| ---    | ---                                                                                                            |
+| ------ | -------------------------------------------------------------------------------------------------------------- |
 | `name` | string, required. Must be `jfrog`.                                                                             |
 | `bash` | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
 | `sh`   | string, conditional. Commands executed (`/bin/sh`).                                                            |
@@ -35,8 +35,13 @@ Add a pipeline step in `.microCI.yml` and configure the `jfrog` plugin under `pl
 steps:
   - name: "Save artifact to jfrog artifact"
     description: "Description of this step"
+    # default image for this plugin
+    docker: "releases-docker.jfrog.io/jfrog/jfrog-cli-full-v2-jf"
+    network: host                             # jfrog steps always use the host network
     envs:
-      HOME: /tmp/
+      HOME: "/tmp"                            # the jfrog CLI needs a writable HOME
+      JFROG_ACCESS_TOKEN: "${JFROG_ACCESS_TOKEN}"   # required; from env files
+      JFROG_URL: "${JFROG_URL}"                     # required; from env files
     plugin:
       name: jfrog
       bash: |

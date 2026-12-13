@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="snapshot_cmd_external" tests="8" failures="0" skipped="0">
-  <testcase name="argh" time="3.172">
+  <testcase name="argh" time="2.882">
   </testcase>
-  <testcase name="cpp-httplib" time="3.051">
+  <testcase name="cpp-httplib" time="2.254">
   </testcase>
-  <testcase name="doctest" time="3.304">
+  <testcase name="doctest" time="1.883">
   </testcase>
-  <testcase name="fmt" time="2.630">
+  <testcase name="fmt" time="2.674">
   </testcase>
-  <testcase name="jwt-cpp" time="1.906">
+  <testcase name="jwt-cpp" time="1.895">
   </testcase>
-  <testcase name="lyra" time="3.183">
+  <testcase name="lyra" time="1.782">
   </testcase>
-  <testcase name="nlohmann_json" time="2.517">
+  <testcase name="nlohmann_json" time="2.276">
   </testcase>
-  <testcase name="spdlog" time="2.544">
+  <testcase name="spdlog" time="1.531">
   </testcase>
 </testsuite>

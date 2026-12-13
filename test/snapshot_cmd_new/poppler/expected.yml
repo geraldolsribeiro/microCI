@@ -1,0 +1,12 @@
+#   # poppler plugin
+#   
+steps:
+  - name: "Convert PDF to JPG"
+    description: "Description of this step"
+    docker: intmain/microci_poppler:latest  # default image for poppler steps
+    plugin:
+      name: "bash"
+      sh: |
+        cd docs/assets
+        pdftoppm repository-open-graph.pdf repository-open-graph -jpeg
+

@@ -1,11 +1,5 @@
 # ⚙️ Unsafe plugin
 
-<div align="center" markdown="1">
-
-![Plugin common](images/microci-plugin_common.svg)
-
-</div>
-
 ## Overview
 
 The **microCI** `unsafe` plugin runs custom shell commands **on the host**, not inside a Docker container.
@@ -25,7 +19,7 @@ Add a pipeline step in `.microCI.yml` and configure the `unsafe` plugin under `p
 ### Specific configuration
 
 | Field     | Description                                                                                                    |
-| ---       | ---                                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
 | `name`    | string, required. Must be `unsafe`.                                                                            |
 | `bash`    | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
 | `sh`      | string, conditional. Commands executed (`/bin/sh`).                                                            |
@@ -41,6 +35,9 @@ Add a pipeline step in `.microCI.yml` and configure the `unsafe` plugin under `p
 ```yaml
 steps:
   - name: "Run shell commands"
+    description: "Execute commands directly on the host"
+    envs:
+      MY_VAR: "value"    # example environment variable
     plugin:
       name: unsafe
       bash: |

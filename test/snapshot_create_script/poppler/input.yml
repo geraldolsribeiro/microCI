@@ -1,0 +1,8 @@
+steps:
+  - name: "Convert PDF to JPG"
+    description: "Convert the first PDF page to a JPG image"
+    docker: intmain/microci_poppler:latest
+    plugin:
+      name: bash
+      sh: |
+        pdftoppm -jpeg -singlefile repository-open-graph.pdf out

@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `mermaid` plugin under `
 ### Specific configuration
 
 | Field           | Description                                                                                                                                                    |
-| ---             | ---                                                                                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`          | string, required. Must be `mermaid`.                                                                                                                           |
 | `inputs`        | array of string, optional. List of mermaid input files (`.mmd`).                                                                                               |
 | `output_format` | string, optional. Output format (default `png`; `png`, `svg`, `pdf`).                                                                                          |
@@ -36,10 +36,14 @@ Add a pipeline step in `.microCI.yml` and configure the `mermaid` plugin under `
 steps:
   - name: "Generate diagrams via mermaid scripts"
     description: "Description of this step"
+    docker: "intmain/microci_mermaid:latest"  # default image for this plugin
+    network: host                             # default network for this plugin
+    envs:
+      MY_VAR: "value"                         # example environment variable
     plugin:
       name: mermaid
       output_folder: doc/images/
-      output_format: pdf           # png, svg, pdf
+      output_format: pdf                      # png, svg, pdf
       inputs:
         - file1.mmd
         - file2.mmd

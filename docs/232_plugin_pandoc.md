@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `pandoc` plugin under `p
 ### Specific configuration
 
 | Field       | Description                                                                                      |
-| ---         | ---                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------ |
 | `name`      | string, required. Must be `pandoc`.                                                              |
 | `inputs`    | array of string, optional. List of input files converted (default: none).                        |
 | `output`    | string, optional. Output file (default `output.pdf`).                                            |
@@ -36,6 +36,10 @@ Add a pipeline step in `.microCI.yml` and configure the `pandoc` plugin under `p
 steps:
   - name: "Generate PDF from Markdown"
     description: "Convert README.md to PDF."
+    docker: "intmain/microci_pandoc:latest"  # default image for this plugin
+    network: host                            # default network for this plugin
+    envs:
+      MY_VAR: "value"                        # example environment variable
     plugin:
       name: pandoc
       base_path: .

@@ -1,6 +1,5 @@
 #   # mkdocs_material_config plugin
 #   
-#{{{
 site_name: Site name
 repo_url: https://github.com/geraldolsribeiro/microCI
 repo_name: geraldolsribeiro/microCI
@@ -55,6 +54,4 @@ plugins:
   - search:
       lang: pt
   - mermaid2
-#}}}
 
-# vim: spell spelllang=pt,en

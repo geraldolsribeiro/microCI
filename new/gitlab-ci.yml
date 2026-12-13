@@ -1,6 +1,5 @@
 #   # gitlab-ci.yml config
 #   
-#{{{
 #  This is an example config, please adjust it for your need
 stages:
   - build
@@ -22,4 +21,3 @@ build-job:
     paths:
       - site
     expire_in: 1 month
-#}}}

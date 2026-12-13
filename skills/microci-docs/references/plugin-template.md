@@ -12,12 +12,6 @@ cpp_compiler 254, golang 260, unsafe 299 — and `new/` templates for plugins wi
 ```markdown
 # <emoji> <Plugin> plugin
 
-<div align="center" markdown="1">
-
-![Plugin common](images/microci-plugin_common.svg)
-
-</div>
-
 ## Overview
 
 The **microCI** `<plugin>` plugin <one-sentence description>.
@@ -38,11 +32,10 @@ Add a pipeline step in `.microCI.yml` and configure the `<plugin>` plugin under 
 
 ### Specific configuration
 
-| Parameter | Type | Required | Description |
-|---|---:|---:|---|
-| `name` | string | yes | Human-readable step name shown in logs. |
-| `name` | string | yes | Must be `<plugin>`. |
-| `plugin.<specific>` | <type> | no | <description> |
+| Parameter | Description |
+|---|---|
+| `name` | string; required. Must be `<plugin>`. |
+| `plugin.<specific>` | <type>; required/optional/conditional. <description> |
 
 ### Configuration notes
 
@@ -55,6 +48,10 @@ Add a pipeline step in `.microCI.yml` and configure the `<plugin>` plugin under 
 steps:
   - name: "<step title>"
     description: "<description>"
+    docker: "<default image>"   # default image for this plugin
+    network: <none|host>        # default network for this plugin
+    envs:
+      MY_VAR: "value"           # example environment variable
     plugin:
       name: <plugin>
       <specific-key>: <value>
@@ -68,8 +65,10 @@ steps:
 
 ## Rules
 
-- The `<div>` header is optional; use it only for bash/unsafe-style pages that already have one.
 - The snippet is included ONCE. Never copy the common table inline.
+- The first example must carry the common fields (`docker`, `network`, `envs`) using the plugin's
+  REAL defaults, each marked with a `# default ...` comment; use `# example ...` for non-default
+  values. Host-side plugins (skip, unsafe, docker_build, git_deploy) omit `docker`/`network`.
 - The specific table lists only plugin-specific keys. `name`, `plugin.name` and `docker` may be
   repeated in the table for convenience, but the full common set is carried by the snippet.
 - Example YAML must be copy-paste-runnable with the canonical template (`new/<plugin>.yml`).

@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `minio` plugin under `pl
 ### Specific configuration
 
 | Field  | Description                                                                                                    |
-| ---    | ---                                                                                                            |
+| ------ | -------------------------------------------------------------------------------------------------------------- |
 | `name` | string, required. Must be `minio`.                                                                             |
 | `bash` | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
 | `sh`   | string, conditional. Commands executed (`/bin/sh`).                                                            |
@@ -35,8 +35,13 @@ Add a pipeline step in `.microCI.yml` and configure the `minio` plugin under `pl
 steps:
   - name: "Manage artifacts in bucket"
     description: "Save artifact to MinIO, fetch artifact from MinIO"
+    docker: "minio/mc:latest"                 # default image for this plugin
+    network: host                             # minio steps always use the host network
     envs:
-      HOME: /tmp/
+      HOME: "/tmp"                            # the mc CLI needs a writable HOME
+      MICROCI_MINIO_URL: "${MICROCI_MINIO_URL}"                # required; from env files
+      MICROCI_MINIO_ACCESS_KEY: "${MICROCI_MINIO_ACCESS_KEY}"  # required; from env files
+      MICROCI_MINIO_SECRET_KEY: "${MICROCI_MINIO_SECRET_KEY}"  # required; from env files
     plugin:
       name: minio
       bash: |

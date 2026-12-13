@@ -1,6 +1,5 @@
 #   # pikchr plugin
 #   
-#{{{
 steps:
   - name: "Build diagrams"
     description: "Build diagrams from textual description"
@@ -10,7 +9,5 @@ steps:
         - "docs/diagrams/*.pikchr"            # Search for all filename with pikchr extension
       type: svg                               # Can be svg, png or pdf
       output_folder: "docs/diagrams/"         # Folder for saving generated diagrams
-#}}}
 
-# vim: spell spelllang=pt,en
 

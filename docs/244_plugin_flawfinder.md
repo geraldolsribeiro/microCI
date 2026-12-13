@@ -16,10 +16,10 @@ Add a pipeline step in `.microCI.yml` and configure the `flawfinder` plugin unde
 
 ### Specific configuration
 
-| Parameter |      Type       | Required | Description                                                                |
-|-----------|:---------------:|:--------:|----------------------------------------------------------------------------|
-| `name`    |     string      |   yes    | Must be `flawfinder`.                                                      |
-| `source`  | array of string |    no    | List of source files/globs to analyze (e.g. `src/*.cpp`, `include/*.hpp`). |
+|          |                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------- |
+| `name`   | string; required. Must be `flawfinder`.                                                               |
+| `source` | array of string; optional. List of source files/globs to analyze (e.g. `src/*.cpp`, `include/*.hpp`). |
 
 ### Configuration notes
 
@@ -32,6 +32,10 @@ Add a pipeline step in `.microCI.yml` and configure the `flawfinder` plugin unde
 steps:
   - name: "SAST with flawfinder"
     description: "Statically analyzes the source code with the flawfinder tool"
+    docker: "intmain/microci_flawfinder:latest"  # default image for this plugin
+    network: none                                # default network for this plugin
+    envs:
+      MY_VAR: "value"                            # example environment variable
     plugin:
       name: "flawfinder"
       source:

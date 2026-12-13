@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `git_publish` plugin und
 ### Specific configuration
 
 | Field          | Description                                                                                        |
-| ---            | ---                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------- |
 | `name`         | string, required. Must be `git_publish`.                                                           |
 | `git_url`      | string, required. URL of the target repository (e.g. `git@seuservidor.com.br:awesome_deploy.git`). |
 | `branch`       | string, optional. Branch to clone and push (default `main`, e.g. `gh-pages`).                      |
@@ -36,6 +36,11 @@ Add a pipeline step in `.microCI.yml` and configure the `git_publish` plugin und
 ```yaml
 steps:
   - name: "Publish to another Git repository"
+    description: "Description of this step"
+    docker: "bitnamilegacy/git:latest"   # default image for this plugin
+    network: host                          # default network for this plugin
+    envs:
+      DISABLE_WELCOME_MESSAGE: "true"           # default environment variable
     ssh:
       format: "id_ed25519"
       copy_from: "${HOME}/.ssh"

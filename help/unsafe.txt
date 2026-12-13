@@ -1,8 +1,6 @@
 
   [38;2;189;147;249;1m# [m[38;2;189;147;249;1m⚙️ Unsafe[m[38;2;189;147;249;1m plugin[m
 
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
-
   [38;2;189;147;249;1m## [m[38;2;189;147;249;1mOverview[m
 
   The [38;2;255;184;108;1mmicroCI[m [38;2;80;250;123munsafe[m plugin runs custom shell commands [38;2;255;184;108;1mon the host[m, not inside a Docker container.
@@ -40,6 +38,9 @@
 
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Run shell commands"[0m
+        [38;5;212mdescription[0m: [38;5;228m"Execute commands directly on the host"[0m
+        [38;5;212menvs[0m:
+          [38;5;212mMY_VAR[0m: [38;5;228m"value"[0m    [38;5;61m# example environment variable[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: unsafe
           [38;5;212mbash[0m: |[38;5;228m[m
@@ -54,8 +55,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

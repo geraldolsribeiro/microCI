@@ -39,8 +39,13 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Manage artifacts in bucket"[0m
         [38;5;212mdescription[0m: [38;5;228m"Save artifact to MinIO, fetch artifact from MinIO"[0m
+        [38;5;212mdocker[0m: [38;5;228m"minio/mc:latest"[0m                 [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: host                             [38;5;61m# minio steps always use the host network[0m
         [38;5;212menvs[0m:
-          [38;5;212mHOME[0m: /tmp/
+          [38;5;212mHOME[0m: [38;5;228m"/tmp"[0m                            [38;5;61m# the mc CLI needs a writable HOME[0m
+          [38;5;212mMICROCI_MINIO_URL[0m: [38;5;228m"${MICROCI_MINIO_URL}"[0m                [38;5;61m# required; from env files[0m
+          [38;5;212mMICROCI_MINIO_ACCESS_KEY[0m: [38;5;228m"${MICROCI_MINIO_ACCESS_KEY}"[0m  [38;5;61m# required; from env files[0m
+          [38;5;212mMICROCI_MINIO_SECRET_KEY[0m: [38;5;228m"${MICROCI_MINIO_SECRET_KEY}"[0m  [38;5;61m# required; from env files[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: minio
           [38;5;212mbash[0m: |[38;5;228m[m
@@ -60,8 +65,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

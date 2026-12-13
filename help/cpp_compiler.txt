@@ -26,11 +26,11 @@
   [38;2;80;250;123mcpp_compiler[m is an [38;2;255;184;108;1mimage[m, not a dedicated step plugin — it is referenced via [38;2;80;250;123mdocker:[m and
   consumed through the [38;2;80;250;123mcpp[m/[38;2;80;250;123mclang-format[m/[38;2;80;250;123mcppcheck[m/[38;2;80;250;123mclang-tidy[m/[38;2;80;250;123mflawfinder[m steps.
 
-   Parameter   │    Type     │  Required   │ Description
-  ─────────────┼─────────────┼─────────────┼──────────────────────────────────────────────────────
-   [38;2;80;250;123mdocker[m      │   string    │     yes     │ [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m.
-   [38;2;80;250;123mname[m        │   string    │     yes     │ Usually [38;2;80;250;123mcpp[m (or a static-analysis plugin).
-   [38;2;80;250;123mbash[m        │   string    │ conditional │ Shell commands inside the container. Alternative [38;2;80;250;123msh[m.
+                      │
+  ────────────────────┼───────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mdocker[m             │ string; required. [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m.
+   [38;2;80;250;123mname[m               │ string; required. Usually [38;2;80;250;123mcpp[m (or a static-analysis plugin).
+   [38;2;80;250;123mbash[m               │ string; conditional. Shell commands inside the container. Alternative [38;2;80;250;123msh[m.
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mIncluded[m[38;2;189;147;249;1m tools[m
 
@@ -47,7 +47,7 @@
 
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Build C++ sources"[0m
-        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_cpp_compiler:latest"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_cpp_compiler:latest"[0m   [38;5;61m# default image for the cpp steps[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: cpp
           [38;5;212mbash[0m: |[38;5;228m[m
@@ -64,8 +64,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

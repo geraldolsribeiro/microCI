@@ -1,18 +1,16 @@
 #   # docker_build plugin
+#   This plugin builds a Docker image; it runs on the host (no container).
 #   
-#{{{
 steps:
   - name: "Build docker image"
     description: "Builds a docker image"
     plugin:
       name: docker_build
-      folder: folder_with_dockerfile
-      dockerfile: alternative.Dockerfile
-      target: intmain/my_image
-      version: 0.1.0
-      is_latest: true
-      push: false
-#}}}
+      folder: folder_with_dockerfile  # Optional; folder with the Dockerfile (default dockerfiles)
+      dockerfile: alternative.Dockerfile  # Optional; Dockerfile name (default Dockerfile)
+      target: intmain/my_image  # Optional; target image name (default my_image)
+      version: 0.1.0  # Optional; version tag (default 0.1.0)
+      is_latest: true  # Optional; also tag :latest (default false)
+      push: false  # Optional; push versioned and :latest tags (default false)
 
-# vim: spell spelllang=en
 

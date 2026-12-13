@@ -1,6 +1,5 @@
 #   # unsafe plugin
 #   
-#{{{
 steps:
   - name: "Execute commands on host"
     description: "Description of this step"
@@ -10,7 +9,7 @@ steps:
       # Tip: environment variables defined at .env or ~/.microCI.env are injected here during the execution
     plugin:
       name: unsafe
-      required:
+      required:  # Optional; check these commands/files exist before running
         commands:
           - hostname
           - whoami
@@ -19,4 +18,3 @@ steps:
       bash: |
         hostname
         whoami
-#}}}

@@ -52,10 +52,14 @@
 
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Build Raspberry Pi Pico firmware"[0m
-        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_raspberry_pico:latest"[0m
+        [38;5;212mdescription[0m: [38;5;228m"Description of this step"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_raspberry_pico:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                                    [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mPICO_BOARD[0m: [38;5;228m"pico2"[0m                            [38;5;61m# default; follows plugin.board[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: raspberry_pico
-          [38;5;212mboard[0m: pico2 [38;5;61m# pico | pico_w | pico2 | pico2_w[0m
+          [38;5;212mboard[0m: pico2                                   [38;5;61m# pico | pico_w | pico2 | pico2_w[0m
           [38;5;212mbash[0m: |[38;5;228m[m
   [38;5;228m[m  [38;5;228m        rm -rf build[m
   [38;5;228m[m  [38;5;228m        cmake -S . -B build[m
@@ -90,8 +94,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

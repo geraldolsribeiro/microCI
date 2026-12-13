@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `cppcheck` plugin under 
 ### Specific configuration
 
 | Field      | Description                                                                                                               |
-| ---        | ---                                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `name`     | string, required. Must be `cppcheck`.                                                                                     |
 | `options`  | array of string, optional. Extra cppcheck options (default `--enable=all`, `--inconclusive`, `--xml`, `--xml-version=2`). |
 | `include`  | array of string, optional. `-I` include directories.                                                                      |
@@ -37,6 +37,10 @@ Add a pipeline step in `.microCI.yml` and configure the `cppcheck` plugin under 
 steps:
   - name: "Create C++ code verification report - cppcheck"
     description: "Check C++ code and generate HTML report"
+    docker: "intmain/microci_cpp_compiler:latest"  # default image for this plugin
+    network: none                                  # default network for this plugin
+    envs:
+      MY_VAR: "value"                              # example environment variable
     plugin:
       name: "cppcheck"
       options:

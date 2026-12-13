@@ -16,13 +16,13 @@ Add a pipeline step in `.microCI.yml` and configure the `asciidoc` plugin under 
 
 ### Specific configuration
 
-| Parameter         |      Type       | Required | Description                                    |
-|-------------------|:---------------:|:--------:|------------------------------------------------|
-| `name`            |     string      |   yes    | Must be `asciidoc`.                            |
-| `output_format`   |     string      |    no    | Output format (default `html`; `html`, `pdf`). |
-| `destination_dir` |     string      |    no    | Destination dir (optional).                    |
-| `output`          |     string      |    no    | Output file, relative to `destination_dir`.    |
-| `input`           | array of string |    no    | List of AsciiDoc source files.                 |
+|                   |                                                                  |
+| ----------------- | ---------------------------------------------------------------- |
+| `name`            | string; required. Must be `asciidoc`.                            |
+| `output_format`   | string; optional. Output format (default `html`; `html`, `pdf`). |
+| `destination_dir` | string; optional. Destination dir (optional).                    |
+| `output`          | string; optional. Output file, relative to `destination_dir`.    |
+| `input`           | array of string; optional. List of AsciiDoc source files.        |
 
 ### Configuration notes
 
@@ -36,6 +36,10 @@ Add a pipeline step in `.microCI.yml` and configure the `asciidoc` plugin under 
 steps:
   - name: "Generate HTML from AsciiDoc"
     description: "Description of this step"
+    docker: "intmain/microci_asciidoc:latest"  # default image for this plugin
+    network: host                              # default network for this plugin
+    envs:
+      MY_VAR: "value"                          # example environment variable
     plugin:
       name: asciidoc
       output_format: html

@@ -46,6 +46,11 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Extract documentation"[0m
         [38;5;212mdescription[0m: [38;5;228m"Extract documentation from source code to a markdown file"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_docmd:0.3"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                        [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mDOCMD_TOC[0m: [38;5;228m"false"[0m                 [38;5;61m# default; follows plugin.toc[0m
+          [38;5;212mDOCMD_DETAILS[0m: [38;5;228m"false"[0m             [38;5;61m# default; follows plugin.details[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: [38;5;228m"docmd"[0m
           [38;5;212mtoc[0m: [38;5;212mfalse[0m
@@ -65,8 +70,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

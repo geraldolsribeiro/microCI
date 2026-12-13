@@ -1,6 +1,5 @@
 #   # plantuml plugin
 #   
-#{{{
 steps:
   - name: "Build diagrams"
     description: "Build diagrams from textual description"
@@ -12,6 +11,4 @@ steps:
       type: svg                               # Can be svg, png or pdf
       output_folder: "docs/diagrams/"         # Folder for saving generated diagrams
       config: "docs/diagrams/skinparams.iuml" # Common styles
-#}}}
 
-# vim: spell spelllang=pt,en

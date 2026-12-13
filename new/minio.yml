@@ -1,10 +1,16 @@
-# See **MinIO Client** documentation at <https://github.com/minio/mc>.
+#   # minio plugin
+#   
+#   See **MinIO Client** documentation at <https://github.com/minio/mc>.
+#   Defaults: docker image minio/mc:latest, network host.
+#   Required env vars: MICROCI_MINIO_URL, MICROCI_MINIO_ACCESS_KEY,
+#   MICROCI_MINIO_SECRET_KEY (define them in .env or ~/.microCI.env).
+#   
 steps:
   - name: "Manage artifacts in bucket"
     description: "Save artifact to MinIO, fetch artifact from MinIO"
     run_as: user
     envs:
-      HOME: /tmp/
+      HOME: /tmp/  # default; keep it to avoid $HOME permission errors
     plugin:
       name: minio
       bash: |

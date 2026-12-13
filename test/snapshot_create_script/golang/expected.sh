@@ -373,6 +373,10 @@ function step_build_golang_application() {
   local title=${title:0:60}
 
   echo -ne "[0;36m${title}[0m: "
+  local GOCACHE="/tmp/gocache"
+  local GOPATH="/tmp/gopath"
+  local HOME="/tmp"
+  local PATH="/tmp/gopath/bin:/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
   {
     (
@@ -392,6 +396,10 @@ function step_build_golang_application() {
         --name microci_build_golang_application_$(head -c 8 /proc/sys/kernel/random/uuid) \
         --network none \
         --workdir /microci_workspace \
+        --env GOCACHE="/tmp/gocache" \
+        --env GOPATH="/tmp/gopath" \
+        --env HOME="/tmp" \
+        --env PATH="/tmp/gopath/bin:/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
         "golang:latest" \
         /bin/bash -c "cd /microci_workspace \

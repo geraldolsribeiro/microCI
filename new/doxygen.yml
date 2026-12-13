@@ -1,6 +1,5 @@
 #   # doxygen plugin
 #   
-#{{{
 steps:
   - name: "Build documentation with doxygen"
     description: "Build documentation with doxygen"
@@ -13,5 +12,3 @@ steps:
         #header: header.html    # Optional
         #footer: footer.html    # Optional
         #stylesheet: style.css  # Optional
-#}}}
-# vim: spell spelllang=en

@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `clang-format` plugin un
 ### Specific configuration
 
 | Field    | Description                                                                                               |
-| ---      | ---                                                                                                       |
+| -------- | --------------------------------------------------------------------------------------------------------- |
 | `name`   | string, required. Must be `clang-format`.                                                                 |
 | `source` | array of string, optional. Files/globs to be formatted (e.g. `src/*.cpp`, `test/*.cpp`, `include/*.hpp`). |
 
@@ -34,6 +34,10 @@ Add a pipeline step in `.microCI.yml` and configure the `clang-format` plugin un
 steps:
   - name: "Format C++ code with clang-format"
     description: "Standardizes code formatting using rules"
+    docker: "intmain/microci_cpp_compiler:latest"  # default image for this plugin
+    network: none                                  # default network for this plugin
+    envs:
+      MY_VAR: "value"                              # example environment variable
     plugin:
       name: "clang-format"
       source:
