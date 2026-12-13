@@ -63,6 +63,12 @@ can be pointed at your own infrastructure or at local files (see below).
 
 ## Air-gapped by design
 
+<div align="center" markdown="1">
+
+![Your Pipeline. Your Perimeter. Your Control.](images/your_pipeline_your_perimeter_your_control.svg)
+
+</div>
+
 Air-gapped operation is not a mode microCI supports. It is the environment
 microCI assumes.
 

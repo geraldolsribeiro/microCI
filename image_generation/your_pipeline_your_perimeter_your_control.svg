@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  "Your Pipeline. Your Perimeter. Your Control."
+  Hand-editable SVG illustration. No external assets, no embedded fonts.
+
+  How to edit:
+  - Colors: every color is a literal in the class rules of <style> below.
+  - Text: every label is a real <text> element (search for the id comments).
+  - Pipeline stages: each stage is a <g class="stage"> — copy one to add more,
+    adjust the x positions of the cards and the arrows.
+  - Layout is absolute inside viewBox 0 0 1600 900; scales cleanly at any size.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="art-title art-desc">
+  <title id="art-title">Your Pipeline. Your Perimeter. Your Control.</title>
+  <desc id="art-desc">A CI/CD pipeline (source, build, test, package, deploy) contained entirely within an organization's security perimeter. Execution and artifacts stay inside the boundary; external services are optional, never required.</desc>
+
+  <style>
+    /* All colors live here. Palette: green = your perimeter, blue = flow,
+       red = refused externals, gray = optional outside world. */
+    text        { font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #1f2430; }
+    .title      { font-size: 42px; font-weight: 700; }
+    .perim-lab  { font-size: 22px; font-weight: 700; fill: #ffffff; letter-spacing: 1px; }
+    .perim-sub  { font-size: 17px; fill: #2e7d32; font-weight: 600; }
+    .stage-lab  { font-size: 23px; font-weight: 700; }
+    .stage-sub  { font-size: 15px; fill: #6b7280; }
+    .caption    { font-size: 19px; }
+    .caption-2  { font-size: 19px; font-weight: 700; fill: #1565c0; }
+    .ext-lab    { font-size: 17px; fill: #6b7280; font-weight: 600; }
+    .ext-note   { font-size: 15px; fill: #c62828; font-weight: 600; }
+    .pill       { font-size: 20px; font-weight: 700; fill: #0d47a1; }
+    .card       { fill: #ffffff; stroke: #2e7d32; stroke-width: 2.5; }
+    .icon       { fill: none; stroke: #2e7d32; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow      { stroke: #1565c0; stroke-width: 4; fill: none; }
+    .xmark      { stroke: #c62828; stroke-width: 5; stroke-linecap: round; }
+    .extbox     { fill: none; stroke: #9ca3af; stroke-width: 2; stroke-dasharray: 8 6; rx: 12; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1565c0"/>
+    </marker>
+  </defs>
+
+  <!-- ============ background ============ -->
+  <rect id="bg" x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+
+  <!-- ============ title ============ -->
+  <g id="title-block">
+    <text class="title" x="800" y="82" text-anchor="middle">Your Pipeline. Your Perimeter. Your Control.</text>
+  </g>
+
+  <!-- ============ security perimeter ============ -->
+  <g id="perimeter">
+    <!-- boundary: bold outer + dashed inner for emphasis -->
+    <rect x="240" y="180" width="1060" height="520" rx="30"
+          fill="#e8f5e9" stroke="#2e7d32" stroke-width="6"/>
+    <rect x="258" y="198" width="1024" height="484" rx="22"
+          fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="10 7" opacity="0.55"/>
+
+    <!-- label tab on the boundary -->
+    <g id="perimeter-label" transform="translate(280, 158)">
+      <rect x="0" y="0" width="470" height="46" rx="23" fill="#2e7d32"/>
+      <!-- shield + check icon -->
+      <g transform="translate(30, 23)">
+        <path d="M 0 -15 C 8 -11, 14 -10, 14 -3 C 14 7, 7 12, 0 16 C -7 12, -14 7, -14 -3 C -14 -10, -8 -11, 0 -15 Z"
+              fill="none" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M -6 0 L -1.5 5 L 7 -5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text class="perim-lab" x="60" y="30">YOUR SECURITY PERIMETER</text>
+    </g>
+
+    <!-- inside caption: infrastructure ownership -->
+    <text id="perimeter-sub" class="perim-sub" x="770" y="258" text-anchor="middle">Your servers &#183; your network &#183; your storage &#183; air-gap capable</text>
+
+    <!-- ============ pipeline stages ============ -->
+    <g id="pipeline">
+      <!-- arrows between stages -->
+      <g id="pipeline-arrows">
+        <line class="arrow" x1="457" y1="415" x2="477" y2="415" marker-end="url(#arrowhead)"/>
+        <line class="arrow" x1="659" y1="415" x2="679" y2="415" marker-end="url(#arrowhead)"/>
+        <line class="arrow" x1="861" y1="415" x2="881" y2="415" marker-end="url(#arrowhead)"/>
+        <line class="arrow" x1="1063" y1="415" x2="1083" y2="415" marker-end="url(#arrowhead)"/>
+      </g>
+
+      <!-- stage: source -->
+      <g id="stage-source" class="stage" transform="translate(281, 320)">
+        <rect class="card" x="0" y="0" width="170" height="190" rx="16"/>
+        <circle cx="85" cy="62" r="36" fill="none" stroke="#2e7d32" stroke-width="2" opacity="0.35"/>
+        <!-- </> icon -->
+        <g class="icon" transform="translate(85, 62)">
+          <polyline points="-10,-12 -20,0 -10,12"/>
+          <polyline points="10,-12 20,0 10,12"/>
+        </g>
+        <text class="stage-lab" x="85" y="135" text-anchor="middle">Source</text>
+        <text class="stage-sub" x="85" y="162" text-anchor="middle">your Git repository</text>
+      </g>
+
+      <!-- stage: build -->
+      <g id="stage-build" class="stage" transform="translate(483, 320)">
+        <rect class="card" x="0" y="0" width="170" height="190" rx="16"/>
+        <circle cx="85" cy="62" r="36" fill="none" stroke="#2e7d32" stroke-width="2" opacity="0.35"/>
+        <!-- gear icon -->
+        <g class="icon" transform="translate(85, 62)">
+          <circle cx="0" cy="0" r="11"/>
+          <g stroke-width="3">
+            <line x1="0" y1="-15" x2="0" y2="-20"/><line x1="0" y1="15" x2="0" y2="20"/>
+            <line x1="-15" y1="0" x2="-20" y2="0"/><line x1="15" y1="0" x2="20" y2="0"/>
+            <line x1="-11" y1="-11" x2="-14" y2="-14"/><line x1="11" y1="11" x2="14" y2="14"/>
+            <line x1="-11" y1="11" x2="-14" y2="14"/><line x1="11" y1="-11" x2="14" y2="-14"/>
+          </g>
+        </g>
+        <text class="stage-lab" x="85" y="135" text-anchor="middle">Build</text>
+        <text class="stage-sub" x="85" y="162" text-anchor="middle">compile &amp; link</text>
+      </g>
+
+      <!-- stage: test -->
+      <g id="stage-test" class="stage" transform="translate(685, 320)">
+        <rect class="card" x="0" y="0" width="170" height="190" rx="16"/>
+        <circle cx="85" cy="62" r="36" fill="none" stroke="#2e7d32" stroke-width="2" opacity="0.35"/>
+        <!-- check icon -->
+        <g class="icon" transform="translate(85, 62)">
+          <circle cx="0" cy="0" r="16"/>
+          <polyline points="-7,0 -2,6 8,-6"/>
+        </g>
+        <text class="stage-lab" x="85" y="135" text-anchor="middle">Test</text>
+        <text class="stage-sub" x="85" y="162" text-anchor="middle">verify quality</text>
+      </g>
+
+      <!-- stage: package -->
+      <g id="stage-package" class="stage" transform="translate(887, 320)">
+        <rect class="card" x="0" y="0" width="170" height="190" rx="16"/>
+        <circle cx="85" cy="62" r="36" fill="none" stroke="#2e7d32" stroke-width="2" opacity="0.35"/>
+        <!-- box icon -->
+        <g class="icon" transform="translate(85, 62)">
+          <rect x="-15" y="-8" width="30" height="22" rx="2"/>
+          <polyline points="-15,-8 0,-2 15,-8"/>
+          <line x1="0" y1="-2" x2="0" y2="14"/>
+        </g>
+        <text class="stage-lab" x="85" y="135" text-anchor="middle">Package</text>
+        <text class="stage-sub" x="85" y="162" text-anchor="middle">your artifacts</text>
+      </g>
+
+      <!-- stage: deploy -->
+      <g id="stage-deploy" class="stage" transform="translate(1089, 320)">
+        <rect class="card" x="0" y="0" width="170" height="190" rx="16"/>
+        <circle cx="85" cy="62" r="36" fill="none" stroke="#2e7d32" stroke-width="2" opacity="0.35"/>
+        <!-- deploy icon: up-arrow from tray -->
+        <g class="icon" transform="translate(85, 62)">
+          <polyline points="-14,4 -14,14 14,14 14,4"/>
+          <line x1="0" y1="8" x2="0" y2="-16"/>
+          <polyline points="-8,-8 0,-16 8,-8"/>
+        </g>
+        <text class="stage-lab" x="85" y="135" text-anchor="middle">Deploy</text>
+        <text class="stage-sub" x="85" y="162" text-anchor="middle">your targets</text>
+      </g>
+    </g>
+
+    <!-- inside footer caption: containment guarantee -->
+    <g id="containment-caption" transform="translate(770, 585)">
+      <text class="caption" x="0" y="0" text-anchor="middle">All execution and artifacts remain inside this boundary.</text>
+      <text class="caption-2" x="0" y="32" text-anchor="middle">No mandatory external services.</text>
+    </g>
+  </g>
+
+  <!-- ============ external world (optional, never required) ============ -->
+  <g id="external-world">
+    <rect class="extbox" x="1360" y="260" width="200" height="86"/>
+    <text class="ext-lab" x="1460" y="298" text-anchor="middle">External CI</text>
+    <text class="ext-lab" x="1460" y="322" text-anchor="middle">SaaS</text>
+
+    <rect class="extbox" x="1360" y="400" width="200" height="86"/>
+    <text class="ext-lab" x="1460" y="438" text-anchor="middle">Public artifact</text>
+    <text class="ext-lab" x="1460" y="462" text-anchor="middle">cloud</text>
+
+    <rect class="extbox" x="1360" y="540" width="200" height="86"/>
+    <text class="ext-lab" x="1460" y="578" text-anchor="middle">Vendor agents /</text>
+    <text class="ext-lab" x="1460" y="602" text-anchor="middle">telemetry</text>
+
+    <!-- refused connections: dashed line + X -->
+    <g id="refused-links">
+      <line x1="1358" y1="303" x2="1310" y2="330" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/>
+      <line class="xmark" x1="1326" y1="305" x2="1342" y2="321"/>
+      <line class="xmark" x1="1342" y1="305" x2="1326" y2="321"/>
+
+      <line x1="1358" y1="443" x2="1310" y2="443" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/>
+      <line class="xmark" x1="1326" y1="435" x2="1342" y2="451"/>
+      <line class="xmark" x1="1342" y1="435" x2="1326" y2="451"/>
+
+      <line x1="1358" y1="583" x2="1310" y2="556" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/>
+      <line class="xmark" x1="1326" y1="559" x2="1342" y2="575"/>
+      <line class="xmark" x1="1342" y1="559" x2="1326" y2="575"/>
+    </g>
+
+    <text class="ext-note" x="1460" y="672" text-anchor="middle">optional &#8212; never required</text>
+  </g>
+
+  <!-- ============ ownership chips ============ -->
+  <g id="ownership-chips" transform="translate(260, 762)">
+    <rect x="0" y="0" width="340" height="56" rx="28" fill="#e3f2fd"/>
+    <text class="pill" x="170" y="36" text-anchor="middle">You own the infrastructure</text>
+
+    <rect x="370" y="0" width="340" height="56" rx="28" fill="#e3f2fd"/>
+    <text class="pill" x="540" y="36" text-anchor="middle">Your code never leaves</text>
+
+    <rect x="740" y="0" width="340" height="56" rx="28" fill="#e3f2fd"/>
+    <text class="pill" x="910" y="36" text-anchor="middle">No mandatory external services</text>
+  </g>
+</svg>
