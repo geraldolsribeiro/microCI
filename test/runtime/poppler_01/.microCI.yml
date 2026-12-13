@@ -1,0 +1,8 @@
+steps:
+  - name: "Convert PDF to JPG with poppler"
+    docker: intmain/microci_poppler:latest
+    plugin:
+      name: bash
+      sh: |
+        pdftoppm -jpeg -singlefile repository-open-graph.pdf out
+        ls out.jpg > output.txt
