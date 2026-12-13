@@ -16,14 +16,14 @@ Add a pipeline step in `.microCI.yml` and configure the `git_publish` plugin und
 
 ### Specific configuration
 
-| Parameter      |   Type | Required | Description                                                                      |
-|----------------|-------:|---------:|----------------------------------------------------------------------------------|
-| `name`         | string |      yes | Must be `git_publish`.                                                           |
-| `git_url`      | string |      yes | URL of the target repository (e.g. `git@seuservidor.com.br:awesome_deploy.git`). |
-| `branch`       | string |       no | Branch to clone and push (default `main`, e.g. `gh-pages`).                      |
-| `copy_from`    | string |       no | Folder containing the files to copy (default `site`).                            |
-| `copy_to`      | string |       no | Destination folder inside the container (default `/tmp/microci_deploy`).         |
-| `clean_before` |   bool |       no | Remove all tracked files before copying the new ones (default `true`).           |
+| Field          | Description                                                                                        |
+| ---            | ---                                                                                                |
+| `name`         | string, required. Must be `git_publish`.                                                           |
+| `git_url`      | string, required. URL of the target repository (e.g. `git@seuservidor.com.br:awesome_deploy.git`). |
+| `branch`       | string, optional. Branch to clone and push (default `main`, e.g. `gh-pages`).                      |
+| `copy_from`    | string, optional. Folder containing the files to copy (default `site`).                            |
+| `copy_to`      | string, optional. Destination folder inside the container (default `/tmp/microci_deploy`).         |
+| `clean_before` | bool, optional. Remove all tracked files before copying the new ones (default `true`).             |
 
 ### Configuration notes
 

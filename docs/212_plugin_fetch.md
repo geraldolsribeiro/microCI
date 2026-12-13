@@ -20,20 +20,20 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 
 ### Specific configuration
 
-| Parameter                  |    Type |    Required | Description                                                                                         |
-|----------------------------|--------:|------------:|-----------------------------------------------------------------------------------------------------|
-| `name`                     |  string |         yes | Must be `fetch`.                                                                                    |
-| `target`                   |  string |          no | Default destination directory for fetched files (default `external/include`); overridable per item. |
-| `items`                    |   array |         yes | List of files or archives to fetch. Each item requires one of `git_archive`, `url` or `github`.     |
-| `items[].git_archive`      |  string | conditional | Git repository URL to archive and extract.                                                          |
-| `items[].url`              |  string | conditional | Direct URL to a single file.                                                                        |
-| `items[].github`           |  string | conditional | GitHub repository specifier in the form `owner/repo ref`.                                           |
-| `items[].target`           |  string |          no | Destination directory for the specific item.                                                        |
-| `items[].tag`              |  string |          no | Tag, branch, commit hash, or `HEAD` for Git archive downloads (default `master`).                   |
-| `items[].strip-components` | integer |          no | Removes leading path components from extracted archive entries.                                     |
-| `items[].files`            |   array | conditional | List of files or glob patterns to extract from an archive.                                          |
-| `items[].token`            |  string |          no | Authentication token for private repositories.                                                      |
-| `items[].offline`          |  string |          no | Local archive used as fallback when network access is unavailable.                                  |
+| Field                      | Description                                                                                                           |
+| ---                        | ---                                                                                                                   |
+| `name`                     | string, required. Must be `fetch`.                                                                                    |
+| `target`                   | string, optional. Default destination directory for fetched files (default `external/include`); overridable per item. |
+| `items`                    | array, required. List of files or archives to fetch. Each item requires one of `git_archive`, `url` or `github`.      |
+| `items[].git_archive`      | string, conditional. Git repository URL to archive and extract.                                                       |
+| `items[].url`              | string, conditional. Direct URL to a single file.                                                                     |
+| `items[].github`           | string, conditional. GitHub repository specifier in the form `owner/repo ref`.                                        |
+| `items[].target`           | string, optional. Destination directory for the specific item.                                                        |
+| `items[].tag`              | string, optional. Tag, branch, commit hash, or `HEAD` for Git archive downloads (default `master`).                   |
+| `items[].strip-components` | integer, optional. Removes leading path components from extracted archive entries.                                    |
+| `items[].files`            | array, conditional. List of files or glob patterns to extract from an archive.                                        |
+| `items[].token`            | string, optional. Authentication token for private repositories.                                                      |
+| `items[].offline`          | string, optional. Local archive used as fallback when network access is unavailable.                                  |
 
 ### Configuration notes
 

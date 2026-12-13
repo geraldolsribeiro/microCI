@@ -17,14 +17,14 @@ Add a pipeline step in `.microCI.yml` and configure the `docmd` plugin under `pl
 
 ### Specific configuration
 
-| Parameter     |                           Type | Required | Description                                                                                                                         |
-|---------------|-------------------------------:|---------:|-------------------------------------------------------------------------------------------------------------------------------------|
-| `name`        |                         string |      yes | Must be `docmd`.                                                                                                                    |
-| `toc`         |                           bool |       no | Enable/disable table of contents (default `false`).                                                                                 |
-| `details`     |                           bool |       no | Enable/disable HTML `<details>` tags (default `false`).                                                                             |
-| `show_source` |                           bool |       no | Enable/disable printing the source filename (default `false`).                                                                      |
-| `show_banner` |                           bool |       no | Enable/disable banner (default `true`).                                                                                             |
-| `items`       | array of [lang, input, output] |      yes | Documentation items to generate. `lang` is one of the available formats; `input` is the source file; `output` is the Markdown file. |
+| Field         | Description                                                                                                                                                                   |
+| ---           | ---                                                                                                                                                                           |
+| `name`        | string, required. Must be `docmd`.                                                                                                                                            |
+| `toc`         | bool, optional. Enable/disable table of contents (default `false`).                                                                                                           |
+| `details`     | bool, optional. Enable/disable HTML `<details>` tags (default `false`).                                                                                                       |
+| `show_source` | bool, optional. Enable/disable printing the source filename (default `false`).                                                                                                |
+| `show_banner` | bool, optional. Enable/disable banner (default `true`).                                                                                                                       |
+| `items`       | array of [lang, input, output], required. Documentation items to generate. `lang` is one of the available formats; `input` is the source file; `output` is the Markdown file. |
 
 ### Configuration notes
 

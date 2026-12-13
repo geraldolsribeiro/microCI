@@ -16,13 +16,13 @@ Add a pipeline step in `.microCI.yml` and configure the `git_deploy` plugin unde
 
 ### Specific configuration
 
-| Parameter   |   Type | Required | Description                                                                         |
-|-------------|-------:|---------:|-------------------------------------------------------------------------------------|
-| `name`      | string |      yes | Must be `git_deploy`.                                                               |
-| `repo`      | string |      yes | Repository URL (e.g. `git@gitlab.xyx.com.br:str/app_frontend_deploy.git`).          |
-| `git_dir`   | string |      yes | Location on the server where the local git repository is stored (separate-git-dir). |
-| `work_tree` | string |      yes | Location on the server where files will be deployed.                                |
-| `clean`     |   bool |       no | Remove tracked files before the checkout (default `true`).                          |
+| Field       | Description                                                                                           |
+| ---         | ---                                                                                                   |
+| `name`      | string, required. Must be `git_deploy`.                                                               |
+| `repo`      | string, required. Repository URL (e.g. `git@gitlab.xyx.com.br:str/app_frontend_deploy.git`).          |
+| `git_dir`   | string, required. Location on the server where the local git repository is stored (separate-git-dir). |
+| `work_tree` | string, required. Location on the server where files will be deployed.                                |
+| `clean`     | bool, optional. Remove tracked files before the checkout (default `true`).                            |
 
 ### Configuration notes
 

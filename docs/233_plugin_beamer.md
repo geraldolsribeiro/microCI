@@ -18,26 +18,26 @@ Add a pipeline step in `.microCI.yml` and configure the `beamer` plugin under `p
 
 ### Specific configuration
 
-| Parameter         |            Type | Required | Description                                                                |
-|-------------------|----------------:|---------:|----------------------------------------------------------------------------|
-| `name`            |          string |      yes | Must be `beamer`.                                                          |
-| `source`          | array of string |      yes | List of markdown source files, ordered.                                    |
-| `output`          |          string |       no | Output PDF file (default `output.pdf`).                                    |
-| `lang`            |          string |       no | Presentation language (default `pt-BR`).                                   |
-| `date`            |          string |       no | Presentation date (default `April 1, 2023`).                               |
-| `institute`       |          string |       no | Presentation institute (default `Institution name`).                       |
-| `title`           |          string |       no | Presentation title (default `Presentation title`).                         |
-| `subtitle`        |          string |       no | Presentation subtitle (default `Presentation subtitle`).                   |
-| `subject`         |          string |       no | PDF subject matter information (default `PDF subject matter information`). |
-| `slide-level`     |          string |       no | Slide-level (default `2`, the `##` level to start a new slide).            |
-| `aspectratio`     |          string |       no | Aspect ratio (default `169`, e.g. `169` = 16:9).                           |
-| `author`          | array of string |       no | List of authors (pdf property).                                            |
-| `keywords`        | array of string |       no | List of PDF keywords.                                                      |
-| `theme`           |          string |       no | `default` (default) or `STR`.                                              |
-| `natbib`          |            bool |       no | Use natbib citeproc (default `false`).                                     |
-| `bibliography`    |          string |       no | Bibliography reference file (`refs.bib`).                                  |
-| `links-as-notes`  |            bool |       no | Render links as notes.                                                     |
-| `header-includes` | array of string |       no | Package list added to the beamer header.                                   |
+| Field             | Description                                                                                  |
+| ---               | ---                                                                                          |
+| `name`            | string, required. Must be `beamer`.                                                          |
+| `source`          | array of string, required. List of markdown source files, ordered.                           |
+| `output`          | string, optional. Output PDF file (default `output.pdf`).                                    |
+| `lang`            | string, optional. Presentation language (default `pt-BR`).                                   |
+| `date`            | string, optional. Presentation date (default `April 1, 2023`).                               |
+| `institute`       | string, optional. Presentation institute (default `Institution name`).                       |
+| `title`           | string, optional. Presentation title (default `Presentation title`).                         |
+| `subtitle`        | string, optional. Presentation subtitle (default `Presentation subtitle`).                   |
+| `subject`         | string, optional. PDF subject matter information (default `PDF subject matter information`). |
+| `slide-level`     | string, optional. Slide-level (default `2`, the `##` level to start a new slide).            |
+| `aspectratio`     | string, optional. Aspect ratio (default `169`, e.g. `169` = 16:9).                           |
+| `author`          | array of string, optional. List of authors (pdf property).                                   |
+| `keywords`        | array of string, optional. List of PDF keywords.                                             |
+| `theme`           | string, optional. `default` (default) or `STR`.                                              |
+| `natbib`          | bool, optional. Use natbib citeproc (default `false`).                                       |
+| `bibliography`    | string, optional. Bibliography reference file (`refs.bib`).                                  |
+| `links-as-notes`  | bool, optional. Render links as notes.                                                       |
+| `header-includes` | array of string, optional. Package list added to the beamer header.                          |
 
 ### Configuration notes
 

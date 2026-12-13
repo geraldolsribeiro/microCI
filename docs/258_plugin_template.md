@@ -16,10 +16,10 @@ Add a pipeline step in `.microCI.yml` and configure the `template` plugin under 
 
 ### Specific configuration
 
-| Parameter |                                   Type | Required | Description           |
-|-----------|---------------------------------------:|---------:|-----------------------|
-| `name`    |                                 string |      yes | Must be `template`.   |
-| `items`   | array of [data_file, template, output] |      yes | List of render items. |
+| Parameter |                  Type                  | Required | Description           |
+|-----------|----------------------------------------|:--------:|-----------------------|
+| `name`    | string                                 |   yes    | Must be `template`.   |
+| `items`   | array of [data_file, template, output] |   yes    | List of render items. |
 
 ### Configuration notes
 

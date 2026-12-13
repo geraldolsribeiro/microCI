@@ -16,11 +16,11 @@ Add a pipeline step in `.microCI.yml` and configure the `mkdocs_material` plugin
 
 ### Specific configuration
 
-| Parameter |   Type | Required | Description                                                                                                                                                                 |
-|-----------|-------:|---------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `name`    | string |      yes | Must be `mkdocs_material`.                                                                                                                                                  |
-| `action`  | string |       no | mkdocs action (default `build`). `serve` runs `mkdocs serve --dev-addr=0.0.0.0:8000`; free-form actions are passed through verbatim, e.g. `build --site-dir nome_da_pasta`. |
-| `port`    | string |       no | Local port published by the container (default `8000`).                                                                                                                     |
+| Field    | Description                                                                                                                                                                                   |
+| ---      | ---                                                                                                                                                                                           |
+| `name`   | string, required. Must be `mkdocs_material`.                                                                                                                                                  |
+| `action` | string, optional. mkdocs action (default `build`). `serve` runs `mkdocs serve --dev-addr=0.0.0.0:8000`; free-form actions are passed through verbatim, e.g. `build --site-dir nome_da_pasta`. |
+| `port`   | string, optional. Local port published by the container (default `8000`).                                                                                                                     |
 
 ### Configuration notes
 

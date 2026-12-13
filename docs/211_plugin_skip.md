@@ -17,8 +17,8 @@ Add a pipeline step in `.microCI.yml` and set `plugin.name` to `skip`.
 ### Specific configuration
 
 | Parameter |   Type | Required | Description     |
-|-----------|-------:|---------:|-----------------|
-| `name`    | string |      yes | Must be `skip`. |
+|-----------|:------:|:--------:|-----------------|
+| `name`    | string |   yes    | Must be `skip`. |
 
 The `skip` plugin takes **no** additional plugin-specific fields. Any extra `plugin` keys are ignored by the parser.
 

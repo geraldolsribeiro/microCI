@@ -16,13 +16,13 @@ Add a pipeline step in `.microCI.yml` and configure the `pandoc` plugin under `p
 
 ### Specific configuration
 
-| Parameter   |            Type | Required | Description                                                                    |
-|-------------|----------------:|---------:|--------------------------------------------------------------------------------|
-| `name`      |          string |      yes | Must be `pandoc`.                                                              |
-| `inputs`    | array of string |       no | List of input files converted (default: none).                                 |
-| `output`    |          string |       no | Output file (default `output.pdf`).                                            |
-| `base_path` |          string |       no | Subdirectory inside the workspace used as the working directory (default `.`). |
-| `options`   | array of string |       no | Extra pandoc options (default `--pdf-engine=xelatex`).                         |
+| Field       | Description                                                                                      |
+| ---         | ---                                                                                              |
+| `name`      | string, required. Must be `pandoc`.                                                              |
+| `inputs`    | array of string, optional. List of input files converted (default: none).                        |
+| `output`    | string, optional. Output file (default `output.pdf`).                                            |
+| `base_path` | string, optional. Subdirectory inside the workspace used as the working directory (default `.`). |
+| `options`   | array of string, optional. Extra pandoc options (default `--pdf-engine=xelatex`).                |
 
 ### Configuration notes
 

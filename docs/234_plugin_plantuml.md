@@ -17,14 +17,14 @@ Add a pipeline step in `.microCI.yml` and configure the `plantuml` plugin under 
 
 ### Specific configuration
 
-| Parameter       |            Type | Required | Description                                                                  |
-|-----------------|----------------:|---------:|------------------------------------------------------------------------------|
-| `name`          |          string |      yes | Must be `plantuml`.                                                          |
-| `source`        | array of string |       no | Files/globs to scan (e.g. `src/**.cpp`, `docs/**.puml`).                     |
-| `type`          |          string |       no | Output format (default `png`; `svg`, `pdf`).                                 |
-| `output_folder` |          string |       no | Folder for generated diagrams (default `""`).                                |
-| `config`        |          string |       no | Common styles (`.iuml` file); e.g. `docs/diagrams/skinparams.iuml`.          |
-| `options`       | array of string |       no | Additional plantuml options (default `-nometadata`, `-charset utf-8`, `-r`). |
+| Field           | Description                                                                                             |
+| ---             | ---                                                                                                     |
+| `name`          | string, required. Must be `plantuml`.                                                                   |
+| `source`        | array of string, optional. Files/globs to scan (e.g. `src/**.cpp`, `docs/**.puml`).                     |
+| `type`          | string, optional. Output format (default `png`; `svg`, `pdf`).                                          |
+| `output_folder` | string, optional. Folder for generated diagrams (default `""`).                                         |
+| `config`        | string, optional. Common styles (`.iuml` file); e.g. `docs/diagrams/skinparams.iuml`.                   |
+| `options`       | array of string, optional. Additional plantuml options (default `-nometadata`, `-charset utf-8`, `-r`). |
 
 ### Configuration notes
 

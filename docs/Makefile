@@ -19,7 +19,8 @@ GLOW_STYLE=dracula
 # referenced file content (paths are repo-root relative, so the leading
 # docs/ is stripped) before rendering with glow.
 ../help/%.txt: ???_plugin_%.md
-	awk 'match($$0, /^--8<-- "([^"]+)"$$/, m) { path = m[1]; sub(/^docs\//, "", path); found = 0; while ((getline line < path) > 0) { print line; found = 1 }; close(path); if (!found) printf("snippet not found: %s\n", path) > "/dev/stderr"; next } { print }' $< | \
+	@echo "Creating $@..."
+	@awk 'match($$0, /^--8<-- "([^"]+)"$$/, m) { path = m[1]; sub(/^docs\//, "", path); found = 0; while ((getline line < path) > 0) { print line; found = 1 }; close(path); if (!found) printf("snippet not found: %s\n", path) > "/dev/stderr"; next } { print }' $< | \
 	  CLICOLOR_FORCE=1 glow --width 100 --style $(GLOW_STYLE) | sed 's/[[:space:]]*$$//' > $@
 
 ../bin/microCI:
