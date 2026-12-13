@@ -22,7 +22,7 @@ Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plu
 | `name`    | string, required. Must be `bash`.                                                                                                   |
 | `bash`    | string, conditional. Commands executed with `/bin/bash`. Alternative `sh` (`/bin/sh`) instead of this key.                          |
 | `sh`      | string, conditional. Commands executed with `/bin/sh`. Use when the image lacks `/bin/bash`. One of `bash` or `sh` must be present. |
-| `options` | array of string, optional. Extra options appended to the shell invocation (e.g. `-e`, `-x`). Any sequence of strings.               |
+| `options` | array of string, optional. Extra options for the shell itself, passed to the shell invocation before `-c` (e.g. `-e` exit on first error, `-x` trace commands). Any sequence of strings. |
 
 ### Configuration notes
 
@@ -46,7 +46,7 @@ steps:
         echo 'hello from microCI'
 ```
 
-With extra shell options:
+With extra shell options (they configure `bash` itself, not the `echo` command):
 
 ```yaml
 steps:
@@ -55,14 +55,14 @@ steps:
       name: bash
       bash: |
         echo 'hello from microCI'
-      options:
-        - "-e"
-        - "-x"
+      options:          # shell options, e.g. bash -e -x
+        - "-e"          # exit on first error
+        - "-x"          # trace each command
 ```
 
 ## Notes
 
-* `options` arguments are appended verbatim after the shell name and `-c` in the generated script.
+* `options` arguments are appended verbatim after the shell name (`/bin/bash` or `/bin/sh`) and before `-c` in the generated script: `bash -e -x -c "cd ... && ..."`.
 * `unsafe` (299) is the host-execution counterpart; see that page.
 
 --8<-- "docs/snippets/common-fields.md"
