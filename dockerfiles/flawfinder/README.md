@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/244_plugin_flawfinder.md`
+- Plugin documentation: `docs/plugins/244_plugin_flawfinder.md`
 
 ## Default plugin
 

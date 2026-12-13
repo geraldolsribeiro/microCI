@@ -1,6 +1,6 @@
 # AI agent skill: `microci-pipeline`
 
-An optional [skill](../skills/microci-pipeline/SKILL.md) for AI coding assistants (Cline, Claude Code, Codex CLI, Cursor, Copilot, Windsurf, OpenCode, pi, etc.) that lets you edit pipelines in plain language:
+An optional [skill](https://github.com/geraldolsribeiro/microCI/blob/master/skills/microci-pipeline/SKILL.md) for AI coding assistants (Cline, Claude Code, Codex CLI, Cursor, Copilot, Windsurf, OpenCode, pi, etc.) that lets you edit pipelines in plain language:
 
 > *"add a step that builds the docs with mkdocs and publishes them to github pages"*
 

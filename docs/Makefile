@@ -1,10 +1,10 @@
-# Convert ???_plugin_name.md -> ../help/name.txt
+# Convert plugins/???_plugin_name.md -> ../help/name.txt
 #
 # NOTE: after regenerating the help/*.txt files you must run
 # `make -C ../src` to refresh the matching ../include/help/*.hpp
 # (the help text is embedded into the binary as C arrays).
 # Typically: make -C docs clean && make -C docs && make -C src
-PLUGINS_TXT=$(foreach f,$(wildcard ???_plugin_*.md),../help/$(word 2,$(subst _plugin_, ,$(basename $(notdir $(f))))).txt)
+PLUGINS_TXT=$(foreach f,$(wildcard plugins/???_plugin_*.md),../help/$(word 2,$(subst _plugin_, ,$(basename $(notdir $(f))))).txt)
 
 .PHONY: all
 all: \
@@ -22,7 +22,7 @@ GLOW_STYLE=$(CURDIR)/glow-dracula.json
 # Expand MkDocs snippet markers `--8<-- "docs/snippets/x.md"` with the
 # referenced file content (paths are repo-root relative, so the leading
 # docs/ is stripped) before rendering with glow.
-../help/%.txt: ???_plugin_%.md
+../help/%.txt: plugins/???_plugin_%.md
 	@echo "Creating $@..."
 	@awk 'match($$0, /^--8<-- "([^"]+)"$$/, m) { path = m[1]; sub(/^docs\//, "", path); found = 0; while ((getline line < path) > 0) { print line; found = 1 }; close(path); if (!found) printf("snippet not found: %s\n", path) > "/dev/stderr"; next } { print }' $< | \
 	  CLICOLOR_FORCE=1 glow --width 100 --style $(GLOW_STYLE) | \
@@ -48,4 +48,4 @@ microCI_activity_diagram.puml: ../bin/microCI
 # (and everything derived from them).
 .PHONY: clean
 clean:
-	touch *.md
+	touch *.md plugins/*.md

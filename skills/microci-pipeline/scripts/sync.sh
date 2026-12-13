@@ -42,7 +42,15 @@ while IFS= read -r f; do
     [ -z "${f}" ] && continue
     cp "${f}" "${DOCS_DIR}/$(basename "${f}")"
     DOCS_COUNT=$((DOCS_COUNT + 1))
-done < <(find "${TMP_OUT}/${PREFIX}/docs" -maxdepth 1 -type f -name '[0-9][0-9][0-9]_*.md')
+done < <( { find "${TMP_OUT}/${PREFIX}/docs" -maxdepth 1 -type f -name '[0-9][0-9][0-9]_*.md';
+            find "${TMP_OUT}/${PREFIX}/docs/plugins" -type f -name '[0-9][0-9][0-9]_*.md' 2>/dev/null;
+            find "${TMP_OUT}/${PREFIX}/docs/integrations" -type f -name '[0-9][0-9][0-9]_*.md' 2>/dev/null; } )
+
+# Plugin index page (not numbered upstream); cached under a numbered name.
+if [ -f "${TMP_OUT}/${PREFIX}/docs/plugins/index.md" ]; then
+    cp "${TMP_OUT}/${PREFIX}/docs/plugins/index.md" "${DOCS_DIR}/000_plugins_index.md"
+    DOCS_COUNT=$((DOCS_COUNT + 1))
+fi
 
 TMPL_COUNT=0
 while IFS= read -r f; do

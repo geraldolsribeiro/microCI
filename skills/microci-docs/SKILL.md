@@ -57,7 +57,7 @@ match the template style.
 
 Keep consistent across: `index.md` (plugin list must match `docs/` and `new/`),
 `111_quick_start.md`, `113_environment_variables.md`, `120_help.md`, `121_activity_diagram.md`,
-`110_install.md`, `150_github.md`, `151_gitlab.md`, `999_pip.md`. See
+`110_install.md`, `integrations/150_github.md`, `integrations/151_gitlab.md`, `999_pip.md`. See
 `references/overall-docs.md` for the checklist.
 
 ## Template sync

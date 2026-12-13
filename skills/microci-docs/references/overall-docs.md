@@ -9,8 +9,8 @@ These pages are the overall (non-plugin) documentation. Keep them consistent wit
 | `docs/113_environment_variables.md` | Format table (`VAR=VALUE`, `VAR: VALUE`), `.env`/`.env.yml`/`$HOME/.microCI.env`, and that secrets are never hardcoded |
 | `docs/120_help.md` | Mirrors `microCI --help` — refresh from the binary, not by hand |
 | `docs/121_activity_diagram.md` | Activity diagram output (`microCI -A`) is documented |
-| `docs/150_github.md` / `151_gitlab.md` | Pipeline sources documented correctly for GitHub/GitLab |
-| `docs/155/156/157_server_configuration_*.md` | Registry/minio server configuration consistent |
+| `docs/integrations/150_github.md` / `151_gitlab.md` | Pipeline sources documented correctly for GitHub/GitLab |
+| `docs/integrations/155/156/157_server_configuration_*.md` | Registry/minio server configuration consistent |
 | `docs/999_pip.md` | pip/skill install instructions match the README |
 
 Rules

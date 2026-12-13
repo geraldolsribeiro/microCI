@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/230_plugin_mkdocs_material.md`
+- Plugin documentation: `docs/plugins/230_plugin_mkdocs_material.md`
 
 ## Default plugin
 

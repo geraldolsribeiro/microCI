@@ -38,7 +38,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/238_plugin_asciidoc.md`
+- Plugin documentation: `docs/plugins/238_plugin_asciidoc.md`
 
 ## Default plugin
 

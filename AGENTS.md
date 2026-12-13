@@ -26,7 +26,7 @@ It is written in modern C++ (C++20) and distributed as a single binary (`bin/mic
 | `bin/microCI`                              | Built single-file binary (committed).                                                                                                        |
 | `.microCI.yml`                             | This project's own pipeline (dogfooding: build, clang-tidy, cppcheck, docs).                                                                 |
 | `test/`                                    | Bash-based test suite: snapshot tests, per-plugin shell tests, `test/Makefile`.                                                              |
-| `docs/`                                    | MkDocs-based documentation (`mkdocs.yml`); one numbered `.md` file per plugin (`210_plugin_bash.md`, ...).                                   |
+| `docs/`                                    | MkDocs-based documentation (`mkdocs.yml`); plugin pages in `docs/plugins/` (`210_plugin_bash.md`, ...), third-party companion pages in `docs/integrations/` (`150_github.md`, ...).                                   |
 | `dockerfiles/`                             | Docker images used by plugins (e.g. cpp compiler image).                                                                                     |
 | `external/*.yml`                           | YAML definitions for fetching external dependencies.                                                                                         |
 | `new/`                                     | Example plugin YAML inputs.                                                                                                                  |
@@ -106,7 +106,7 @@ Adding a new plugin means:
    (see the `*PluginStepParser.hpp` includes and dispatch logic there).
 3. Add example YAML under `new/` if applicable (this is the base file;
    the embedded `include/new/*.hpp` is generated).
-4. Add documentation `docs/NNN_plugin_<name>.md` (numbered, next free
+4. Add documentation `docs/plugins/NNN_plugin_<name>.md` (numbered, next free
    number in the 2xx range), then run `make -C docs` to regenerate
    `help/<name>.txt`. Never write `help/*.txt` directly.
 5. Add a test under `test/` (snapshot + expected output).
@@ -122,7 +122,7 @@ vendored — regenerate it via its tool, never edit it by hand:
 
 | Never edit (generated / vendored)                                          | Source of truth (edit this instead)                                                               |
 |----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| `help/*.txt`                                                               | `docs/NNN_plugin_<name>.md` (rendered with `glow` by `docs/Makefile`: `make -C docs`)             |
+| `help/*.txt`                                                               | `docs/plugins/NNN_plugin_<name>.md` (rendered with `glow` by `docs/Makefile`: `make -C docs`)     |
 | `include/help/`                                                            | `help/*.txt` (embedded with `xxd` by `src/Makefile`). Do not edit.                                |
 | `include/new/`                                                             | `new/*.yml` / `new/*.md` (embedded with `xxd` by `src/Makefile`). Do not edit.                    |
 | `include/sh/`                                                              | `sh/*.sh` (embedded with `xxd` by `src/Makefile`). Do not edit.                                   |

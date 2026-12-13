@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/234_plugin_plantuml.md`
+- Plugin documentation: `docs/plugins/234_plugin_plantuml.md`
 
 ## Default plugin
 

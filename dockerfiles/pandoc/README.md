@@ -19,7 +19,7 @@ steps:
 ## Related documentation
 
 - **microCI** docs: https://microci.dev
-- Plugin documentation: `docs/232_plugin_pandoc.md`
+- Plugin documentation: `docs/plugins/232_plugin_pandoc.md`
 
 ## Default plugin
 
