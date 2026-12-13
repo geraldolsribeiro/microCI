@@ -1,0 +1,8 @@
+steps:
+  - name: "Fetch cpp-httplib header-only library"
+    description: "A C++ header-only HTTP/HTTPS server and client library"
+    plugin:
+      name: "fetch"
+      target: external/include
+      items:
+        - url: https://raw.githubusercontent.com/yhirose/cpp-httplib/refs/heads/master/httplib.h

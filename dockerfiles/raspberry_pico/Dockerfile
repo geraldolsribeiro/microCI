@@ -86,7 +86,7 @@ RUN git clone -b master --depth=1 https://github.com/raspberrypi/pico-sdk.git \
 # Set the mandatory environment variable for the build system
 ENV PICO_SDK_PATH=/opt/pico-sdk
 
-RUN curl -L https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.2.0-3/picotool-2.2.0-a4-x86_64-lin.tar.gz \
+RUN curl -L https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/picotool-2.3.1-x86_64-lin.tar.gz \
   | tar -xzf -
 ENV picotool_DIR=/opt/picotool
 

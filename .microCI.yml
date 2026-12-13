@@ -129,9 +129,9 @@ steps:
         mkdir -p site/
         cp github-pages/CNAME site/
         # README for https://github.com/geraldolsribeiro/microci.dev
-        cat docs/index.md | sed 's#<center>#<div align="center">#' | sed 's#</center>#</div>#' > site/README.md
+        cat docs/index.md | sed 's#<center>#<div align="center">#' | sed 's#</center>#</div>#' | sed 's#](160_ai_agent_skill.md)#](160_ai_agent_skill/)#' > site/README.md
         # README for https://github.com/geraldolsribeiro/microCI
-        cat docs/index.md | sed 's#](images/#](docs/images/#' > README.md
+        cat docs/index.md | sed 's#](images/#](docs/images/#' | sed 's#](160_ai_agent_skill.md)#](docs/160_ai_agent_skill.md)#' > README.md
 
   - name: "Build PDF documentation"
     description: "Build PDF documentation"
@@ -182,10 +182,10 @@ steps:
       bash: |
         apt update
         apt upgrade -y
-        apt install -y xxd libyaml-cpp-dev libspdlog-dev libssl-dev libzstd-dev upx-ucl equivs devscripts git-buildpackage glow zlib1g-dev
+        apt install -y xxd libyaml-cpp-dev libspdlog-dev libssl-dev libzstd-dev upx-ucl equivs devscripts git-buildpackage glow alien zlib1g-dev
         make -C docs clean
         make -C docs all
-        make -C src
+        make -C src USE_BIN_COMPRESSION=1
         chown $(id -u):$(id -g) -Rv bin/microCI
 
   - name: "Build docker image for microci_cpp_compiler"

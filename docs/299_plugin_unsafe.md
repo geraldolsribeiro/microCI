@@ -1,30 +1,51 @@
 # ⚙️ Unsafe plugin
 
-<div align="center" markdown="1">
+## Overview
 
-![Plugin common](images/microci-plugin_common.svg)
+The **microCI** `unsafe` plugin runs custom shell commands **on the host**, not inside a Docker container.
+Use it when a step needs shell commands on the host (e.g. for local access to host files or tools).
 
-</div>
+## Features
 
-## What it does
+* **Host execution** — commands run on the host, not in a container.
+* **Restricted field set** — `docker`, `network`, `volumes`, `run_as`, `devices`, `ssh` are rejected.
 
-Run custom shell commands into host, **not inside a Docker container**.
+## Setup and configuration
 
-## Why it exists
+Add a pipeline step in `.microCI.yml` and configure the `unsafe` plugin under `plugin`.
 
-The `bash` plugin keeps pipeline logic portable.
+(Note: `unsafe` rejects `docker`, `network`, `volumes`, `run_as`, `devices`, and `ssh` — the restricted set above does **not** apply.)
 
-## When to use it
+### Specific configuration
 
-Use `unsafe` when a step needs shell commands into host.
+| Field     | Description                                                                                                    |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
+| `name`    | string, required. Must be `unsafe`.                                                                            |
+| `bash`    | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`      | string, conditional. Commands executed (`/bin/sh`).                                                            |
+| `options` | array of string, optional. Extra options appended to the shell invocation.                                     |
+
+### Configuration notes
+
+* No container, no volume mounts, no devices — everything runs on the host.
+* `options` is passed verbatim after the shell name.
 
 ## Example
 
 ```yaml
 steps:
   - name: "Run shell commands"
+    description: "Execute commands directly on the host"
+    envs:
+      MY_VAR: "value"    # example environment variable
     plugin:
       name: unsafe
       bash: |
         echo 'hello from microCI'
 ```
+
+## Notes
+
+* Use `unsafe` only when host execution is genuinely required; use `bash` for containers.
+
+--8<-- "docs/snippets/common-fields.md"

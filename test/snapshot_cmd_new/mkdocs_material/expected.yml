@@ -1,6 +1,5 @@
 #   # mkdocs_material plugin
 #   
-#{{{
 ---
 steps:
   - name: "Build documentation"
@@ -30,6 +29,4 @@ steps:
       name: "mkdocs_material"
       action: "serve"
       port: 8000
-#}}}
 
-# vim: spell spelllang=pt,en

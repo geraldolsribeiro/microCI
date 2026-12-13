@@ -1,6 +1,6 @@
 steps:
   - name: "Fetch argh header-only library"
-    description: "Retrieve build dependencies from external sources."
+    description: "C++ Argh! A minimalist argument handler"
     plugin:
       name: "fetch"
       target: external/include

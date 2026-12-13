@@ -52,9 +52,21 @@ auto PluginStepParser::parseRunAs(const YAML::Node &step, const json &data, cons
     -> json {
   auto data_      = data;
   data_["RUN_AS"] = defaultValue;
+  data_["UID"]    = "$(id -u)";
+  data_["GID"]    = "$(id -g)";
+
   if (step["run_as"]) {
     data_["RUN_AS"] = step["run_as"].as<std::string>();
   }
+
+  if (step["uid"]) {
+    data_["UID"] = step["uid"].as<std::string>();
+  }
+
+  if (step["gid"]) {
+    data_["GID"] = step["gid"].as<std::string>();
+  }
+
   return data_;
 }
 
@@ -88,7 +100,7 @@ auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string
   // 2 - Plugin default
   if (!overrideDefaultImage.empty()) {
     dockerImage = overrideDefaultImage;
-    if (not isSkipPlugin) {     
+    if (not isSkipPlugin) {
       mMicroCI->AddDockerImage(overrideDefaultImage);
     }
   }
@@ -184,7 +196,7 @@ function step_{{ FUNCTION_NAME }}() {
 )",
                                      data);
   for (auto env : envs) {
-    mMicroCI->Script() << fmt::format("  local {}=\"{}\"\n", env.name, env.value);
+    mMicroCI->Script() << std::format("  local {}=\"{}\"\n", env.name, env.value);
   }
 
   mMicroCI->Script() << inja::render(R"(
@@ -264,9 +276,11 @@ void PluginStepParser::prepareRunDocker(const json &data, const std::set<Environ
       docker run)",
                                      data);
 
-  if (std::string{data["RUN_AS"]} != "root") {
+  if (std::string{data["RUN_AS"]} == "root") {
+    // Nothing to add
+  } else if (std::string{data["RUN_AS"]} == "user") {
     mMicroCI->Script() << inja::render(R"( \
-        --user $(id -u):$(id -g))",
+        --user {{UID}}:{{GID}})",  // --user $(id -u):$(id -g))",
                                        data);
   }
 
@@ -305,13 +319,13 @@ void PluginStepParser::prepareRunDocker(const json &data, const std::set<Environ
                                      data);
 
   for (auto &env : envs) {
-    mMicroCI->Script() << fmt::format(R"( \
+    mMicroCI->Script() << std::format(R"( \
         --env {}="{}")",
                                       env.name, env.value);
   }
 
   for (const auto &vol : volumes) {
-    mMicroCI->Script() << fmt::format(R"( \
+    mMicroCI->Script() << std::format(R"( \
         --volume "{}":"{}":{})",
                                       vol.source, vol.destination, vol.mode);
   }
@@ -359,7 +373,7 @@ void PluginStepParser::prepareRunDocker(const json &data, const std::set<Environ
     } else {
       auto gitSshCommandEnv = EnvironmentVariable{
           .name  = "GIT_SSH_COMMAND",
-          .value = fmt::format(
+          .value = std::format(
               "ssh -i /.microCI_ssh/{} -F /.microCI_ssh/config -o UserKnownHostsFile=/.microCI_ssh/known_hosts",
               sshKeyFormat)};
       envs_.insert(gitSshCommandEnv);

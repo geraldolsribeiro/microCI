@@ -10,7 +10,16 @@
 
 </div>
 
-## Why microCI exists
+**Built for environments where trust is non-negotiable.** **microCI** runs every
+stage of the pipeline—checkout, build, test, package, deploy—entirely inside
+your own security perimeter, so source code, artifacts, credentials, and
+deployment workflows never leave your infrastructure. For defense and military
+systems, that means deterministic, reproducible builds and full supply-chain
+control without external CI providers or vendor lock-in—trusted execution that
+can run in classified or air-gapped environments.
+[Enforce sovereignty](100_sovereignty.md).
+
+## Why microCI exists?
 
 Traditional CI systems lock your workflow to a vendor:
 
@@ -18,7 +27,7 @@ Traditional CI systems lock your workflow to a vendor:
 * GitLab CI -> GitLab
 * Jenkins -> Jenkins
 
-microCI breaks that lock-in.
+**microCI** breaks that lock-in.
 
 Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 
@@ -34,7 +43,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 
 </div>
 
-## What microCI does
+## What microCI does?
 
 ### Plugins
 
@@ -44,6 +53,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [git_deploy](220_plugin_git_deploy.md)
 * [git_publish](221_plugin_git_publish.md)
 * [mkdocs_material](230_plugin_mkdocs_material.md)
+* [mkdocs_material config](231_plugin_mkdocs_material_config.md)
 * [pandoc](232_plugin_pandoc.md)
 * [beamer](233_plugin_beamer.md)
 * [plantuml](234_plugin_plantuml.md)
@@ -52,6 +62,7 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [doxygen](237_plugin_doxygen.md)
 * [asciidoc](238_plugin_asciidoc.md)
 * [clang-format](240_plugin_clang-format.md)
+* [clang-format config](241_plugin_clang-format_config.md)
 * [cpp](241_plugin_cpp.md)
 * [clang-tidy](242_plugin_clang-tidy.md)
 * [cppcheck](243_plugin_cppcheck.md)
@@ -61,9 +72,16 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 * [npm](252_plugin_npm.md)
 * [raspberry_pico](253_plugin_raspberry_pico.md)
 * [cpp compiler image](254_plugin_cpp_compiler.md)
+* [mermaid](255_plugin_mermaid.md)
+* [docker_build](256_plugin_docker_build.md)
+* [vhdl-format](257_plugin_vhdl-format.md)
+* [template](258_plugin_template.md)
+* [poppler](259_plugin_poppler.md)
+* [golang](260_plugin_golang.md)
+* [unsafe](299_plugin_unsafe.md)
 
 
-microCI is built around a simple idea:
+**microCI** is built around a simple idea:
 
 * write it once
 * review it easily
@@ -109,9 +127,13 @@ microCI | bash
 
 </div>
 
-## Why it matters
+## AI agent skill: `microci-pipeline`
 
-microCI focuses on:
+An optional skill for AI coding assistants — see [AI agent skill: `microci-pipeline`](docs/160_ai_agent_skill.md).
+
+## Why it matters?
+
+**microCI** focuses on:
 
 * pipeline portability
 * auditability

@@ -1,0 +1,37 @@
+#   # golang plugin
+#   
+#   Defaults: docker image golang:latest, network none.
+#   Predefined env vars: GOPATH=/tmp/gopath, GOCACHE=/tmp/gocache, HOME=/tmp;
+#   PATH is also extended with /tmp/gopath/bin.
+#   Tip: you can remove the optional fields, the default values will be applied
+#   
+steps:
+  - name: "Build Golang application"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go build -o prog .
+
+  - name: "Run Golang tests"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go test ./... -v
+
+  - name: "Run Golang static analysis"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go vet ./...
+        gofmt -l .
+
+  - name: "Tidy Golang modules"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        go mod tidy
+        go mod verify

@@ -56,6 +56,7 @@
 #include "FlawfinderPluginStepParser.hpp"
 #include "GitDeployPluginStepParser.hpp"
 #include "GitPublishPluginStepParser.hpp"
+#include "GolangPluginStepParser.hpp"
 #include "JFrogPluginStepParser.hpp"
 #include "MinioPluginStepParser.hpp"
 #include "MkdocsMaterialPluginStepParser.hpp"
@@ -85,6 +86,7 @@
 #include "new/git_deploy.hpp"
 #include "new/git_publish.hpp"
 #include "new/gitlab-ci.hpp"
+#include "new/golang.hpp"
 #include "new/jfrog.hpp"
 #include "new/mermaid.hpp"
 #include "new/minio.hpp"
@@ -109,9 +111,11 @@
 #include "help/cpp.hpp"
 #include "help/unsafe.hpp"
 // #include "help/clang-format_config.hpp"
+#include "help/asciidoc.hpp"
 #include "help/clang-tidy.hpp"
 #include "help/cppcheck.hpp"
-// #include "help/docker_build.hpp"
+#include "help/default_docker_images.hpp"
+#include "help/docker_build.hpp"
 #include "help/docmd.hpp"
 #include "help/doxygen.hpp"
 #include "help/fetch.hpp"
@@ -119,31 +123,25 @@
 #include "help/git_deploy.hpp"
 #include "help/git_publish.hpp"
 // #include "help/gitlab-ci.hpp"
+#include "help/golang.hpp"
 #include "help/jfrog.hpp"
-// #include "help/mermaid.hpp"
+#include "help/mermaid.hpp"
 #include "help/minio.hpp"
 #include "help/mkdocs_material.hpp"
-// #include "help/mkdocs_material_config.hpp"
+#include "help/mkdocs_material_config.hpp"
 // #include "help/mkdocs_material_index.hpp"
-#include "help/asciidoc.hpp"
 #include "help/npm.hpp"
 #include "help/pandoc.hpp"
 #include "help/pikchr.hpp"
 #include "help/plantuml.hpp"
+#include "help/poppler.hpp"
 #include "help/raspberry_pico.hpp"
-// #include "help/poppler.hpp"
 #include "help/skip.hpp"
-// #include "help/template.hpp"
-// #include "help/vhdl-format.hpp"
+#include "help/template.hpp"
+#include "help/vhdl-format.hpp"
 
-// External
-#include "external/argh.hpp"
-#include "external/doctest.hpp"
-#include "external/fmt.hpp"
-#include "external/jwt-cpp.hpp"
-#include "external/lyra.hpp"
-#include "external/nlohmann_json.hpp"
-#include "external/spdlog.hpp"
+// External libraries fetch help
+#include "help/external.hpp"
 
 // main class
 #include "MicroCI.hpp"
@@ -164,6 +162,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "n", "new",
       "N", "number",
       "O", "only",
+      "S", "stop",
       "T", "test-config",
       "U", "update-db",
       "u", "update",
@@ -177,9 +176,10 @@ auto commandLineValidOptions() -> std::set<std::string> {
 //
 // ----------------------------------------------------------------------
 auto help() -> std::string {
-  return R"(
+  std::string mainHelp = R"(
 Options:
   -h,--help                Print this help
+  -h,--help plugin_name    Print plugin usage
   -V,--version             Print the microCI version
   -T,--test-config         Configuration test
   -A,--activity-diagram    Generate activity diagram
@@ -192,65 +192,43 @@ Options:
   -u,--update              Update microCI to stable stream
   -D,--update-dev          Update microCI to development stream
   -X,--uninstall           Uninstall
+  -S,--stop                Stop docker containers
   -i,--input file.yml      Load the configuration from file.yml
   -H,--home alt_home_dir   Alternative home directory
   -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
-  -n,--new skip            Create a placeholder step
-  -n,--new bash            Create a command line step
-  -n,--new cpp             Create a C++ command line build step
-  -n,--new docmd           Create a documentation step
+  -n,--new                 Print commands to create step
   -n,--new asciidoc        Create a documentation step
-  -n,--new mkdocs_material Create a documentation step
-  -n,--new doxygen         Create a documentation step
-  -n,--new pandoc          Create a document conversion step
-  -n,--new git_publish     Create a publish step
-  -n,--new git_deploy      Create a production deploy step
-  -n,--new plantuml        Create a diagram generation step
-  -n,--new pikchr          Create a diagram generation step
-  -n,--new mermaid         Create a diagram generation step
-  -n,--new clang-format    Create a code format step
-  -n,--new vhdl-format     Create a code format step
+  -n,--new bash            Create a command line step
   -n,--new beamer          Create a PDF presentation step
-  -n,--new fetch           Create a download external artfact step
-  -n,--new minio           Create a upload/download artifact step
-  -n,--new jfrog           Create a upload/download artifact step
-  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new clang-format    Create a code format step
   -n,--new clang-tidy      Create a C++ SAST step
-  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new cpp             Create a C++ command line build step
   -n,--new docker_build    Create a local docker build step
-  -n,--new template        Create a template step
+  -n,--new docmd           Create a documentation step
+  -n,--new doxygen         Create a documentation step
+  -n,--new fetch           Create a download external artfact step
+  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new git_deploy      Create a production deploy step
+  -n,--new git_publish     Create a publish step
+  -n,--new golang          Create a Golang build step
+  -n,--new jfrog           Create a upload/download artifact step
+  -n,--new mermaid         Create a diagram generation step
+  -n,--new minio           Create a upload/download artifact step
+  -n,--new mkdocs_material Create a documentation step
+  -n,--new pandoc          Create a document conversion step
+  -n,--new pikchr          Create a diagram generation step
+  -n,--new plantuml        Create a diagram generation step
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new skip            Create a placeholder step
+  -n,--new template        Create a template step
   -n,--new unsafe          Create a command line step in host
+  -n,--new vhdl-format     Create a code format step
 
-Fetch external options
-  -e,--external argh
-    C++ Argh! A minimalist argument handler
-    https://github.com/adishavit/argh
-
-  -e,--external doctest
-    The fastest feature-rich C++11/14/17/20/23 single-header testing framework
-    https://github.com/doctest/doctest
-
-  -e,--external fmt
-    A modern formatting library
-    https://github.com/fmtlib/fmt
-
-  -e,--external jwt-cpp
-    A header only library for creating and validating json web tokens in c++
-    https://github.com/Thalhammer/jwt-cpp
-
-  -e,--external lyra
-    A simple to use, composable, command line parser for C++ 11 and beyond
-    https://github.com/bfgroup/Lyra
-
-  -e,--external nlohmann_json
-    JSON for Modern C++
-    https://github.com/nlohmann/json
-
-  -e,--external spdlog
-    Fast C++ logging library.
-    https://github.com/gabime/spdlog
 )";
+
+  std::string externalHelp(reinterpret_cast<const char *>(external_help_txt), external_help_txt_len);
+  return mainHelp + externalHelp;
 }
 
 struct TemplateFile {
@@ -276,22 +254,22 @@ void mergeTemplateToFile(const std::string &yamlFileName, [[maybe_unused]] const
   auto folderPos = fileName.find_last_of("/");
   if (folderPos != std::string::npos) {
     auto folderName = fileName.substr(0, folderPos);
-    debugConsoleBox({fmt::format("Creating folder '{}'", folderName)});
+    debugConsoleBox({std::format("Creating folder '{}'", folderName)});
     std::filesystem::create_directories(folderName);
   }
 
   if (!tpl.appendIfExists and std::filesystem::exists(fileName)) {
-    debugConsoleBox({fmt::format("File '{}' already exists", fileName)});
+    debugConsoleBox({std::format("File '{}' already exists", fileName)});
     return;
   } else if (tpl.appendIfExists and std::filesystem::exists(fileName)) {
-    debugConsoleBox({fmt::format("The file '{}' was edited from the template", fileName)});
+    debugConsoleBox({std::format("The file '{}' was edited from the template", fileName)});
     std::string step{reinterpret_cast<char *>(tpl.fileContent), tpl.fileSize};
     step.erase(0, step.find("steps:") + 7);
     std::ofstream out(fileName, std::ios_base::app);
     out << "\n# --- PLEASE MERGE THE CONTENT BELOW TO YOUR RECIPE ---\n";
     out << step;
   } else {
-    debugConsoleBox({fmt::format("The file '{}' was created from the template", fileName)});
+    debugConsoleBox({std::format("The file '{}' was created from the template", fileName)});
     std::ofstream out(fileName);
     out.write(reinterpret_cast<char *>(tpl.fileContent), tpl.fileSize);
   }
@@ -576,6 +554,60 @@ void customTerminateHandler() {
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
+auto updateCmd() -> std::string {
+  return R"(
+echo "🚀 Updating to the latest stable release..."
+set -euo pipefail
+tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
+trap 'sudo rm -f "$tmp"' EXIT
+if sudo curl -fsSL \
+  https://github.com/geraldolsribeiro/microci/releases/latest/download/microCI \
+  --retry 3 --connect-timeout 15 --max-time 300 \
+  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
+  trap - EXIT
+  microCI --version
+else
+  echo "❌ Update failed; the existing microCI binary was preserved." >&2
+  exit 1
+fi
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+auto updateDevCmd() -> std::string {
+  return R"(
+echo "🚧 Updating to the development stream..."
+set -euo pipefail
+tmp=$(sudo mktemp /usr/bin/microCI.XXXXXX)
+trap 'sudo rm -f "$tmp"' EXIT
+if sudo curl -fsSL \
+  https://github.com/geraldolsribeiro/microci/releases/download/latest/microCI \
+  --retry 3 --connect-timeout 15 --max-time 300 \
+  -o "$tmp" && sudo test -s "$tmp" && sudo chmod 755 "$tmp" && sudo mv -f "$tmp" /usr/bin/microCI; then
+  trap - EXIT
+  microCI --version
+else
+  echo "❌ Update failed; the existing microCI binary was preserved." >&2
+  exit 1
+fi
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+auto uninstallCmd() -> std::string {
+  return R"(
+echo "🔥 Removing microCI..."
+sudo rm -f /usr/bin/microCI
+)";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
 auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
   //{{{
 
@@ -589,7 +621,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
       const auto it =
           std::find_if(validOptions.begin(), validOptions.end(), [&](const auto &opt) { return opt == flag; });
       if (it == validOptions.end()) {
-        criticalErrorConsoleBox({fmt::format("Invalid command line option: -{}", flag)});
+        criticalErrorConsoleBox({std::format("Invalid command line option: -{}", flag)});
         return 1;
       }
     }
@@ -598,38 +630,29 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
       const auto it =
           std::find_if(validOptions.begin(), validOptions.end(), [&](const auto &opt) { return opt == param.first; });
       if (it == validOptions.end()) {
-        criticalErrorConsoleBox({fmt::format("Invalid command line option: -{} {}", param.first, param.second)});
+        criticalErrorConsoleBox({std::format("Invalid command line option: -{} {}", param.first, param.second)});
         return 1;
       }
     }
 
     if (cmdl[{"-u", "--update"}]) {
-      std::cout << R"(
-echo "🚀 Updating to the latest stable release..."
-sudo curl -fsSL \
-  https://github.com/geraldolsribeiro/microci/releases/latest/download/microCI \
-  -o /usr/bin/microCI
-sudo chmod 755 /usr/bin/microCI
-microCI --version
-)";
+      std::cout << updateCmd() << std::endl;
       return 0;
     }
     if (cmdl[{"-D", "--update-dev"}]) {
-      std::cout << R"(
-echo "🚧 Updating to the development stream..."
-sudo curl -fsSL \
-  https://github.com/geraldolsribeiro/microci/releases/download/latest/microCI \
-  -o /usr/bin/microCI
-sudo chmod 755 /usr/bin/microCI
-microCI --version
-)";
+      std::cout << updateDevCmd() << std::endl;
       return 0;
     }
     if (cmdl[{"-X", "--uninstall"}]) {
-      std::cout << R"(
-echo "🔥 Removing microCI..."
-sudo rm -f /usr/bin/microCI
-)";
+      std::cout << uninstallCmd();
+      return 0;
+    }
+    if (cmdl[{"-S", "--stop"}]) {
+      std::cout << "docker ps -q --filter 'name=^microci_' | xargs --no-run-if-empty docker stop" << std::endl;
+      return 0;
+    }
+    if (cmdl[{"-V", "--version"}]) {
+      std::cout << microci::version() << std::endl;
       return 0;
     }
 
@@ -637,75 +660,77 @@ sudo rm -f /usr/bin/microCI
 
     uCI.SetAppendLog(cmdl[{"-a", "--append-log"}]);
 
-    uCI.RegisterPlugin("skip", std::make_shared<SkipPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("bash", std::make_shared<BashPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("asciidoc", std::make_shared<AsciidocPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("docmd", std::make_shared<DocmdPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("doxygen", std::make_shared<DoxygenPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("beamer", std::make_shared<BeamerPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("plantuml", std::make_shared<PlantumlPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("pikchr", std::make_shared<PikchrPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("mermaid", std::make_shared<MermaidPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("git_deploy", std::make_shared<GitDeployPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("git_publish", std::make_shared<GitPublishPluginStepParser>(&uCI));
+    // clang-format off
+    uCI.RegisterPlugin("skip",            std::make_shared<SkipPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("bash",            std::make_shared<BashPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("asciidoc",        std::make_shared<AsciidocPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("docmd",           std::make_shared<DocmdPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("doxygen",         std::make_shared<DoxygenPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("beamer",          std::make_shared<BeamerPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("plantuml",        std::make_shared<PlantumlPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("pikchr",          std::make_shared<PikchrPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("mermaid",         std::make_shared<MermaidPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("git_deploy",      std::make_shared<GitDeployPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("git_publish",     std::make_shared<GitPublishPluginStepParser>(&uCI));
     uCI.RegisterPlugin("mkdocs_material", std::make_shared<MkdocsMaterialPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("cppcheck", std::make_shared<CppCheckPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("cpp", std::make_shared<CppPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("clang-tidy", std::make_shared<ClangTidyPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("clang-format", std::make_shared<ClangFormatPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("vhdl-format", std::make_shared<VHDLFormatPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("fetch", std::make_shared<FetchPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("minio", std::make_shared<MinioPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("jfrog", std::make_shared<JFrogPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("flawfinder", std::make_shared<FlawfinderPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("docker_build", std::make_shared<DocmdPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("pandoc", std::make_shared<PandocPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("asciidoc", std::make_shared<AsciidocPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("template", std::make_shared<TemplatePluginStepParser>(&uCI));
-    uCI.RegisterPlugin("raspberry_pico", std::make_shared<RaspberryPicoPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("unsafe", std::make_shared<UnsafePluginStepParser>(&uCI));
+    uCI.RegisterPlugin("cppcheck",        std::make_shared<CppCheckPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("cpp",             std::make_shared<CppPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("clang-tidy",      std::make_shared<ClangTidyPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("clang-format",    std::make_shared<ClangFormatPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("vhdl-format",     std::make_shared<VHDLFormatPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("golang",          std::make_shared<GolangPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("fetch",           std::make_shared<FetchPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("minio",           std::make_shared<MinioPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("jfrog",           std::make_shared<JFrogPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("flawfinder",      std::make_shared<FlawfinderPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("docker_build",    std::make_shared<DocmdPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("pandoc",          std::make_shared<PandocPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("asciidoc",        std::make_shared<AsciidocPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("template",        std::make_shared<TemplatePluginStepParser>(&uCI));
+    uCI.RegisterPlugin("raspberry_pico",  std::make_shared<RaspberryPicoPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("unsafe",          std::make_shared<UnsafePluginStepParser>(&uCI));
+    // clang-format on
 
     loadMicroCIEnviromentVariables(uCI, envp);
     loadGitlabEnvironmentVariables(uCI, envp);
-
-    // Print version and exit
-    if (cmdl[{"-V", "--version"}]) {
-      std::cout << microci::version() << std::endl;
-      return 0;
-    }
 
     std::map<std::string, std::string> helps;
 #define MICROCI_HELP(NAME) \
   helps.insert(            \
       make_pair(#NAME, std::string(reinterpret_cast<const char *>(___help_##NAME##_txt), ___help_##NAME##_txt_len)));
+    MICROCI_HELP(asciidoc);
     MICROCI_HELP(bash);
     MICROCI_HELP(beamer)
-    MICROCI_HELP(cpp)
     MICROCI_HELP(clang_format);
+    // MICROCI_HELP(clang_format_config);
     MICROCI_HELP(clang_tidy);
+    MICROCI_HELP(cpp)
     MICROCI_HELP(cppcheck);
-    // MICROCI_HELP(docker_build);
+    MICROCI_HELP(default_docker_images);
+    MICROCI_HELP(docker_build);
     MICROCI_HELP(docmd);
     MICROCI_HELP(doxygen);
     MICROCI_HELP(fetch);
     MICROCI_HELP(flawfinder);
     MICROCI_HELP(git_deploy);
+    // MICROCI_HELP(gitlab_ci);
     MICROCI_HELP(git_publish);
+    MICROCI_HELP(golang);
     MICROCI_HELP(jfrog);
-    // MICROCI_HELP(mermaid);
+    MICROCI_HELP(mermaid);
     MICROCI_HELP(minio);
     MICROCI_HELP(mkdocs_material);
-    MICROCI_HELP(mkdocs_material);
-    MICROCI_HELP(mkdocs_material);
+    MICROCI_HELP(mkdocs_material_config);
+    // MICROCI_HELP(mkdocs_material_index);
     MICROCI_HELP(npm);
-    MICROCI_HELP(asciidoc);
     MICROCI_HELP(pandoc);
     MICROCI_HELP(pikchr);
     MICROCI_HELP(plantuml);
-    MICROCI_HELP(skip);
+    MICROCI_HELP(poppler);
     MICROCI_HELP(raspberry_pico);
-    // MICROCI_HELP(template);
-    // MICROCI_HELP(vhdl_format);
+    MICROCI_HELP(skip);
+    MICROCI_HELP(template);
+    MICROCI_HELP(vhdl_format);
 #undef MICROCI_HELP
 
     // Print help and exit
@@ -714,7 +739,10 @@ sudo rm -f /usr/bin/microCI
       if (pluginName.empty()) {
         std::cout << microci::banner() << help() << std::endl;
       } else {
-        if (helps.count(pluginName) == 0) {
+        if (pluginName == "external") {  // special case, external is not a plugin
+          std::string externalHelp(reinterpret_cast<const char *>(external_help_txt), external_help_txt_len);
+          std::cout << externalHelp << std::endl;
+        } else if (helps.count(pluginName) == 0) {
           std::cout << "Use microCI --help <pluginName>" << std::endl;
           for (const auto &[name, _] : helps) {
             std::cout << "microCI --help " << name << std::endl;
@@ -753,22 +781,22 @@ sudo rm -f /usr/bin/microCI
           auto folderPos = fileName.find_last_of("/");
           if (folderPos != std::string::npos) {
             auto folderName = fileName.substr(0, folderPos);
-            debugConsoleBox({fmt::format("Creating folder '{}'", folderName)});
+            debugConsoleBox({std::format("Creating folder '{}'", folderName)});
             std::filesystem::create_directories(folderName);
           }
 
           if (!tpl.appendIfExists and std::filesystem::exists(fileName)) {
-            debugConsoleBox({fmt::format("File '{}' already exists", fileName)});
+            debugConsoleBox({std::format("File '{}' already exists", fileName)});
             continue;
           } else if (tpl.appendIfExists and std::filesystem::exists(fileName)) {
-            debugConsoleBox({fmt::format("The file '{}' was edited from the template", fileName)});
+            debugConsoleBox({std::format("The file '{}' was edited from the template", fileName)});
             std::string step{reinterpret_cast<char *>(tpl.fileContent), tpl.fileSize};
             step.erase(0, step.find("steps:") + 7);
             out.open(fileName, std::ios_base::app);
             out << "\n# --- PLEASE MERGE THE CONTENT BELOW TO YOUR CONFIG ---\n";
             out << step;
           } else {
-            debugConsoleBox({fmt::format("The config file '{}' was created from the template", fileName)});
+            debugConsoleBox({std::format("The config file '{}' was created from the template", fileName)});
             out.open(fileName);
             out.write(reinterpret_cast<char *>(tpl.fileContent), tpl.fileSize);
           }
@@ -779,9 +807,9 @@ sudo rm -f /usr/bin/microCI
       }
 
       std::vector<std::string> msgs;
-      msgs.push_back(fmt::format("Invalid config type: {}", newConfig));
+      msgs.push_back(std::format("Invalid config type: {}", newConfig));
       for (auto it = templates.begin(), end = templates.end(); it != end; it = templates.upper_bound(it->first)) {
-        msgs.push_back(fmt::format("Use: microCI --config {}", it->first));
+        msgs.push_back(std::format("Use: microCI --config {}", it->first));
       }
       criticalErrorConsoleBox(msgs);
       return -1;
@@ -790,7 +818,15 @@ sudo rm -f /usr/bin/microCI
 
     // Create or update the configuration file
     auto newType = std::string{};
-    if ((cmdl({"-n", "--new"}) >> newType)) {
+    if ((cmdl({"-n", "--new"}) >> newType) or cmdl[{"-n", "--new"}]) {
+      if (newType.empty()) {
+        std::cout << "Use one of the following options: " << std::endl;
+        for (const auto &pluginName : uCI.PluginNames()) {
+          std::cout << std::format("    microCI --new {:20} microCI --help {}", pluginName, pluginName) << std::endl;
+        }
+        return 0;
+      }
+
       std::multimap<TemplateType, TemplateFile> templates;
 
 #define MICROCI_TPL(APPEND_IF_EXISTS, TYPE, FILE_NAME, FILE_EXTENSION, INCLUDE_VAR_NAME)         \
@@ -815,6 +851,7 @@ sudo rm -f /usr/bin/microCI
       MICROCI_TPL(true,  "mermaid",         ".microCI.yml",  yml, mermaid);
       MICROCI_TPL(true,  "vhdl-format",     ".microCI.yml",  yml, vhdl_format);
       MICROCI_TPL(true,  "cpp",             ".microCI.yml",  yml, cpp);
+      MICROCI_TPL(true,  "golang",          ".microCI.yml",  yml, golang);
       MICROCI_TPL(true,  "clang-format",    ".microCI.yml",  yml, clang_format);
       MICROCI_TPL(false, "clang-format",    ".clang-format", yml, clang_format_config);
       MICROCI_TPL(true,  "beamer",          ".microCI.yml",  yml, beamer);
@@ -827,6 +864,8 @@ sudo rm -f /usr/bin/microCI
       MICROCI_TPL(true,  "pandoc",          ".microCI.yml",  yml, pandoc);
       MICROCI_TPL(true,  "template",        ".microCI.yml",  yml, template);
       MICROCI_TPL(true,  "raspberry_pico",  ".microCI.yml",  yml, raspberry_pico);
+      MICROCI_TPL(true,  "poppler",         ".microCI.yml",  yml, poppler);
+      MICROCI_TPL(true,  "unsafe",          ".microCI.yml",  yml, unsafe);
       // clang-format on
 #undef MICROCI_TPL
 
@@ -842,10 +881,10 @@ sudo rm -f /usr/bin/microCI
         return 0;  // All done
       }
       std::vector<std::string> msgs;
-      msgs.push_back(fmt::format("Invalid plugin type: {}", newType));
+      msgs.push_back(std::format("Invalid plugin type: {}", newType));
       msgs.push_back("");
       for (auto it = templates.begin(), end = templates.end(); it != end; it = templates.upper_bound(it->first)) {
-        msgs.push_back(fmt::format("microCI --new {}", it->first));
+        msgs.push_back(std::format("microCI --new {}", it->first));
       }
       criticalErrorConsoleBox(msgs);
       return 1;
@@ -866,6 +905,7 @@ sudo rm -f /usr/bin/microCI
       MICROCI_TPL(true, "lyra",          ".microCI.yml", yml, lyra);
       MICROCI_TPL(true, "nlohmann_json", ".microCI.yml", yml, nlohmann_json);
       MICROCI_TPL(true, "spdlog",        ".microCI.yml", yml, spdlog);
+      MICROCI_TPL(true, "cpp-httplib",   ".microCI.yml", yml, cpp_httplib);
       // clang-format on
 #undef MICROCI_TPL
 
@@ -882,17 +922,17 @@ sudo rm -f /usr/bin/microCI
       }
 
       std::vector<std::string> msgs;
-      msgs.push_back(fmt::format("Invalid external: {}", external));
+      msgs.push_back(std::format("Invalid external: {}", external));
       msgs.push_back("");
       for (auto it = templates.begin(), end = templates.end(); it != end; it = templates.upper_bound(it->first)) {
-        msgs.push_back(fmt::format("microCI --external {}", it->first));
+        msgs.push_back(std::format("microCI --external {}", it->first));
       }
       criticalErrorConsoleBox(msgs);
       return 1;
     }
 
     if (!std::filesystem::exists(yamlFileName)) {
-      auto msg = fmt::format("The input file '{}' was not found", yamlFileName);
+      auto msg = std::format("The input file '{}' was not found", yamlFileName);
       criticalErrorConsoleBox({msg});
       return 1;
     }
@@ -931,7 +971,7 @@ sudo rm -f /usr/bin/microCI
 
     if (!uCI.ReadConfig(yamlFileName)) {
       std::cout << microci::banner() << std::endl;
-      auto msg = fmt::format("Failure reading the file '{}'", yamlFileName);
+      auto msg = std::format("Failure reading the file '{}'", yamlFileName);
       criticalErrorConsoleBox({msg});
       return 1;
     }
@@ -960,7 +1000,7 @@ sudo rm -f /usr/bin/microCI
         }
         auto CI = YAML::LoadFile(yamlFileName);
 
-        std::string pwd = std::filesystem::absolute(yamlFileName).parent_path().lexically_normal();
+        std::string pwd = std::filesystem::absolute(yamlFileName).parent_path().lexically_normal().string();
         if (pwd.at(pwd.size() - 1) == '/') {
           pwd.erase(pwd.size() - 1);  // remove a barra no final
         }
@@ -973,9 +1013,9 @@ sudo rm -f /usr/bin/microCI
           gitRemoteOrigin = gitConfigIni["remote \"origin\""]["url"].as<std::string>();
         }
 
-        debugConsoleBox({fmt::format("PWD: {}", pwd)});
-        debugConsoleBox({fmt::format("Git config: {}", gitConfigFilename)});
-        debugConsoleBox({fmt::format("Git origin: {}", gitRemoteOrigin)});
+        debugConsoleBox({std::format("PWD: {}", pwd)});
+        debugConsoleBox({std::format("Git config: {}", gitConfigFilename)});
+        debugConsoleBox({std::format("Git origin: {}", gitRemoteOrigin)});
 
         auto pwdRepoId = std::string{"_"};  // avoid keys starting with a number
 
@@ -1005,7 +1045,7 @@ sudo rm -f /usr/bin/microCI
 
         size_t stepNo = 0;
         for (auto step : CI["steps"]) {
-          debugConsoleBox({fmt::format("{} {}", stepNo, step["name"].as<std::string>())});
+          debugConsoleBox({std::format("{} {}", stepNo, step["name"].as<std::string>())});
           dbJson["repos"][pwdRepoId]["steps"][stepNo]["name"]   = step["name"].as<std::string>();
           dbJson["repos"][pwdRepoId]["steps"][stepNo]["plugin"] = step["plugin"]["name"].as<std::string>();
           dbJson["repos"][pwdRepoId]["steps"][stepNo]["only"]   = bool(step["only"]);

@@ -1,20 +1,119 @@
 
-[95;1m[0m[95;1m[0m  [95;1m# [0m[95;1m📦 jfrog[0m[95;1m plugin[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mWhat it[0m[95;1m does[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m  [97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m[97m[0m  [97mInteract with artifact repositories from a[0m[97m pipeline.[0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m  [97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mWhy it[0m[95;1m exists[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m  [97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m[97m[0m  [97mUse [0m[92mjfrog[0m[97m when a pipeline needs to upload, download, or manage artifacts without leaving the[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97msame YAML-defined[0m[97m workflow.[0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m  [97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mExample[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m  [97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[38;5;212m[0m[97m[0m  [97m [0m[97m [0m[38;5;212msteps[0m[38;5;231m:[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m  [0m[38;5;231m- [0m[38;5;212mname[0m[38;5;231m:[0m[38;5;231m [0m[38;5;228m"Publish artifacts"[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m    [0m[38;5;212mplugin[0m[38;5;231m:[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m      [0m[38;5;212mname[0m[38;5;231m:[0m[38;5;231m [0m[38;5;228m"jfrog"[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m      [0m[38;5;212maction[0m[38;5;231m:[0m[38;5;231m [0m[38;5;228m"upload"[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m
+  [38;2;189;147;249;1m# [m[38;2;189;147;249;1m📦 jfrog[m[38;2;189;147;249;1m plugin[m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mOverview[m
+
+  The [38;2;255;184;108;1mmicroCI[m [38;2;80;250;123mjfrog[m plugin interacts with artifact repositories from a pipeline.
+  Use it when a pipeline needs to upload, download, or manage artifacts without leaving the same
+  YAML-defined workflow.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mFeatures[m
+
+  • [38;2;255;184;108;1mArtifact upload/download[m — CLI commands from [38;2;80;250;123mjfrog-cli[m invoked inside the container.
+  • [38;2;255;184;108;1mToken-based auth[m — [38;2;80;250;123mJFROG_ACCESS_TOKEN[m and [38;2;80;250;123mJFROG_URL[m injected from the environment files.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mSetup and[m[38;2;189;147;249;1m configuration[m
+
+  Add a pipeline step in [38;2;80;250;123m.microCI.yml[m and configure the [38;2;80;250;123mjfrog[m plugin under [38;2;80;250;123mplugin[m.
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
+
+   Field │ Description
+  ───────┼────────────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m  │ string, required. Must be [38;2;80;250;123mjfrog[m.
+   [38;2;80;250;123mbash[m  │ string, conditional. Commands executed ([38;2;80;250;123m/bin/bash[m). Alternative [38;2;80;250;123msh[m. One of [38;2;80;250;123mbash[m or [38;2;80;250;123msh[m
+         │ must be present.
+   [38;2;80;250;123msh[m    │ string, conditional. Commands executed ([38;2;80;250;123m/bin/sh[m).
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
+
+  • [38;2;80;250;123mJFROG_ACCESS_TOKEN[m and [38;2;80;250;123mJFROG_URL[m are [38;2;255;184;108;1mrequired[m environment variables (see [38;2;80;250;123m.env[m / [38;2;80;250;123m.env.yml[m /
+  [38;2;80;250;123m$HOME/.microCI.env[m).
+  • Each command receives [38;2;80;250;123m--url=$JFROG_URL --access-token=$JFROG_ACCESS_TOKEN[m appended.
+  • Default image is [38;2;80;250;123mreleases-docker.jfrog.io/jfrog/jfrog-cli-full-v2-jf[m; network is [38;2;80;250;123mhost[m.
+  • See ]8;id=1664932469;https://jfrog.com/help/r/jfrog-applications-and-cli-documentation/jfrog-cli[38;2;255;121;198mjfrog CLI docs[m]8;; [38;2;139;233;253;4m]8;id=1664932469;https://jfrog.com/help/r/jfrog-applications-and-cli-documentation/jfrog-clihttps://jfrog.com/help/r/jfrog-applications-and-cli-documentation/jfrog-cli]8;;[m
+  for the [38;2;80;250;123mjf[m command surface.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mExample[m
+
+    [38;5;212msteps[0m:
+      - [38;5;212mname[0m: [38;5;228m"Save artifact to jfrog artifact"[0m
+        [38;5;212mdescription[0m: [38;5;228m"Description of this step"[0m
+        [38;5;61m# default image for this plugin[0m
+        [38;5;212mdocker[0m: [38;5;228m"releases-docker.jfrog.io/jfrog/jfrog-cli-full-v2-jf"[0m
+        [38;5;212mnetwork[0m: host                             [38;5;61m# jfrog steps always use the host network[0m
+        [38;5;212menvs[0m:
+          [38;5;212mHOME[0m: [38;5;228m"/tmp"[0m                            [38;5;61m# the jfrog CLI needs a writable HOME[0m
+          [38;5;212mJFROG_ACCESS_TOKEN[0m: [38;5;228m"${JFROG_ACCESS_TOKEN}"[0m   [38;5;61m# required; from env files[0m
+          [38;5;212mJFROG_URL[0m: [38;5;228m"${JFROG_URL}"[0m                     [38;5;61m# required; from env files[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: jfrog
+          [38;5;212mbash[0m: |[38;5;228m[m
+  [38;5;228m[m  [38;5;228m        # Copy files from workspace to the repository[m
+  [38;5;228m[m  [38;5;228m        jf rt upload list.txt test-artifacts/folder/list.txt[0m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mNotes[m
+
+  • [38;2;80;250;123menvs[m must include [38;2;80;250;123mJFROG_ACCESS_TOKEN[m and [38;2;80;250;123mJFROG_URL[m (or reference them in [38;2;80;250;123menvs[m).
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1m⚙️ Common[m[38;2;189;147;249;1m configuration[m
+
+  All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
+  to every plugin and are documented once in the shared snippet so each plugin page stays focused
+  on its own parameters.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
+
+    [38;5;117m---[0m
+    [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
+    [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+    [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
+      - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
+        [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
+        [38;5;212mplugin[0m:                     [38;5;61m# required[0m
+          [38;5;212mname[0m: <plugin>            [38;5;61m# required; exact plugin id string[0m
+          [38;5;61m# ... plugin-specific fields (read the plugin page!)[0m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStep-level common[m[38;2;189;147;249;1m fields[m
+
+   Field       │ Description
+  ─────────────┼──────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m        │ string; required. Shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mdescription[m │ string. Free text, stored in the observability db
+   [38;2;80;250;123mdocker[m      │ string; default global [38;2;80;250;123mdocker:[m or [38;2;80;250;123mdebian:stable-slim[m. Image used for the step
+               │ container
+   [38;2;80;250;123mnetwork[m     │ [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m. [38;2;80;250;123mbridge[m/[38;2;80;250;123mhost[m when the step needs network
+               │ (fetch, apt, git push)
+   [38;2;80;250;123mrun_as[m      │ [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m in templates. User id inside the container
+   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ string; default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m. Custom ownership for outputs
+   [38;2;80;250;123menvs[m        │ map. Values may reference [38;2;80;250;123m${VAR}[m from [38;2;80;250;123m.env[m, [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
+   [38;2;80;250;123mvolumes[m     │ list of [38;2;80;250;123m{source, destination, mode}[m. [38;2;80;250;123mmode: rw[m (or ro); host paths mounted in the
+               │ container
+   [38;2;80;250;123mdevices[m     │ list of strings. E.g. [38;2;80;250;123m"/dev/dri/"[m; passed to docker
+   [38;2;80;250;123mprivileged[m  │ bool; default [38;2;80;250;123mfalse[m. Needed for picotool USB access
+   [38;2;80;250;123mssh[m         │ map [38;2;80;250;123m{copy_from, copy_to, format}[m. Inject SSH keys; [38;2;80;250;123mformat: "id_ed25519"[m etc.;
+               │ with only [38;2;80;250;123mformat[m, the key is mounted from the default location for git ops
+   [38;2;80;250;123monly[m        │ string tag. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal
+               │ runs
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
+
+  The workspace inside the container is [38;2;80;250;123m/microci_workspace[m (the repo root is mounted there).
+  The generated script is plain Bash: [38;2;80;250;123mmicroCI | bash[m.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSecrets and environment[m[38;2;189;147;249;1m files[m
+
+  Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in [38;2;80;250;123m.microCI.yml[m.
+  They live in environment files, referenced as [38;2;80;250;123m"${VAR}"[m:
+
+   File                                           │ Format
+  ────────────────────────────────────────────────┼───────────────────────────────────────────────
+   [38;2;80;250;123m$HOME/.microCI.env[m                             │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env[m (project root)                            │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env.yml[m (project root)                        │ [38;2;80;250;123mVAR: VALUE[m
+
+  [38;2;189;147;249;1m#### [m[38;2;80;250;123;1munsafe[m[38;2;189;147;249;1m plugin[m[38;2;189;147;249;1m exception[m
+
+  The [38;2;80;250;123munsafe[m plugin runs commands directly on the host and [38;2;255;184;108;1mrejects[m these step fields:
+  [38;2;80;250;123mdocker[m, [38;2;80;250;123mnetwork[m, [38;2;80;250;123mvolumes[m, [38;2;80;250;123mrun_as[m, [38;2;80;250;123mdevices[m, [38;2;80;250;123mssh[m.
+

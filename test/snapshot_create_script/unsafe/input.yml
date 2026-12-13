@@ -1,0 +1,15 @@
+steps:
+  - name: "Execute commands on host"
+    description: "Run commands directly on the host"
+    envs:
+      MY_VAR: "my value"
+    plugin:
+      name: unsafe
+      required:
+        commands:
+          - hostname
+        files:
+          - /etc/passwd
+      bash: |
+        hostname
+        whoami

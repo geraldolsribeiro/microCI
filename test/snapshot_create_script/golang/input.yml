@@ -1,0 +1,16 @@
+steps:
+  - name: "Build Golang application"
+    description: "Description of this step"
+    plugin:
+      name: golang
+      bash: |
+        # Build the binary
+        go build -o prog .
+        # Test
+        go test ./... -v
+        # Static analysis
+        go vet ./...
+        gofmt -l .
+        # Modules
+        go mod tidy
+        go mod verify

@@ -1,6 +1,6 @@
 steps:
   - name: "Fetch jwt-cpp header-only library"
-    description: "Retrieve build dependencies from external sources."
+    description: "A header only library for creating and validating json web tokens in c++"
     plugin:
       name: "fetch"
       target: external

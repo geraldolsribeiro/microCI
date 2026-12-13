@@ -1,3 +1,8 @@
+#   # cpp plugin
+#   
+#   Defaults: docker image intmain/microci_cpp_compiler:latest, network none.
+#   Tip: you can remove the optional fields, the default values will be applied
+#   
 steps:
   - name: "Build C++ application using GCC"
     description: "Description of this step"

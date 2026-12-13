@@ -12,7 +12,7 @@ Modern software delivery platforms often require organizations to place critical
 
 **microCI takes a different approach.**
 
-microCI was designed for organizations that require complete control over their software supply chain. Every stage of the pipeline—from source checkout and compilation to testing, packaging, and deployment—can be executed entirely within the organization's own security perimeter.
+**microCI** was designed for organizations that require complete control over their software supply chain. Every stage of the pipeline—from source checkout and compilation to testing, packaging, and deployment—can be executed entirely within the organization's own security perimeter.
 
 The illustration demonstrates a fully sovereign CI/CD architecture where:
 
@@ -24,7 +24,7 @@ The illustration demonstrates a fully sovereign CI/CD architecture where:
 
 ### Security by Isolation
 
-At the core of microCI is a containerized execution model.
+At the core of **microCI** is a containerized execution model.
 
 Each pipeline step executes inside a dedicated, isolated Docker container, providing:
 
@@ -34,7 +34,7 @@ Each pipeline step executes inside a dedicated, isolated Docker container, provi
 * Reduced attack surface
 * Consistent execution across all environments
 
-Rather than depending on long-lived shared build servers, microCI creates deterministic execution environments that can be audited, versioned, and reproduced whenever required.
+Rather than depending on long-lived shared build servers, **microCI** creates deterministic execution environments that can be audited, versioned, and reproduced whenever required.
 
 This approach significantly improves software supply chain integrity while simplifying compliance and accreditation activities.
 
@@ -42,7 +42,7 @@ This approach significantly improves software supply chain integrity while simpl
 
 A common challenge in software delivery is environment drift—the gradual divergence between developer workstations, CI infrastructure, and production systems.
 
-microCI eliminates this problem by treating the pipeline itself as a portable asset.
+**microCI** eliminates this problem by treating the pipeline itself as a portable asset.
 
 The exact same pipeline definition can execute:
 
@@ -69,11 +69,11 @@ The image highlights operational environments where reliability and security are
 
 These environments demand deterministic builds, traceability, auditability, and strict control over software assets.
 
-microCI was built with these requirements in mind.
+**microCI** was built with these requirements in mind.
 
 ### Supply Chain Control Without Vendor Lock-In
 
-microCI allows organizations to define their own toolchains, container images, security controls, and deployment targets.
+**microCI** allows organizations to define their own toolchains, container images, security controls, and deployment targets.
 
 Teams remain free to:
 

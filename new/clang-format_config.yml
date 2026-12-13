@@ -1,6 +1,5 @@
 ﻿#   # clang-format_config plugin
 #   
-#{{{
 ---
 BasedOnStyle: Google
 TabWidth: '2'
@@ -8,4 +7,3 @@ UseTab: Never
 ColumnLimit: 120
 
 ...
-#}}}

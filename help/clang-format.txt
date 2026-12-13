@@ -1,20 +1,115 @@
 
-[95;1m[0m[95;1m[0m  [95;1m# [0m[95;1m🎨 clang-format[0m[95;1m plugin[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mWhat it[0m[95;1m does[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m  [97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m[97m[0m  [97mFormat C++ source files as part of a[0m[97m pipeline.[0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m  [97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mWhy it[0m[95;1m exists[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m  [97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m[97m[0m  [97mUse [0m[92mclang-format[0m[97m to keep style consistent while preserving the same portable pipeline definition[0m
-[0m[97m[0m  [97macross[0m[97m environments.[0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[97m[0m  [97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mExample[0m[97m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m  [97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m
-[38;5;212m[0m[97m[0m  [97m [0m[97m [0m[38;5;212msteps[0m[38;5;231m:[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m  [0m[38;5;231m- [0m[38;5;212mname[0m[38;5;231m:[0m[38;5;231m [0m[38;5;228m"Format C++ sources"[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m    [0m[38;5;212mplugin[0m[38;5;231m:[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m      [0m[38;5;212mname[0m[38;5;231m:[0m[38;5;231m [0m[38;5;228m"clang-format"[0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m[97m[0m  [97m [0m[97m [0m[38;5;231m      [0m[38;5;212msources[0m[38;5;231m:[0m[38;5;231m [0m[38;5;231m[[0m[38;5;228m"src"[0m[38;5;231m,[0m[38;5;231m [0m[38;5;228m"include"[0m[38;5;231m,[0m[38;5;231m [0m[38;5;228m"test"[0m[38;5;231m][0m[38;5;231m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[97m [0m[0m
-[0m
+  [38;2;189;147;249;1m# [m[38;2;189;147;249;1m🎨 clang-format[m[38;2;189;147;249;1m plugin[m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mOverview[m
+
+  The [38;2;255;184;108;1mmicroCI[m [38;2;80;250;123mclang-format[m plugin formats C++ source files as part of a pipeline.
+  Use it to keep style consistent while preserving the same portable pipeline definition across
+  environments.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mFeatures[m
+
+  • [38;2;255;184;108;1mGlob-driven formatting[m — formats files matched by [38;2;80;250;123msource[m patterns in the workspace.
+  • [38;2;255;184;108;1mInline formatting[m — [38;2;80;250;123mclang-format -i[m rewrites files in place; errors are tolerated.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mSetup and[m[38;2;189;147;249;1m configuration[m
+
+  Add a pipeline step in [38;2;80;250;123m.microCI.yml[m and configure the [38;2;80;250;123mclang-format[m plugin under [38;2;80;250;123mplugin[m.
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
+
+   Field  │ Description
+  ────────┼───────────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m   │ string, required. Must be [38;2;80;250;123mclang-format[m.
+   [38;2;80;250;123msource[m │ array of string, optional. Files/globs to be formatted (e.g. [38;2;80;250;123msrc/*.cpp[m, [38;2;80;250;123mtest/*.cpp[m,
+          │ [38;2;80;250;123minclude/*.hpp[m).
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
+
+  • Each source pattern is expanded with [38;2;80;250;123mcompgen -G[m before formatting.
+  • Uses clang-format's [38;2;80;250;123m-i[m flag (in-place rewrite).
+  • Default image is [38;2;80;250;123mintmain/microci_cpp_compiler:latest[m.
+  • Configure the style with a [38;2;80;250;123m.clang-format[m file in the workspace — see the [38;2;80;250;123mclang-format_config[m
+  page.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mExample[m
+
+    [38;5;212msteps[0m:
+      - [38;5;212mname[0m: [38;5;228m"Format C++ code with clang-format"[0m
+        [38;5;212mdescription[0m: [38;5;228m"Standardizes code formatting using rules"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_cpp_compiler:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                                  [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mMY_VAR[0m: [38;5;228m"value"[0m                              [38;5;61m# example environment variable[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: [38;5;228m"clang-format"[0m
+          [38;5;212msource[0m:
+            - [38;5;228m"src/*.cpp"[0m
+            - [38;5;228m"test/*.cpp"[0m
+            - [38;5;228m"include/*.hpp"[0m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mNotes[m
+
+  • Files are rewritten in place; failures are printed as [38;2;80;250;123mclang-format error[m.
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1m⚙️ Common[m[38;2;189;147;249;1m configuration[m
+
+  All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
+  to every plugin and are documented once in the shared snippet so each plugin page stays focused
+  on its own parameters.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
+
+    [38;5;117m---[0m
+    [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
+    [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+    [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
+      - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
+        [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
+        [38;5;212mplugin[0m:                     [38;5;61m# required[0m
+          [38;5;212mname[0m: <plugin>            [38;5;61m# required; exact plugin id string[0m
+          [38;5;61m# ... plugin-specific fields (read the plugin page!)[0m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStep-level common[m[38;2;189;147;249;1m fields[m
+
+   Field       │ Description
+  ─────────────┼──────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m        │ string; required. Shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mdescription[m │ string. Free text, stored in the observability db
+   [38;2;80;250;123mdocker[m      │ string; default global [38;2;80;250;123mdocker:[m or [38;2;80;250;123mdebian:stable-slim[m. Image used for the step
+               │ container
+   [38;2;80;250;123mnetwork[m     │ [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m. [38;2;80;250;123mbridge[m/[38;2;80;250;123mhost[m when the step needs network
+               │ (fetch, apt, git push)
+   [38;2;80;250;123mrun_as[m      │ [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m in templates. User id inside the container
+   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ string; default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m. Custom ownership for outputs
+   [38;2;80;250;123menvs[m        │ map. Values may reference [38;2;80;250;123m${VAR}[m from [38;2;80;250;123m.env[m, [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
+   [38;2;80;250;123mvolumes[m     │ list of [38;2;80;250;123m{source, destination, mode}[m. [38;2;80;250;123mmode: rw[m (or ro); host paths mounted in the
+               │ container
+   [38;2;80;250;123mdevices[m     │ list of strings. E.g. [38;2;80;250;123m"/dev/dri/"[m; passed to docker
+   [38;2;80;250;123mprivileged[m  │ bool; default [38;2;80;250;123mfalse[m. Needed for picotool USB access
+   [38;2;80;250;123mssh[m         │ map [38;2;80;250;123m{copy_from, copy_to, format}[m. Inject SSH keys; [38;2;80;250;123mformat: "id_ed25519"[m etc.;
+               │ with only [38;2;80;250;123mformat[m, the key is mounted from the default location for git ops
+   [38;2;80;250;123monly[m        │ string tag. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal
+               │ runs
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
+
+  The workspace inside the container is [38;2;80;250;123m/microci_workspace[m (the repo root is mounted there).
+  The generated script is plain Bash: [38;2;80;250;123mmicroCI | bash[m.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSecrets and environment[m[38;2;189;147;249;1m files[m
+
+  Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in [38;2;80;250;123m.microCI.yml[m.
+  They live in environment files, referenced as [38;2;80;250;123m"${VAR}"[m:
+
+   File                                           │ Format
+  ────────────────────────────────────────────────┼───────────────────────────────────────────────
+   [38;2;80;250;123m$HOME/.microCI.env[m                             │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env[m (project root)                            │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env.yml[m (project root)                        │ [38;2;80;250;123mVAR: VALUE[m
+
+  [38;2;189;147;249;1m#### [m[38;2;80;250;123;1munsafe[m[38;2;189;147;249;1m plugin[m[38;2;189;147;249;1m exception[m
+
+  The [38;2;80;250;123munsafe[m plugin runs commands directly on the host and [38;2;255;184;108;1mrejects[m these step fields:
+  [38;2;80;250;123mdocker[m, [38;2;80;250;123mnetwork[m, [38;2;80;250;123mvolumes[m, [38;2;80;250;123mrun_as[m, [38;2;80;250;123mdevices[m, [38;2;80;250;123mssh[m.
+

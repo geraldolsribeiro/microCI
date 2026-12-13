@@ -30,6 +30,7 @@
 #ifndef MICRO_CI_HPP
 #define MICRO_CI_HPP
 
+#include <format>
 #include <memory>
 #include <optional>
 #include <set>
@@ -46,7 +47,7 @@ namespace microci {
 
 using nlohmann::json;
 
-#define microCI_version "0.50.0"
+#define microCI_version "0.54.0"
 
 // ----------------------------------------------------------------------
 //
@@ -108,6 +109,7 @@ class MicroCI {
   [[nodiscard]] static auto DefaultVolumes() -> std::set<DockerVolume>;
   [[nodiscard]] auto DefaultEnvs() const -> const std::set<EnvironmentVariable> &;
   void RegisterPlugin(const std::string &name, std::shared_ptr<microci::PluginStepParser> pluginStepParser);
+  auto PluginNames() const -> std::set<std::string>;
 
  private:
   void initBash(const YAML::Node &CI);

@@ -1,6 +1,5 @@
 #   # clang-format plugin
 #   
-#{{{
 steps:
   - name: "Format C++ code with clang-format"
     description: "Standardizes code formatting using rules"
@@ -11,5 +10,3 @@ steps:
         - "src/*.cpp"
         - "test/*.cpp"
         - "include/*.hpp"
-#}}}
-# vim: spell spelllang=pt,en

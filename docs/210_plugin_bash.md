@@ -1,38 +1,68 @@
 # ⚙️ Bash plugin
 
-<div align="center" markdown="1">
+## Overview
 
-![Plugin common](images/microci-plugin_common.svg)
+The **microCI** `bash` plugin runs custom shell commands inside a Docker container.
+Use it when a step needs shell commands and you want the execution environment to stay explicit and reproducible.
 
-</div>
+## Features
 
-## What it does
+* **Reproducible execution** — the same shell step runs in a controlled container on local machines, CI servers, and deployment systems.
+* **Isolated environment** — toolchains and dependencies live in the container, not on the host.
+* **Portability** — no host-specific runner or setup is required.
 
-Run custom shell commands inside a Docker container.
+## Setup and configuration
 
-## Why it exists
+Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plugin`.
 
-The `bash` plugin keeps pipeline logic portable. It lets you execute the same shell step in a controlled container instead of tying it to a specific runner or host setup.
+### Specific configuration
 
-That means:
+| Field     | Description                                                                                                                         |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `name`    | string, required. Must be `bash`.                                                                                                   |
+| `bash`    | string, conditional. Commands executed with `/bin/bash`. Alternative `sh` (`/bin/sh`) instead of this key.                          |
+| `sh`      | string, conditional. Commands executed with `/bin/sh`. Use when the image lacks `/bin/bash`. One of `bash` or `sh` must be present. |
+| `options` | array of string, optional. Extra options appended to the shell invocation (e.g. `-e`, `-x`). Any sequence of strings.               |
 
-- reproducible execution
-- isolated environments
-- fewer host dependencies
-- the same step on local machines, CI servers, and deployment systems
+### Configuration notes
 
-## When to use it
-
-Use `bash` when a step needs shell commands, but you want the execution environment to stay explicit and reproducible.
+* Use `sh` instead of `bash` for minimalist or `/bin/sh`-only images.
+* Blank lines and lines starting with `#` are ignored in the command script.
+* All commands run inside `/microci_workspace` after `cd` is applied.
 
 ## Example
 
 ```yaml
 steps:
   - name: "Run shell commands"
-    docker: "debian:stable-slim"
+    description: "Execute commands in a container."
+    docker: "debian:stable-slim"  # global default image; no plugin default
+    network: none                 # default network for this plugin
+    envs:
+      MY_VAR: "value"             # example environment variable
     plugin:
       name: bash
       bash: |
         echo 'hello from microCI'
 ```
+
+With extra shell options:
+
+```yaml
+steps:
+  - name: "Run shell commands with options"
+    plugin:
+      name: bash
+      bash: |
+        echo 'hello from microCI'
+      options:
+        - "-e"
+        - "-x"
+```
+
+## Notes
+
+* `options` arguments are appended verbatim after the shell name and `-c` in the generated script.
+* `unsafe` (299) is the host-execution counterpart; see that page.
+
+--8<-- "docs/snippets/common-fields.md"

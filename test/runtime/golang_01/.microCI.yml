@@ -1,0 +1,45 @@
+# NOTE: each bash line becomes its own `&&`-chained command inside the
+# container, so keep one command per line (no multi-line if/else blocks).
+# Steps are validated by their exit status; only the build step writes
+# program output to output.txt for comparison against output.ref.
+# GOPATH and GOCACHE are predefined by the plugin (override via envs if needed).
+steps:
+  - name: "Check Golang code formatting"
+    description: "gofmt must report no unformatted files"
+    plugin:
+      name: golang
+      bash: |
+        gofmt -l .
+
+  - name: "Vet Golang code"
+    description: "go vet must pass"
+    plugin:
+      name: golang
+      bash: |
+        go vet ./...
+
+  - name: "Test Golang code"
+    description: "go test must pass"
+    plugin:
+      name: golang
+      bash: |
+        go test ./...
+
+  # errcheck exits non-zero when it detects silently ignored error returns:
+  # that failure is intentional and should fail the pipeline until fixed.
+  - name: "Lint with errcheck"
+    description: "Install errcheck with go install and lint ignored errors"
+    network: bridge
+    plugin:
+      name: golang
+      bash: |
+        go install github.com/kisielk/errcheck@latest
+        errcheck ./...
+
+  - name: "Build and run Golang application"
+    description: "Compile the program and check its output"
+    plugin:
+      name: golang
+      bash: |
+        go build -o greeter .
+        ./greeter >> output.txt

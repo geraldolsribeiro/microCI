@@ -1,6 +1,5 @@
 #   # mermaid plugin
 #   
-#{{{
 steps:
   - name: "Generate diagrams via mermaid scripts"
     description: "Description of this step"
@@ -23,5 +22,3 @@ steps:
         # - --scale 1                  # Puppeteer scale factor
         # - --pdfFit                   # Scale PDF to fit chart
         # - --puppeteerConfigFile file # JSON configuration file for puppeteer
-#}}}
-# vim: spell spelllang=en

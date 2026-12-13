@@ -2,18 +2,17 @@
 #   
 #   See **jfrog Client** documentation at <https://jfrog.com/help/r/jfrog-applications-and-cli-documentation/jfrog-cli>.
 #
-#{{{
 steps:
   - name: "Save artifact to jfrog artifact"
     description: "Description of this step"
     run_as: user
     envs:
-      HOME: /tmp/
+      HOME: /tmp/  # default; keep it to avoid $HOME permission errors
+      # JFROG_ACCESS_TOKEN and JFROG_URL are required;
+      # define them in .env or ~/.microCI.env
     plugin:
       name: jfrog
       bash: |
         # Copy files from workspace to the repository
         jf rt upload list.txt test-artifacts/folder/list.txt
-#}}}
 
-# vim: spell spelllang=pt,en

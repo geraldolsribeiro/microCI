@@ -1,0 +1,56 @@
+### ⚙️ Common configuration
+
+All microCI steps share the same set of common fields. These are **not plugin-specific**: they apply
+to every plugin and are documented once in the shared snippet so each plugin page stays focused on its own parameters.
+
+#### Structure
+
+```yaml
+---
+docker: "debian:stable-slim"    # optional global default image for all steps
+envs:                           # optional global env vars (map)
+steps:                          # required; a list of steps
+  - name: "Step title"          # required; unique-ish human label
+    description: "..."          # optional
+    plugin:                     # required
+      name: <plugin>            # required; exact plugin id string
+      # ... plugin-specific fields (read the plugin page!)
+```
+
+#### Step-level common fields
+
+| Field         | Description                                                                                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | string; required. Shown by `microCI -l`, used in logs                                                                                                          |
+| `description` | string. Free text, stored in the observability db                                                                                                              |
+| `docker`      | string; default global `docker:` or `debian:stable-slim`. Image used for the step container                                                                    |
+| `network`     | `none` \| `bridge` \| `host`; default `none`. `bridge`/`host` when the step needs network (fetch, apt, git push)                                               |
+| `run_as`      | `root` \| `user`; default `user` in templates. User id inside the container                                                                                    |
+| `uid` / `gid` | string; default host `$(id -u)` / `$(id -g)`. Custom ownership for outputs                                                                                     |
+| `envs`        | map. Values may reference `${VAR}` from `.env`, `.env.yml` or `$HOME/.microCI.env`                                                                             |
+| `volumes`     | list of `{source, destination, mode}`. `mode: rw` (or ro); host paths mounted in the container                                                                 |
+| `devices`     | list of strings. E.g. `"/dev/dri/"`; passed to docker                                                                                                          |
+| `privileged`  | bool; default `false`. Needed for picotool USB access                                                                                                          |
+| `ssh`         | map `{copy_from, copy_to, format}`. Inject SSH keys; `format: "id_ed25519"` etc.; with only `format`, the key is mounted from the default location for git ops |
+| `only`        | string tag. Step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs                                                                            |
+
+#### Workspace
+
+The workspace inside the container is `/microci_workspace` (the repo root is mounted there).
+The generated script is plain Bash: `microCI | bash`.
+
+#### Secrets and environment files
+
+Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in `.microCI.yml`.
+They live in environment files, referenced as `"${VAR}"`:
+
+| File                       | Format        |
+| -------------------------- | ------------- |
+| `$HOME/.microCI.env`       | `VAR=VALUE`   |
+| `.env` (project root)      | `VAR=VALUE`   |
+| `.env.yml` (project root)  | `VAR: VALUE`  |
+
+#### `unsafe` plugin exception
+
+The `unsafe` plugin runs commands directly on the host and **rejects** these step fields:
+`docker`, `network`, `volumes`, `run_as`, `devices`, `ssh`.

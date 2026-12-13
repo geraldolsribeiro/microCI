@@ -1,12 +1,17 @@
+#   # docmd plugin
+#   
+#   Defaults: docker image intmain/microci_docmd:0.3, network none.
+#   Tip: you can remove the optional fields, the default values will be applied
+#   
 steps:
   - name: "Extract documentation"
     description: "Extract documentation from source code to a markdown file"
     plugin:
       name: "docmd"
-      toc: false          # Enable/Disable table of content
-      show_details: false # Enable/Disable html tag details
-      show_source: false  # Enable/Disable source filename print
-      show_banner: true   # Enable/Disable banner
+      toc: false          # Enable/Disable table of content (default false)
+      details: false      # Enable/Disable html <details> tag (default false)
+      show_source: false  # Enable/Disable source filename print (default false)
+      show_banner: true   # Enable/Disable banner (default true)
       items:
         - [ 'yaml', 'new/bash.yml', 'docs/plugin_bash.md' ]
         - [ 'yaml', 'new/skip.yml', 'docs/plugin_skip.md' ]

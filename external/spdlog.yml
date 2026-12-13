@@ -1,6 +1,6 @@
 steps:
   - name: "Fetch spdlog header-only library"
-    description: "Retrieve build dependencies from external sources."
+    description: "Fast C++ logging library."
     plugin:
       name: "fetch"
       target: external/include

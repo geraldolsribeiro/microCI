@@ -2,7 +2,6 @@
 #   
 #   * You can remove the optional fields, the default values will be applied
 #   
-#{{{
 steps:
   - name: "Build static version of microCI"
     description: "Description of this step"
@@ -36,5 +35,3 @@ steps:
       # For docker images minimalist or not supporting /bin/bash you can use /bin/sh instead
       # sh: |
       #  # Commands using /bin/sh shell
-#}}}
-# vim: spell spelllang=pt,en
