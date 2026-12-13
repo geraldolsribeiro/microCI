@@ -17,15 +17,15 @@ so no custom image is required.
 
 Configure a step in `.microCI.yml`:
 
-| Parameter  |   Type | Required | Description                                                        |
-|------------|-------:|---------:|--------------------------------------------------------------------|
-| `name`     | string |      yes | `golang`.                                                          |
-| `bash`     | string | conditional | Shell commands inside the container. Alternative: `sh`.          |
-| `docker`   | string |       no | Docker image. Defaults to `golang:latest`.                         |
-| `volumes`  |  list  |       no | Host paths to mount into the container.                            |
-| `envs`     |  map   |       no | Environment variables for the container.                           |
-| `run_as`   | string |       no | User to run the container as (e.g. `$(id -u):$(id -g)`).           |
-| `network`  | string |       no | Docker network. Defaults to `none`.                                |
+| Parameter |   Type |    Required | Description                                                             |
+|-----------|-------:|------------:|-------------------------------------------------------------------------|
+| `name`    | string |         yes | `golang`.                                                               |
+| `bash`    | string | conditional | Shell commands inside the container. Alternative: `sh`.                 |
+| `docker`  | string |          no | Docker image. Defaults to `golang:latest`.                              |
+| `volumes` |   list |          no | Host paths to mount into the container.                                 |
+| `envs`    |    map |          no | Environment variables for the container. Override predefined vars here. |
+| `run_as`  | string |          no | User to run the container as (e.g. `$(id -u):$(id -g)`).                |
+| `network` | string |          no | Docker network. Defaults to `none`.                                     |
 
 ## Example
 
@@ -50,6 +50,16 @@ steps:
 
 * Commands run in `/microci_workspace` (the mounted repository) via `/bin/bash`.
 * Lines starting with `#` in the `bash` block are ignored.
+* `GOPATH=/tmp/gopath`, `GOCACHE=/tmp/gocache`, `HOME=/tmp` and `PATH`
+  (prefixed with `/tmp/gopath/bin`) are predefined so the go toolchain and
+  third-party tools work even when the step runs as a non-root user (the
+  image defaults are not writable in that case). This enables
+  `go install github.com/kisielk/errcheck@latest` followed by `errcheck ./...`
+  without extra configuration. Override any of them with the `envs` key.
+* `errcheck` exits with 0 when no silently ignored errors are found and with
+  a non-zero status otherwise. That failure is intentional: it means the code
+  has unchecked error returns and the pipeline **should** fail until they are
+  handled.
 * By default the container runs with `--network none`; set `network` if the
   step needs to download modules.
 

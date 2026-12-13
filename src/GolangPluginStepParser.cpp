@@ -29,6 +29,7 @@
 
 #include "GolangPluginStepParser.hpp"
 
+#include <algorithm>
 #include <fstream>
 
 namespace microci {
@@ -43,6 +44,34 @@ void GolangPluginStepParser::Parse(const YAML::Node &step) {
   auto data                = mMicroCI->DefaultDataTemplate();
   auto volumes             = parseVolumes(step);
   auto envs                = parseEnvs(step);
+
+  // Predefined go environment variables, overridable by the step `envs` key
+  // or by global environment files. /tmp paths are writable by the container
+  // user even when the step runs with run_as: user.
+  //
+  // HOME is set to /tmp (the image default, /, is not writable) so tools
+  // that install or cache under $HOME work (git --global, linter caches).
+  // PATH is prepended with $GOPATH/bin so binaries installed with
+  // `go install` (e.g. github.com/kisielk/errcheck) can be located.
+  auto hasEnv = [&envs](const std::string &name) {
+    return std::any_of(envs.cbegin(), envs.cend(),
+                       [&name](const EnvironmentVariable &env) { return env.name == name; });
+  };
+  if (!hasEnv("GOPATH")) {
+    envs.insert(EnvironmentVariable{"GOPATH", "/tmp/gopath"});
+  }
+  if (!hasEnv("GOCACHE")) {
+    envs.insert(EnvironmentVariable{"GOCACHE", "/tmp/gocache"});
+  }
+  if (!hasEnv("HOME")) {
+    envs.insert(EnvironmentVariable{"HOME", "/tmp"});
+  }
+  if (!hasEnv("PATH")) {
+    envs.insert(EnvironmentVariable{"PATH", "/tmp/gopath/bin:/go/bin:/usr/local/go/bin:"
+                                                     "/usr/local/sbin:/usr/local/bin:"
+                                                     "/usr/sbin:/usr/bin:/sbin:/bin"});
+  }
+
   data                     = parseRunAs(step, data, "user");
   data                     = parseNetwork(step, data, "none");
   data                     = parseDevices(step, data);
