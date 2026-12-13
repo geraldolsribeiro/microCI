@@ -43,7 +43,8 @@ while IFS= read -r f; do
     cp "${f}" "${DOCS_DIR}/$(basename "${f}")"
     DOCS_COUNT=$((DOCS_COUNT + 1))
 done < <( { find "${TMP_OUT}/${PREFIX}/docs" -maxdepth 1 -type f -name '[0-9][0-9][0-9]_*.md';
-            find "${TMP_OUT}/${PREFIX}/docs/plugins" -type f -name '[0-9][0-9][0-9]_*.md' 2>/dev/null; } )
+            find "${TMP_OUT}/${PREFIX}/docs/plugins" -type f -name '[0-9][0-9][0-9]_*.md' 2>/dev/null;
+            find "${TMP_OUT}/${PREFIX}/docs/integrations" -type f -name '[0-9][0-9][0-9]_*.md' 2>/dev/null; } )
 
 TMPL_COUNT=0
 while IFS= read -r f; do

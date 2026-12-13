@@ -26,7 +26,7 @@ It is written in modern C++ (C++20) and distributed as a single binary (`bin/mic
 | `bin/microCI`                              | Built single-file binary (committed).                                                                                                        |
 | `.microCI.yml`                             | This project's own pipeline (dogfooding: build, clang-tidy, cppcheck, docs).                                                                 |
 | `test/`                                    | Bash-based test suite: snapshot tests, per-plugin shell tests, `test/Makefile`.                                                              |
-| `docs/`                                    | MkDocs-based documentation (`mkdocs.yml`); plugin pages live in `docs/plugins/` (`210_plugin_bash.md`, ...).                                   |
+| `docs/`                                    | MkDocs-based documentation (`mkdocs.yml`); plugin pages in `docs/plugins/` (`210_plugin_bash.md`, ...), third-party companion pages in `docs/integrations/` (`150_github.md`, ...).                                   |
 | `dockerfiles/`                             | Docker images used by plugins (e.g. cpp compiler image).                                                                                     |
 | `external/*.yml`                           | YAML definitions for fetching external dependencies.                                                                                         |
 | `new/`                                     | Example plugin YAML inputs.                                                                                                                  |

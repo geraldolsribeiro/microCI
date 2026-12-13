@@ -10,11 +10,14 @@ This file is excluded from the MkDocs site build (see `exclude:` in
 
 - Pages are numbered: `NNN_topic.md`, sorted by number. Keep existing
   numbering stable; pick the next free number in the right range when adding.
-  - Root `docs/`: `1xx` core concepts, `15x`/`16x` integrations & skills,
+  - Root `docs/`: `1xx` core concepts (incl. `160_ai_agent_skill.md`),
     `200_plugins.md` (the plugin index table), `3xx`/`999` config pages.
   - `docs/plugins/` — one page per plugin and plugin reference pages:
     `NNN_plugin_<name>.md` (`21x`–`25x` plugins, `26x` reference pages such
     as default docker images, `29x` misc such as `unsafe`).
+  - `docs/integrations/` — third-party companion applications: CI
+    integrations (`150_github.md`, `151_gitlab.md`, `152_jenkins.md`) and
+    server configuration (`155`–`157`: docker registry, registry UI, minio).
 - `docs/snippets/` holds shared Markdown chunks included with
   `pymdownx.snippets` (e.g. `common-fields.md`). Edit the snippet, never
   an expanded copy.
@@ -24,8 +27,14 @@ This file is excluded from the MkDocs site build (see `exclude:` in
 - No `nav:` exists in `mkdocs.yml`; the file tree is automatic (the
   `plugins/` folder renders as its own nav section), so new pages need no
   nav registration — but they must be discoverable (see below).
-- Cross-folder links: from `docs/plugins/` pages, links to root docs need a
-  `../` prefix; links between plugin pages stay plain relative names.
+- Cross-folder links: from sub-folder pages (`plugins/`, `integrations/`),
+  links to root docs need a `../` prefix; links between pages in the same
+  folder stay plain relative names.
+- The AI-agent skill syncs numbered docs from `docs/`, `docs/plugins/` and
+  `docs/integrations/` into a flat cache (`skills/microci-pipeline/scripts/`,
+  see `references/bootstrap.md`). Keep numbered filenames in those folders
+  when adding or moving pages, and update the sync scripts when a folder is
+  added or removed.
 
 ## What is generated (never edit)
 
