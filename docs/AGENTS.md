@@ -3,18 +3,20 @@
 Guidance for AI coding agents working on the microCI documentation.
 General repository conventions (build, tests, generated files) live in the
 root [`../AGENTS.md`](../AGENTS.md); this file covers `docs/` only.
-This file is excluded from the MkDocs site build (see `exclude:` in
-`../../mkdocs.yml`).
+This file is excluded from the MkDocs site build (see `exclude_docs:` in
+`../../mkdocs.yml`; note the key is `exclude_docs`, not `exclude`).
 
 ## File conventions
 
 - Pages are numbered: `NNN_topic.md`, sorted by number. Keep existing
   numbering stable; pick the next free number in the right range when adding.
   - Root `docs/`: `1xx` core concepts (incl. `160_ai_agent_skill.md`),
-    `200_plugins.md` (the plugin index table), `3xx`/`999` config pages.
-  - `docs/plugins/` — one page per plugin and plugin reference pages:
-    `NNN_plugin_<name>.md` (`21x`–`25x` plugins, `26x` reference pages such
-    as default docker images, `29x` misc such as `unsafe`).
+    `3xx`/`999` config pages.
+  - `docs/plugins/` — `index.md` (the plugin index table, landing page of
+    the `plugins/` nav section) plus one page per plugin and plugin
+    reference pages: `NNN_plugin_<name>.md` (`21x`–`25x` plugins, `26x`
+    reference pages such as default docker images, `29x` misc such as
+    `unsafe`).
   - `docs/integrations/` — third-party companion applications: CI
     integrations (`150_github.md`, `151_gitlab.md`, `152_jenkins.md`) and
     server configuration (`155`–`157`: docker registry, registry UI, minio).
@@ -34,7 +36,8 @@ This file is excluded from the MkDocs site build (see `exclude:` in
   `docs/integrations/` into a flat cache (`skills/microci-pipeline/scripts/`,
   see `references/bootstrap.md`). Keep numbered filenames in those folders
   when adding or moving pages, and update the sync scripts when a folder is
-  added or removed.
+  added or removed. `docs/plugins/index.md` is the exception: it is synced
+  as `000_plugins_index.md`.
 
 ## What is generated (never edit)
 
@@ -67,7 +70,7 @@ Commit `docs/index.md` and `README.md` in the same commit.
 
 When adding a docs page:
 
-1. Link it from `docs/index.md` (and from `docs/200_plugins.md` if it is a
+1. Link it from `docs/index.md` (and from `docs/plugins/index.md` if it is a
    plugin page) — nothing else indexes pages automatically.
 2. If it is a `--help` topic, register it in `src/main.cpp`
    (`#include "help/<name>.hpp"` + `MICROCI_HELP(<name>);`).

@@ -50,6 +50,15 @@ try {
                 $docsCount++
             }
 
+            # Plugin index page (not numbered upstream); cached under a numbered name.
+            $idxEntry = $zip.Entries | Where-Object { $_.FullName -eq "${prefixDocs}plugins/index.md" }
+            if ($idxEntry) {
+                $dest = Join-Path $docsDir '000_plugins_index.md'
+                if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Force }
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($idxEntry, $dest, $true)
+                $docsCount++
+            }
+
             $tmplCount = 0
             foreach ($entry in $zip.Entries | Where-Object { $_.FullName -like "$prefixNew*" }) {
                 $name = [IO.Path]::GetFileName($entry.FullName)

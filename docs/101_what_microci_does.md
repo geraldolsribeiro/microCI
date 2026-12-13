@@ -17,7 +17,7 @@ platform. No vendor lock-in.
 Pipelines are composed of plugins—building, testing, linting, documenting,
 packaging and deploying. Each plugin is one step in the YAML definition.
 
-See the full [plugin reference](200_plugins.md).
+See the full [plugin reference](plugins/index.md).
 
 ## Use cases
 
