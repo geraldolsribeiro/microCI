@@ -62,6 +62,10 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Download external files into the project"[0m
         [38;5;212mdescription[0m: [38;5;228m"Retrieve build dependencies from external sources."[0m
+        [38;5;212mdocker[0m: [38;5;228m"bitnamilegacy/git:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: host                       [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mDISABLE_WELCOME_MESSAGE[0m: [38;5;228m"true"[0m   [38;5;61m# default environment variable[0m
         [38;5;212mssh[0m:
           [38;5;212mcopy_from[0m: [38;5;228m"${HOME}/.ssh"[0m
           [38;5;212mcopy_to[0m: [38;5;228m"/home/bitnami/.ssh"[0m
@@ -94,8 +98,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

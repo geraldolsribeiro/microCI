@@ -19,7 +19,7 @@ Add a pipeline step in `.microCI.yml` and configure the `npm` plugin under `plug
 ### Specific configuration
 
 | Field  | Description                                                                                                    |
-| ---    | ---                                                                                                            |
+| ------ | -------------------------------------------------------------------------------------------------------------- |
 | `name` | string, required. Must be `npm`.                                                                               |
 | `bash` | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
 | `sh`   | string, conditional. Commands executed (`/bin/sh`).                                                            |
@@ -32,10 +32,12 @@ Add a pipeline step in `.microCI.yml` and configure the `npm` plugin under `plug
 ## Example
 
 ```yaml
-docker: "node:16"
+docker: "node:16"    # default image for npm steps (set globally at the top of .microCI.yml)
 steps:
   - name: "Install dependencies"
     description: "Step description"
+    envs:
+      MY_VAR: "value"    # example environment variable
     plugin:
       name: npm
       bash: |

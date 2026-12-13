@@ -16,12 +16,12 @@ Add a pipeline step in `.microCI.yml` and configure the `pikchr` plugin under `p
 
 ### Specific configuration
 
-| Parameter       |      Type       | Required | Description                                             |
-|-----------------|:---------------:|:--------:|---------------------------------------------------------|
-| `name`          |     string      |   yes    | Must be `pikchr`.                                       |
-| `source`        | array of string |    no    | Files/globs to scan (e.g. `docs/diagrams/*.pikchr`).    |
-| `type`          |     string      |    no    | Output format (default `svg`; `svg` or `png` or `pdf`). |
-| `output_folder` |     string      |    no    | Folder for saving generated diagrams (default `""`).    |
+|                 |                                                                                 |
+| --------------- | ------------------------------------------------------------------------------- |
+| `name`          | string; required. Must be `pikchr`.                                             |
+| `source`        | array of string; optional. Files/globs to scan (e.g. `docs/diagrams/*.pikchr`). |
+| `type`          | string; optional. Output format (default `svg`; `svg` or `png` or `pdf`).       |
+| `output_folder` | string; optional. Folder for saving generated diagrams (default `""`).          |
 
 ### Configuration notes
 
@@ -35,6 +35,10 @@ Add a pipeline step in `.microCI.yml` and configure the `pikchr` plugin under `p
 steps:
   - name: "Build diagrams"
     description: "Build diagrams from textual description"
+    docker: "intmain/microci_pikchr:latest"  # default image for this plugin
+    network: none                            # default network for this plugin
+    envs:
+      MY_VAR: "value"                        # example environment variable
     plugin:
       name: "pikchr"
       source:

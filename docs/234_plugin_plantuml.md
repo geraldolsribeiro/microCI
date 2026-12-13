@@ -18,7 +18,7 @@ Add a pipeline step in `.microCI.yml` and configure the `plantuml` plugin under 
 ### Specific configuration
 
 | Field           | Description                                                                                             |
-| ---             | ---                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
 | `name`          | string, required. Must be `plantuml`.                                                                   |
 | `source`        | array of string, optional. Files/globs to scan (e.g. `src/**.cpp`, `docs/**.puml`).                     |
 | `type`          | string, optional. Output format (default `png`; `svg`, `pdf`).                                          |
@@ -38,6 +38,10 @@ Add a pipeline step in `.microCI.yml` and configure the `plantuml` plugin under 
 steps:
   - name: "Build diagrams"
     description: "Build diagrams from textual description"
+    docker: "intmain/microci_plantuml:latest"  # default image for this plugin
+    network: none                              # default network for this plugin
+    envs:
+      MY_VAR: "value"                          # example environment variable
     plugin:
       name: "plantuml"
       source:

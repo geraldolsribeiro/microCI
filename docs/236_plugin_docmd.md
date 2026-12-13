@@ -18,7 +18,7 @@ Add a pipeline step in `.microCI.yml` and configure the `docmd` plugin under `pl
 ### Specific configuration
 
 | Field         | Description                                                                                                                                                                   |
-| ---           | ---                                                                                                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`        | string, required. Must be `docmd`.                                                                                                                                            |
 | `toc`         | bool, optional. Enable/disable table of contents (default `false`).                                                                                                           |
 | `details`     | bool, optional. Enable/disable HTML `<details>` tags (default `false`).                                                                                                       |
@@ -39,6 +39,11 @@ Add a pipeline step in `.microCI.yml` and configure the `docmd` plugin under `pl
 steps:
   - name: "Extract documentation"
     description: "Extract documentation from source code to a markdown file"
+    docker: "intmain/microci_docmd:0.3"  # default image for this plugin
+    network: none                        # default network for this plugin
+    envs:
+      DOCMD_TOC: "false"                 # default; follows plugin.toc
+      DOCMD_DETAILS: "false"             # default; follows plugin.details
     plugin:
       name: "docmd"
       toc: false

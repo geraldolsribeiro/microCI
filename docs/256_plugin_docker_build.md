@@ -16,15 +16,15 @@ Add a pipeline step in `.microCI.yml` and configure the `docker_build` plugin un
 
 ### Specific configuration
 
-| Parameter    |  Type  | Required | Description                                            |
-|--------------|:------:|:--------:|--------------------------------------------------------|
-| `name`       | string |   yes    | Must be `docker_build`.                                |
-| `folder`     | string |    no    | Folder with the Dockerfile (default `dockerfiles`).    |
-| `dockerfile` | string |    no    | Dockerfile name (default `Dockerfile`).                |
-| `target`     | string |    no    | Target image name (default `my_image`).                |
-| `version`    | string |    no    | Version tag (default `0.1.0`).                         |
-| `is_latest`  |  bool  |    no    | Also tag `:latest` (default `false`).                  |
-| `push`       |  bool  |    no    | Push versioned (and `:latest`) tags (default `false`). |
+|              |                                                                        |
+| ------------ | ---------------------------------------------------------------------- |
+| `name`       | string; required. Must be `docker_build`.                              |
+| `folder`     | string; optional. Folder with the Dockerfile (default `dockerfiles`).  |
+| `dockerfile` | string; optional. Dockerfile name (default `Dockerfile`).              |
+| `target`     | string; optional. Target image name (default `my_image`).              |
+| `version`    | string; optional. Version tag (default `0.1.0`).                       |
+| `is_latest`  | bool; optional. Also tag `:latest` (default `false`).                  |
+| `push`       | bool; optional. Push versioned (and `:latest`) tags (default `false`). |
 
 ### Configuration notes
 
@@ -39,6 +39,8 @@ Add a pipeline step in `.microCI.yml` and configure the `docker_build` plugin un
 steps:
   - name: "Build docker image"
     description: "Builds a docker image"
+    envs:                        # this plugin runs on the host (no container)
+      MY_VAR: "value"            # example environment variable
     plugin:
       name: docker_build
       folder: folder_with_dockerfile

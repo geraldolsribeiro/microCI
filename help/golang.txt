@@ -20,28 +20,36 @@
 
   Configure a step in [38;2;80;250;123m.microCI.yml[m:
 
-   Parameter │  Type  │  Required   │ Description
-  ───────────┼────────┼─────────────┼─────────────────────────────────────────────────────────────
-   [38;2;80;250;123mname[m      │ string │     yes     │ [38;2;80;250;123mgolang[m.
-   [38;2;80;250;123mbash[m      │ string │ conditional │ Shell commands inside the container. Alternative: [38;2;80;250;123msh[m.
-   [38;2;80;250;123mdocker[m    │ string │     no      │ Docker image. Defaults to [38;2;80;250;123mgolang:latest[m.
-   [38;2;80;250;123mvolumes[m   │  list  │     no      │ Host paths to mount into the container.
-   [38;2;80;250;123menvs[m      │  map   │     no      │ Environment variables for the container. Override
-             │        │             │ predefined vars here.
-   [38;2;80;250;123mrun_as[m    │ string │     no      │ User to run the container as (e.g. [38;2;80;250;123m$(id -u):$(id -g)[m).
-   [38;2;80;250;123mnetwork[m   │ string │     no      │ Docker network. Defaults to [38;2;80;250;123mnone[m.
+           │
+  ─────────┼──────────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m    │ string; required. [38;2;80;250;123mgolang[m.
+   [38;2;80;250;123mbash[m    │ string; conditional. Shell commands inside the container. Alternative: [38;2;80;250;123msh[m.
+   [38;2;80;250;123mdocker[m  │ string; optional. Docker image. Defaults to [38;2;80;250;123mgolang:latest[m.
+   [38;2;80;250;123mvolumes[m │ list; optional. Host paths to mount into the container.
+   [38;2;80;250;123menvs[m    │ map; optional. Environment variables for the container. Override predefined vars
+           │ here.
+   [38;2;80;250;123mrun_as[m  │ string; optional. User to run the container as (e.g. [38;2;80;250;123m$(id -u):$(id -g)[m).
+   [38;2;80;250;123mnetwork[m │ string; optional. Docker network. Defaults to [38;2;80;250;123mnone[m.
 
   [38;2;189;147;249;1m## [m[38;2;189;147;249;1mExample[m
 
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Build Golang application"[0m
+        [38;5;212mdescription[0m: [38;5;228m"Description of this step"[0m
+        [38;5;212mdocker[0m: [38;5;228m"golang:latest"[0m       [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                 [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mGOPATH[0m: [38;5;228m"/tmp/gopath"[0m       [38;5;61m# default environment variable[0m
+          [38;5;212mGOCACHE[0m: [38;5;228m"/tmp/gocache"[0m     [38;5;61m# default environment variable[0m
+          [38;5;212mHOME[0m: [38;5;228m"/tmp"[0m                [38;5;61m# default environment variable[0m
+          [38;5;61m# PATH is also extended by default with $GOPATH/bin[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: golang
           [38;5;212mbash[0m: |[38;5;228m[m
   [38;5;228m[m  [38;5;228m        go build -o prog .[0m
 
       - [38;5;212mname[0m: [38;5;228m"Test and vet"[0m
-        [38;5;212mdocker[0m: [38;5;228m"golang:1.24"[0m
+        [38;5;212mdocker[0m: [38;5;228m"golang:1.24"[0m    [38;5;61m# example of pinning a specific image version[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: golang
           [38;5;212mbash[0m: |[38;5;228m[m
@@ -70,8 +78,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

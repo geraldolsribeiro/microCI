@@ -16,14 +16,14 @@ Add a pipeline step in `.microCI.yml` and configure the `doxygen` plugin under `
 
 ### Specific configuration
 
-| Parameter         |  Type  | Required | Description                           |
-|-------------------|:------:|:--------:|---------------------------------------|
-| `name`            | string |   yes    | Must be `doxygen`.                    |
-| `doxyfile`        | string |    no    | Doxyfile path (default `./Doxyfile`). |
-| `output_dir`      | string |    no    | Output directory (default `doxygen`). |
-| `html.header`     | string |    no    | Optional HTML header file.            |
-| `html.footer`     | string |    no    | Optional HTML footer file.            |
-| `html.stylesheet` | string |    no    | Optional HTML stylesheet file.        |
+|                   |                                                         |
+| ----------------- | ------------------------------------------------------- |
+| `name`            | string; required. Must be `doxygen`.                    |
+| `doxyfile`        | string; optional. Doxyfile path (default `./Doxyfile`). |
+| `output_dir`      | string; optional. Output directory (default `doxygen`). |
+| `html.header`     | string; optional. Optional HTML header file.            |
+| `html.footer`     | string; optional. Optional HTML footer file.            |
+| `html.stylesheet` | string; optional. Optional HTML stylesheet file.        |
 
 ### Configuration notes
 
@@ -37,7 +37,10 @@ Add a pipeline step in `.microCI.yml` and configure the `doxygen` plugin under `
 steps:
   - name: "Build documentation with doxygen"
     description: "Build documentation with doxygen"
-    docker: "intmain/microci_doxygen"
+    docker: "intmain/microci_doxygen"   # default image set by the doxygen template
+    network: none                       # default network for this plugin
+    envs:
+      MY_VAR: "value"                   # example environment variable
     plugin:
       name: doxygen
       doxyfile: ./Doxyfile

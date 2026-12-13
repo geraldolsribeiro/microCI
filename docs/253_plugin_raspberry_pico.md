@@ -19,7 +19,7 @@ Add a pipeline step in `.microCI.yml` and configure the `raspberry_pico` plugin 
 ### Specific configuration
 
 | Field   | Description                                                                                                               |
-| ---     | ---                                                                                                                       |
+| ------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `name`  | string, required. Must be `raspberry_pico`.                                                                               |
 | `board` | string, optional. Target board selector (`pico`, `pico_w`, `pico2`, `pico2_w`).                                           |
 | `bash`  | string, conditional. Shell script run by the step (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
@@ -27,11 +27,11 @@ Add a pipeline step in `.microCI.yml` and configure the `raspberry_pico` plugin 
 
 ### Environment variables (in-container)
 
-| Variable        | Value           | Purpose                                  |
-|-----------------|-----------------|------------------------------------------|
-| `PICO_SDK_PATH` | `/opt/pico-sdk` | Location of the Pico SDK.                |
-| `picotool_DIR`  | `/opt/picotool` | Location of `picotool`.                  |
-| `PICO_BOARD`    | board name      | Set by the parser when `board` is valid. |
+| Variable         | Value            | Purpose                                   |
+| ---------------- | ---------------- | ----------------------------------------- |
+| `PICO_SDK_PATH`  | `/opt/pico-sdk`  | Location of the Pico SDK.                 |
+| `picotool_DIR`   | `/opt/picotool`  | Location of `picotool`.                   |
+| `PICO_BOARD`     | board name       | Set by the parser when `board` is valid.  |
 
 ### Configuration notes
 
@@ -44,10 +44,14 @@ Add a pipeline step in `.microCI.yml` and configure the `raspberry_pico` plugin 
 ```yaml
 steps:
   - name: "Build Raspberry Pi Pico firmware"
-    docker: "intmain/microci_raspberry_pico:latest"
+    description: "Description of this step"
+    docker: "intmain/microci_raspberry_pico:latest"  # default image for this plugin
+    network: none                                    # default network for this plugin
+    envs:
+      PICO_BOARD: "pico2"                            # default; follows plugin.board
     plugin:
       name: raspberry_pico
-      board: pico2 # pico | pico_w | pico2 | pico2_w
+      board: pico2                                   # pico | pico_w | pico2 | pico2_w
       bash: |
         rm -rf build
         cmake -S . -B build

@@ -18,7 +18,7 @@ Add a pipeline step in `.microCI.yml` and configure the `cpp` plugin under `plug
 ### Specific configuration
 
 | Field  | Description                                                                                               |
-| ---    | ---                                                                                                       |
+| ------ | --------------------------------------------------------------------------------------------------------- |
 | `name` | string, required. Must be `cpp`.                                                                          |
 | `bash` | string, conditional. Shell script (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
 | `sh`   | string, conditional. Shell script (`/bin/sh`).                                                            |
@@ -35,6 +35,10 @@ Add a pipeline step in `.microCI.yml` and configure the `cpp` plugin under `plug
 steps:
   - name: "Build C++ application using GCC"
     description: "Description of this step"
+    docker: "intmain/microci_cpp_compiler:latest"  # default image for this plugin
+    network: none                                  # default network for this plugin
+    envs:
+      MY_VAR: "value"                              # example environment variable
     plugin:
       name: cpp
       bash: |

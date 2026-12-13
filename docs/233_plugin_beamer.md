@@ -19,7 +19,7 @@ Add a pipeline step in `.microCI.yml` and configure the `beamer` plugin under `p
 ### Specific configuration
 
 | Field             | Description                                                                                  |
-| ---               | ---                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------- |
 | `name`            | string, required. Must be `beamer`.                                                          |
 | `source`          | array of string, required. List of markdown source files, ordered.                           |
 | `output`          | string, optional. Output PDF file (default `output.pdf`).                                    |
@@ -51,6 +51,11 @@ Add a pipeline step in `.microCI.yml` and configure the `beamer` plugin under `p
 ```yaml
 steps:
   - name: "Create PDF presentation from Markdown"
+    description: "Description of this step"
+    docker: "pandoc/latex:latest"  # default image for this plugin
+    network: none                  # default network for this plugin
+    envs:
+      MY_VAR: "value"              # example environment variable
     plugin:
       name: beamer
       output: output_filename.pdf

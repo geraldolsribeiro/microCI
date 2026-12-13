@@ -16,10 +16,10 @@ Add a pipeline step in `.microCI.yml` and configure the `template` plugin under 
 
 ### Specific configuration
 
-| Parameter |                  Type                  | Required | Description           |
-|-----------|----------------------------------------|:--------:|-----------------------|
-| `name`    | string                                 |   yes    | Must be `template`.   |
-| `items`   | array of [data_file, template, output] |   yes    | List of render items. |
+|         |                                                                         |
+| ------- | ----------------------------------------------------------------------- |
+| `name`  | string; required. Must be `template`.                                   |
+| `items` | array of [data_file, template, output]; required. List of render items. |
 
 ### Configuration notes
 
@@ -33,6 +33,10 @@ Add a pipeline step in `.microCI.yml` and configure the `template` plugin under 
 steps:
   - name: "Generate files"
     description: "Generate output from template"
+    docker: "chevdor/tera:latest"  # default image for this plugin
+    network: none                  # default network for this plugin
+    envs:
+      RUST_BACKTRACE: "full"       # default environment variable
     plugin:
       name: "template"
       items:

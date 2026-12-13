@@ -15,11 +15,11 @@ Add a pipeline step in `.microCI.yml` using the `bash` plugin with a Poppler ima
 
 ### Specific configuration (bash step with Poppler)
 
-| Parameter |  Type  |  Required   | Description                                            |
-|-----------|:------:|:-----------:|--------------------------------------------------------|
-| `docker`  | string |     no      | `intmain/microci_poppler:latest` (recommended).        |
-| `name`    | string |     yes     | Must be `bash` (no dedicated `poppler` plugin exists). |
-| `sh`      | string | conditional | `pdftoppm`-based script inside the container.          |
+|          |                                                                          |
+| -------- | ------------------------------------------------------------------------ |
+| `docker` | string; optional. `intmain/microci_poppler:latest` (recommended).        |
+| `name`   | string; required. Must be `bash` (no dedicated `poppler` plugin exists). |
+| `sh`     | string; conditional. `pdftoppm`-based script inside the container.       |
 
 ### Configuration notes
 
@@ -31,7 +31,10 @@ Add a pipeline step in `.microCI.yml` using the `bash` plugin with a Poppler ima
 steps:
   - name: "Convert PDF to JPG"
     description: "Description of this step"
-    docker: intmain/microci_poppler:latest
+    docker: intmain/microci_poppler:latest    # default image for poppler steps
+    network: none                             # default network (bash plugin)
+    envs:
+      MY_VAR: "value"                         # example environment variable
     plugin:
       name: "bash"
       sh: |

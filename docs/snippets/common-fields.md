@@ -3,12 +3,6 @@
 All microCI steps share the same set of common fields. These are **not plugin-specific**: they apply
 to every plugin and are documented once in the shared snippet so each plugin page stays focused on its own parameters.
 
-<div align="center" markdown="1">
-
-![Plugin common](images/microci-plugin_common.svg)
-
-</div>
-
 #### Structure
 
 ```yaml
@@ -26,7 +20,7 @@ steps:                          # required; a list of steps
 #### Step-level common fields
 
 | Field         | Description                                                                                                                                                    |
-| ---           | ---                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`        | string; required. Shown by `microCI -l`, used in logs                                                                                                          |
 | `description` | string. Free text, stored in the observability db                                                                                                              |
 | `docker`      | string; default global `docker:` or `debian:stable-slim`. Image used for the step container                                                                    |
@@ -50,11 +44,11 @@ The generated script is plain Bash: `microCI | bash`.
 Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in `.microCI.yml`.
 They live in environment files, referenced as `"${VAR}"`:
 
-| File                      | Format       |
-|---------------------------|--------------|
-| `$HOME/.microCI.env`      | `VAR=VALUE`  |
-| `.env` (project root)     | `VAR=VALUE`  |
-| `.env.yml` (project root) | `VAR: VALUE` |
+| File                       | Format        |
+| -------------------------- | ------------- |
+| `$HOME/.microCI.env`       | `VAR=VALUE`   |
+| `.env` (project root)      | `VAR=VALUE`   |
+| `.env.yml` (project root)  | `VAR: VALUE`  |
 
 #### `unsafe` plugin exception
 

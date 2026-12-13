@@ -21,7 +21,7 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 ### Specific configuration
 
 | Field                      | Description                                                                                                           |
-| ---                        | ---                                                                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `name`                     | string, required. Must be `fetch`.                                                                                    |
 | `target`                   | string, optional. Default destination directory for fetched files (default `external/include`); overridable per item. |
 | `items`                    | array, required. List of files or archives to fetch. Each item requires one of `git_archive`, `url` or `github`.      |
@@ -49,6 +49,10 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 steps:
   - name: "Download external files into the project"
     description: "Retrieve build dependencies from external sources."
+    docker: "bitnamilegacy/git:latest"  # default image for this plugin
+    network: host                       # default network for this plugin
+    envs:
+      DISABLE_WELCOME_MESSAGE: "true"   # default environment variable
     ssh:
       copy_from: "${HOME}/.ssh"
       copy_to: "/home/bitnami/.ssh"

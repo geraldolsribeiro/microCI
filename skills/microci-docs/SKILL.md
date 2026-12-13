@@ -23,7 +23,7 @@ Skill for writing **microCI documentation** (`docs/`) and the **canonical step t
    Do NOT re-write the common fields inline in each plugin page. When the common set changes,
    edit the snippet (`docs/snippets/common-fields.md`) once and re-verify the plugin pages.
 3. **Specific section is per plugin.** Each plugin page documents ONLY its own parameters,
-   with a required/type/description table and a runnable example YAML.
+   with a 2-column parameter/description table and a runnable example YAML.
 4. **Template is the source of truth for keys.** `new/<plugin>.yml` is generated from the source
    code by `microCI --new <plugin>`; its comments are comment guidance. When editing template comments,
    keep the same structure and the vim spell hint at the end (`# vim: spell spelllang=pt,en`).
@@ -42,15 +42,15 @@ Skill for writing **microCI documentation** (`docs/`) and the **canonical step t
 ## Setup & configuration
 ### Enable the plugin                  # snippet include
 --8<-- "docs/snippets/common-fields.md"
-### Specific configuration             # plugin-only table (name/type/required/description)
+### Specific configuration             # plugin-only table (Parameter | Description)
 ### Configuration notes                # plugin-specific gotchas
 ## Example                              # runnable yaml block
 ## Notes                                # limits, platform requirements
 ```
 
-Also honor the existing page conventions: a `<div align="center">` with
-`![Plugin common](images/microci-plugin_common.svg)` in the header for the `bash`/`unsafe`-style
-pages, and a `# vim: spell spelllang=pt,en`-equivalent title line for plugin pages when they
+Also honor the existing page conventions: the first example on a plugin page carries the common
+fields (`docker`, `network`, `envs`) with the plugin's real defaults marked as `# default ...`,
+and a `# vim: spell spelllang=pt,en`-equivalent title line for plugin pages when they
 match the template style.
 
 ## Overall docs scope

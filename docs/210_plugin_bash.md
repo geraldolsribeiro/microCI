@@ -1,11 +1,5 @@
 # ⚙️ Bash plugin
 
-<div align="center" markdown="1">
-
-![Plugin common](images/microci-plugin_common.svg)
-
-</div>
-
 ## Overview
 
 The **microCI** `bash` plugin runs custom shell commands inside a Docker container.
@@ -24,7 +18,7 @@ Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plu
 ### Specific configuration
 
 | Field     | Description                                                                                                                         |
-| ---       | ---                                                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `name`    | string, required. Must be `bash`.                                                                                                   |
 | `bash`    | string, conditional. Commands executed with `/bin/bash`. Alternative `sh` (`/bin/sh`) instead of this key.                          |
 | `sh`      | string, conditional. Commands executed with `/bin/sh`. Use when the image lacks `/bin/bash`. One of `bash` or `sh` must be present. |
@@ -42,6 +36,10 @@ Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plu
 steps:
   - name: "Run shell commands"
     description: "Execute commands in a container."
+    docker: "debian:stable-slim"  # global default image; no plugin default
+    network: none                 # default network for this plugin
+    envs:
+      MY_VAR: "value"             # example environment variable
     plugin:
       name: bash
       bash: |

@@ -17,7 +17,7 @@ Add a pipeline step in `.microCI.yml` and configure the `mkdocs_material` plugin
 ### Specific configuration
 
 | Field    | Description                                                                                                                                                                                   |
-| ---      | ---                                                                                                                                                                                           |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`   | string, required. Must be `mkdocs_material`.                                                                                                                                                  |
 | `action` | string, optional. mkdocs action (default `build`). `serve` runs `mkdocs serve --dev-addr=0.0.0.0:8000`; free-form actions are passed through verbatim, e.g. `build --site-dir nome_da_pasta`. |
 | `port`   | string, optional. Local port published by the container (default `8000`).                                                                                                                     |
@@ -34,6 +34,11 @@ Add a pipeline step in `.microCI.yml` and configure the `mkdocs_material` plugin
 ```yaml
 steps:
   - name: "Build documentation"
+    description: "Description of this step"
+    docker: "intmain/microci_mkdocs_material:0.4"  # default image for this plugin
+    network: host                                  # default network for this plugin
+    envs:
+      MY_VAR: "value"                              # example environment variable
     plugin:
       name: "mkdocs_material"
       action: "build"

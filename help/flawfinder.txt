@@ -18,11 +18,11 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
 
-   Parameter │      Type       │ Required │ Description
-  ───────────┼─────────────────┼──────────┼───────────────────────────────────────────────────────
-   [38;2;80;250;123mname[m      │     string      │   yes    │ Must be [38;2;80;250;123mflawfinder[m.
-   [38;2;80;250;123msource[m    │ array of string │    no    │ List of source files/globs to analyze (e.g.
-             │                 │          │ [38;2;80;250;123msrc/*.cpp[m, [38;2;80;250;123minclude/*.hpp[m).
+          │
+  ────────┼───────────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m   │ string; required. Must be [38;2;80;250;123mflawfinder[m.
+   [38;2;80;250;123msource[m │ array of string; optional. List of source files/globs to analyze (e.g. [38;2;80;250;123msrc/*.cpp[m,
+          │ [38;2;80;250;123minclude/*.hpp[m).
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
 
@@ -34,6 +34,10 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"SAST with flawfinder"[0m
         [38;5;212mdescription[0m: [38;5;228m"Statically analyzes the source code with the flawfinder tool"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_flawfinder:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                                [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mMY_VAR[0m: [38;5;228m"value"[0m                            [38;5;61m# example environment variable[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: [38;5;228m"flawfinder"[0m
           [38;5;212msource[0m:
@@ -50,8 +54,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

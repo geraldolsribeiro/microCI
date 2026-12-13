@@ -19,9 +19,9 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
 
-   Parameter              │         Type          │       Required        │ Description
-  ────────────────────────┼───────────────────────┼───────────────────────┼───────────────────────
-   [38;2;80;250;123mname[m                   │        string         │          yes          │ Must be [38;2;80;250;123mskip[m.
+                                                  │
+  ────────────────────────────────────────────────┼───────────────────────────────────────────────
+   [38;2;80;250;123mname[m                                           │ string; required. Must be [38;2;80;250;123mskip[m.
 
   The [38;2;80;250;123mskip[m plugin takes [38;2;255;184;108;1mno[m additional plugin-specific fields. Any extra [38;2;80;250;123mplugin[m keys are ignored by
   the parser.
@@ -51,8 +51,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 

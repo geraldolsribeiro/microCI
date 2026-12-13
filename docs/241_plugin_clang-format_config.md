@@ -22,12 +22,12 @@ microCI --new clang-format_config > .clang-format
 
 ### Specific configuration (.clang-format)
 
-| Key            | Description |
-|----------------|-------------|
-| `BasedOnStyle` | `Google`.   |
-| `TabWidth`     | `2`.        |
-| `UseTab`       | `Never`.    |
-| `ColumnLimit`  | `120`.      |
+| Key             | Description  |
+| --------------- | ------------ |
+| `BasedOnStyle`  | `Google`.    |
+| `TabWidth`      | `2`.         |
+| `UseTab`        | `Never`.     |
+| `ColumnLimit`   | `120`.       |
 
 ## Example
 

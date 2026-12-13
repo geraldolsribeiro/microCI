@@ -19,19 +19,19 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
 
-   Parameter      │      Type       │ Required │ Description
-  ────────────────┼─────────────────┼──────────┼──────────────────────────────────────────────────
-   [38;2;80;250;123mname[m           │     string      │   yes    │ Must be [38;2;80;250;123mclang-tidy[m.
-   [38;2;80;250;123mchecks[m         │ array of string │    no    │ List of checks (default [38;2;80;250;123m'-*,cppcoreguidelines-*'[m
-                  │                 │          │ when empty).
-   [38;2;80;250;123mfix[m            │      bool       │    no    │ Enable [38;2;80;250;123m--fix --fix-errors[m (default [38;2;80;250;123mfalse[m).
-   [38;2;80;250;123moptions[m        │ array of string │    no    │ Extra clang-tidy options passed after [38;2;80;250;123m--[m (e.g. [38;2;80;250;123m-[m
-                  │                 │          │ [38;2;80;250;123mstd=c++11[m).
-   [38;2;80;250;123minclude[m        │ array of string │    no    │ [38;2;80;250;123m-I[m include dirs (e.g. [38;2;80;250;123minclude/[m).
-   [38;2;80;250;123msystem_include[m │ array of string │    no    │ [38;2;80;250;123m-isystem[m system include dirs (e.g.
-                  │                 │          │ [38;2;80;250;123m/usr/local/include[m).
-   [38;2;80;250;123msource[m         │ array of string │    no    │ Files/globs to analyze (e.g. [38;2;80;250;123msrc/*.cpp[m,
-                  │                 │          │ [38;2;80;250;123mtest/*.cpp[m).
+                  │
+  ────────────────┼───────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m           │ string; required. Must be [38;2;80;250;123mclang-tidy[m.
+   [38;2;80;250;123mchecks[m         │ array of string; optional. List of checks (default [38;2;80;250;123m'-*,cppcoreguidelines-*'[m
+                  │ when empty).
+   [38;2;80;250;123mfix[m            │ bool; optional. Enable [38;2;80;250;123m--fix --fix-errors[m (default [38;2;80;250;123mfalse[m).
+   [38;2;80;250;123moptions[m        │ array of string; optional. Extra clang-tidy options passed after [38;2;80;250;123m--[m (e.g. [38;2;80;250;123m-[m
+                  │ [38;2;80;250;123mstd=c++11[m).
+   [38;2;80;250;123minclude[m        │ array of string; optional. [38;2;80;250;123m-I[m include dirs (e.g. [38;2;80;250;123minclude/[m).
+   [38;2;80;250;123msystem_include[m │ array of string; optional. [38;2;80;250;123m-isystem[m system include dirs (e.g.
+                  │ [38;2;80;250;123m/usr/local/include[m).
+   [38;2;80;250;123msource[m         │ array of string; optional. Files/globs to analyze (e.g. [38;2;80;250;123msrc/*.cpp[m,
+                  │ [38;2;80;250;123mtest/*.cpp[m).
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
 
@@ -45,6 +45,10 @@
     [38;5;212msteps[0m:
       - [38;5;212mname[0m: [38;5;228m"Create C++ code verification report - clang-tidy"[0m
         [38;5;212mdescription[0m: [38;5;228m"Check C++ code and generate HTML report"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_cpp_compiler:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                                  [38;5;61m# default network for this plugin[0m
+        [38;5;212menvs[0m:
+          [38;5;212mMY_VAR[0m: [38;5;228m"value"[0m                              [38;5;61m# example environment variable[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: [38;5;228m"clang-tidy"[0m
           [38;5;212mchecks[0m:
@@ -70,8 +74,6 @@
   All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
   to every plugin and are documented once in the shared snippet so each plugin page stays focused
   on its own parameters.
-
-  [38;2;255;121;198mImage: ]8;id=2676579040;images/microci-plugin_common.svgPlugin common]8;; →[m [38;2;139;233;253;4m]8;id=2676579040;images/microci-plugin_common.svg/images/microci-plugin_common.svg]8;;[m
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
 
