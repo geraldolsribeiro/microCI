@@ -19,6 +19,34 @@ control without external CI providers or vendor lock-in—trusted execution that
 can run in classified or air-gapped environments.
 [Enforce sovereignty](100_sovereignty.md).
 
+## Execute anywhere
+
+Run the pipeline defined in `.microCI.yml` with a single command—on your
+laptop, a build server, or an air-gapped host:
+
+```bash
+microCI | bash
+```
+
+microCI reads the file, generates a plain Bash script, and pipes it straight
+to the shell. No agent, no platform, no vendor.
+
+<div align="center" markdown="1">
+
+![How to execute](images/microci-execute.svg)
+
+</div>
+
+The generated script can be executed directly. No hidden platform. No vendor lock-in.
+
+<div align="center" markdown="1">
+
+**YAML definition to Bash script**
+
+![YAML to Bash](images/microci-yaml_to_bash.svg)
+
+</div>
+
 ## Why microCI exists?
 
 Traditional CI systems lock your workflow to a vendor:
@@ -43,97 +71,6 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 
 </div>
 
-## What microCI does?
-
-### Plugins
-
-* [bash](210_plugin_bash.md)
-* [skip](211_plugin_skip.md)
-* [fetch](212_plugin_fetch.md)
-* [git_deploy](220_plugin_git_deploy.md)
-* [git_publish](221_plugin_git_publish.md)
-* [mkdocs_material](230_plugin_mkdocs_material.md)
-* [mkdocs_material config](231_plugin_mkdocs_material_config.md)
-* [pandoc](232_plugin_pandoc.md)
-* [beamer](233_plugin_beamer.md)
-* [plantuml](234_plugin_plantuml.md)
-* [pikchr](235_plugin_pikchr.md)
-* [docmd](236_plugin_docmd.md)
-* [doxygen](237_plugin_doxygen.md)
-* [asciidoc](238_plugin_asciidoc.md)
-* [clang-format](240_plugin_clang-format.md)
-* [clang-format config](241_plugin_clang-format_config.md)
-* [cpp](241_plugin_cpp.md)
-* [clang-tidy](242_plugin_clang-tidy.md)
-* [cppcheck](243_plugin_cppcheck.md)
-* [flawfinder](244_plugin_flawfinder.md)
-* [jfrog](250_plugin_jfrog.md)
-* [minio](251_plugin_minio.md)
-* [npm](252_plugin_npm.md)
-* [raspberry_pico](253_plugin_raspberry_pico.md)
-* [cpp compiler image](254_plugin_cpp_compiler.md)
-* [mermaid](255_plugin_mermaid.md)
-* [docker_build](256_plugin_docker_build.md)
-* [vhdl-format](257_plugin_vhdl-format.md)
-* [template](258_plugin_template.md)
-* [poppler](259_plugin_poppler.md)
-* [golang](260_plugin_golang.md)
-* [default docker images](261_plugin_default_docker_images.md)
-* [unsafe](299_plugin_unsafe.md)
-
-
-**microCI** is built around a simple idea:
-
-* write it once
-* review it easily
-* reproduce it anywhere
-
-It fits many automation use cases:
-
-* CI and CD
-* release automation
-* documentation generation
-* static site publishing
-* container building
-* firmware delivery
-* embedded software delivery
-* Raspberry Pi Pico firmware builds
-* internal operations
-
-**microCI** reads a YAML pipeline and generates a Bash script.
-
-For Raspberry Pi Pico projects, see [Raspberry Pico plugin](253_plugin_raspberry_pico.md).
-
-<div align="center" markdown="1">
-
-**YAML to Bash**
-
-![YAML to Bash](images/microci-yaml_to_bash.svg)
-
-</div>
-
-The generated script can be executed directly. No hidden platform. No vendor lock-in.
-
-## Execute anywhere
-
-Use the same pipeline definition in different environments:
-
-```bash
-microCI | bash
-```
-
-<div align="center" markdown="1">
-
-![How to execute](images/microci-execute.svg)
-
-</div>
-
-## AI agent skill: `microci-pipeline`
-
-An optional skill for AI coding assistants — see [AI agent skill: `microci-pipeline`](160_ai_agent_skill.md).
-
-## Why it matters?
-
 **microCI** focuses on:
 
 * pipeline portability
@@ -143,3 +80,5 @@ An optional skill for AI coding assistants — see [AI agent skill: `microci-pip
 * local-first execution
 
 The result: one pipeline definition, one source of truth, one script, everywhere.
+
+Curious how it works under the hood? See [What microCI does?](101_what_microci_does.md).
