@@ -7,8 +7,9 @@ this directory.
 
 `microCI.py` contains a ~60-second presentation for the microCI project, built
 with [ManimGL](https://github.com/ManimCommunity/manim) (the `manimgl`
-package). The videos demonstrate what microCI is, the problem it solves, how it
-works, and how to use it.
+package). The videos tell one story: what microCI is, why vendor CI locks you
+in, how a pipeline becomes auditable Bash, and why that means a sovereign CI
+you control.
 
 ## Stack
 
@@ -43,14 +44,21 @@ To leave it: `deactivate`.
 Each scene is a class in `microCI.py` deriving from `Scene`; its `construct`
 method builds the objects and animations. Scene order defines the narrative:
 
-| Scene       | Class        | Content                                   |
-| ----------- | ------------ | ----------------------------------------- |
-| Title       | `Title`      | what microCI is                           |
-| Problem     | `Problem`    | vendor lock-in                            |
-| HowItWorks  | `HowItWorks` | YAML to Bash                              |
-| Benefits    | `Benefits`   | portability, auditability, reproducibility|
-| Usage       | `Usage`      | how to run a pipeline                     |
-| Closing     | `Closing`    | the main takeaway                         |
+| Scene        | Class         | Content                                            |
+| ------------ | ------------- | -------------------------------------------------- |
+| Intro        | `Intro`       | brand and promise                                   |
+| Problem      | `Problem`     | vendor lock-in: where does the pipeline run?        |
+| HowItWorks   | `HowItWorks`  | what if a pipeline were just text? YAML to Bash     |
+| Closing      | `Closing`     | sovereign CI: security and the call to action       |
+
+Staging principles (3Blue1Brown style), applied throughout:
+
+- Lead with visual intuition; never dump a finished screen at once.
+- Reveal step by step; keep the screen uncluttered with generous spacing.
+- Transform and morph existing mobjects (`Transform`, `ReplacementTransform`,
+  `.animate`) instead of clearing and redrawing.
+- Open each scene with a question or tension that motivates the next step.
+- Default to 2D; let `self.wait()` pauses carry the story.
 
 Useful ManimGL building blocks: `Text(...)`, `Tex(...)`, geometric mobjects
 (`Circle()`, `Square()`, `Line()`), `self.play(...)`, `self.wait(...)`,
@@ -67,14 +75,14 @@ for `make render`.
 | `make test`                 | Syntax/import check (`manimgl --help`, `microCI.py --help`, `py_compile`). Run this after every edit. |
 | `make preview`              | All scenes at 960x540 in a window, no pauses.                    |
 | `make preview-<scene>`      | One scene at 960x540 in a window; press `Esc` to close.          |
-| `make render`               | Full presentation, headless, writes MP4 files to `videos/`.      |
+| `make render`               | Full presentation, headless, writes MP4 files to `videos/`. Incremental: scenes whose MP4 is missing or older than `microCI.py` are re-rendered, up-to-date scenes are skipped. |
+| `make render-all`           | Forces a full re-render of every scene, ignoring existing MP4s.   |
 | `make clean`                | Removes generated media.                                         |
 
-Scene names for `preview-<scene>`: `title`, `problem`, `how`, `benefits`,
-`usage`, `closing`.
+Scene names for `preview-<scene>`: `intro`, `problem`, `how`, `closing`.
 
 `custom_config.yml` sets the preview window size (960x540). For direct
-ManimGL usage: `manimgl microCI.py Title -w -l`.
+ManimGL usage: `manimgl microCI.py Intro -w -l`.
 
 ## Rules
 
@@ -94,4 +102,4 @@ ManimGL usage: `manimgl microCI.py Title -w -l`.
 - `pangocairo` or `portaudio.h` missing during install: install the system
   dependencies above and re-run the pip command.
 - `manimgl` not found: activate the environment, or call it directly:
-  `.venv/bin/manimgl microCI.py Title`.
+  `.venv/bin/manimgl microCI.py Intro`.

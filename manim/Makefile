@@ -1,7 +1,8 @@
 MANIM ?= .venv/bin/manimgl
-SCENES := Title Problem HowItWorks Benefits Usage Closing
+SCENES := Intro Problem HowItWorks Closing
+VIDEOS := $(SCENES:%=videos/%.mp4)
 
-.PHONY: all test preview preview-title preview-problem preview-how preview-benefits preview-usage preview-closing render clean
+.PHONY: all test preview preview-intro preview-problem preview-how preview-closing render render-all clean
 
 all: render
 
@@ -11,14 +12,14 @@ test:
 	$(MANIM) microCI.py --help >/dev/null
 	python -m py_compile microCI.py
 
-# Render all scenes at preview quality without stopping between scenes.
+# Render all scenes at preview quality in a window, no pauses.
 preview:
 	@for scene in $(SCENES); do \
 		$(MANIM) microCI.py $$scene -l -r 960x540; \
 	done
 
-preview-title:
-	$(MANIM) microCI.py Title -l -r 960x540
+preview-intro:
+	$(MANIM) microCI.py Intro -l -r 960x540
 
 preview-problem:
 	$(MANIM) microCI.py Problem -l -r 960x540
@@ -26,18 +27,21 @@ preview-problem:
 preview-how:
 	$(MANIM) microCI.py HowItWorks -l -r 960x540
 
-preview-benefits:
-	$(MANIM) microCI.py Benefits -l -r 960x540
-
-preview-usage:
-	$(MANIM) microCI.py Usage -l -r 960x540
-
 preview-closing:
 	$(MANIM) microCI.py Closing -l -r 960x540
 
-# Render the complete approximately 60-second presentation.
-render:
-	$(MANIM) microCI.py $(SCENES) --headless -w
+# Incremental render: each scene is rendered only when its MP4 is missing or
+# older than microCI.py. Scenes that are already up to date are skipped, so
+# `make render` never redoes work that has not changed.
+videos/%.mp4: microCI.py
+	$(MANIM) microCI.py $* --headless -w
+
+render: $(VIDEOS)
+
+# Force a full re-render of every scene, ignoring existing MP4s.
+render-all:
+	rm -f $(VIDEOS)
+	$(MAKE) render
 
 clean:
 	rm -rf media
