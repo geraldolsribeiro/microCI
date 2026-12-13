@@ -50,10 +50,12 @@ steps:
 
 * Commands run in `/microci_workspace` (the mounted repository) via `/bin/bash`.
 * Lines starting with `#` in the `bash` block are ignored.
-* `GOPATH=/tmp/gopath` and `GOCACHE=/tmp/gocache` are predefined so the go
-  toolchain works even when the step runs as a non-root user (the image
-  defaults are not writable in that case). Override them with the `envs` key
-  when you need a different location.
+* `GOPATH=/tmp/gopath`, `GOCACHE=/tmp/gocache`, `HOME=/tmp` and `PATH`
+  (prefixed with `/tmp/gopath/bin`) are predefined so the go toolchain and
+  third-party tools work even when the step runs as a non-root user (the
+  image defaults are not writable in that case). This enables
+  `go install github.com/kisielk/errcheck@latest` followed by `errcheck ./...`
+  without extra configuration. Override any of them with the `envs` key.
 * By default the container runs with `--network none`; set `network` if the
   step needs to download modules.
 
