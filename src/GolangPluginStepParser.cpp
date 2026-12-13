@@ -29,6 +29,7 @@
 
 #include "GolangPluginStepParser.hpp"
 
+#include <algorithm>
 #include <fstream>
 
 namespace microci {
@@ -43,6 +44,21 @@ void GolangPluginStepParser::Parse(const YAML::Node &step) {
   auto data                = mMicroCI->DefaultDataTemplate();
   auto volumes             = parseVolumes(step);
   auto envs                = parseEnvs(step);
+
+  // Predefined go environment variables, overridable by the step `envs` key
+  // or by global environment files. /tmp paths are writable by the container
+  // user even when the step runs with run_as: user.
+  auto hasEnv = [&envs](const std::string &name) {
+    return std::any_of(envs.cbegin(), envs.cend(),
+                       [&name](const EnvironmentVariable &env) { return env.name == name; });
+  };
+  if (!hasEnv("GOPATH")) {
+    envs.insert(EnvironmentVariable{"GOPATH", "/tmp/gopath"});
+  }
+  if (!hasEnv("GOCACHE")) {
+    envs.insert(EnvironmentVariable{"GOCACHE", "/tmp/gocache"});
+  }
+
   data                     = parseRunAs(step, data, "user");
   data                     = parseNetwork(step, data, "none");
   data                     = parseDevices(step, data);

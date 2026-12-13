@@ -2,12 +2,10 @@
 # container, so keep one command per line (no multi-line if/else blocks).
 # Steps are validated by their exit status; only the build step writes
 # program output to output.txt for comparison against output.ref.
+# GOPATH and GOCACHE are predefined by the plugin (override via envs if needed).
 steps:
   - name: "Check Golang code formatting"
     description: "gofmt must report no unformatted files"
-    envs:
-      GOPATH: /tmp/gopath
-      GOCACHE: /tmp/gocache
     plugin:
       name: golang
       bash: |
@@ -15,9 +13,6 @@ steps:
 
   - name: "Vet Golang code"
     description: "go vet must pass"
-    envs:
-      GOPATH: /tmp/gopath
-      GOCACHE: /tmp/gocache
     plugin:
       name: golang
       bash: |
@@ -25,9 +20,6 @@ steps:
 
   - name: "Test Golang code"
     description: "go test must pass"
-    envs:
-      GOPATH: /tmp/gopath
-      GOCACHE: /tmp/gocache
     plugin:
       name: golang
       bash: |
@@ -35,9 +27,6 @@ steps:
 
   - name: "Build and run Golang application"
     description: "Compile the program and check its output"
-    envs:
-      GOPATH: /tmp/gopath
-      GOCACHE: /tmp/gocache
     plugin:
       name: golang
       bash: |
