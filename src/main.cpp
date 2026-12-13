@@ -659,34 +659,36 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
 
     uCI.SetAppendLog(cmdl[{"-a", "--append-log"}]);
 
-    uCI.RegisterPlugin("skip", std::make_shared<SkipPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("bash", std::make_shared<BashPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("asciidoc", std::make_shared<AsciidocPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("docmd", std::make_shared<DocmdPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("doxygen", std::make_shared<DoxygenPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("beamer", std::make_shared<BeamerPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("plantuml", std::make_shared<PlantumlPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("pikchr", std::make_shared<PikchrPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("mermaid", std::make_shared<MermaidPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("git_deploy", std::make_shared<GitDeployPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("git_publish", std::make_shared<GitPublishPluginStepParser>(&uCI));
+    // clang-format off
+    uCI.RegisterPlugin("skip",            std::make_shared<SkipPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("bash",            std::make_shared<BashPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("asciidoc",        std::make_shared<AsciidocPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("docmd",           std::make_shared<DocmdPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("doxygen",         std::make_shared<DoxygenPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("beamer",          std::make_shared<BeamerPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("plantuml",        std::make_shared<PlantumlPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("pikchr",          std::make_shared<PikchrPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("mermaid",         std::make_shared<MermaidPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("git_deploy",      std::make_shared<GitDeployPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("git_publish",     std::make_shared<GitPublishPluginStepParser>(&uCI));
     uCI.RegisterPlugin("mkdocs_material", std::make_shared<MkdocsMaterialPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("cppcheck", std::make_shared<CppCheckPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("cpp", std::make_shared<CppPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("clang-tidy", std::make_shared<ClangTidyPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("clang-format", std::make_shared<ClangFormatPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("vhdl-format", std::make_shared<VHDLFormatPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("golang", std::make_shared<GolangPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("fetch", std::make_shared<FetchPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("minio", std::make_shared<MinioPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("jfrog", std::make_shared<JFrogPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("flawfinder", std::make_shared<FlawfinderPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("docker_build", std::make_shared<DocmdPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("pandoc", std::make_shared<PandocPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("asciidoc", std::make_shared<AsciidocPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("template", std::make_shared<TemplatePluginStepParser>(&uCI));
-    uCI.RegisterPlugin("raspberry_pico", std::make_shared<RaspberryPicoPluginStepParser>(&uCI));
-    uCI.RegisterPlugin("unsafe", std::make_shared<UnsafePluginStepParser>(&uCI));
+    uCI.RegisterPlugin("cppcheck",        std::make_shared<CppCheckPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("cpp",             std::make_shared<CppPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("clang-tidy",      std::make_shared<ClangTidyPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("clang-format",    std::make_shared<ClangFormatPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("vhdl-format",     std::make_shared<VHDLFormatPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("golang",          std::make_shared<GolangPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("fetch",           std::make_shared<FetchPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("minio",           std::make_shared<MinioPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("jfrog",           std::make_shared<JFrogPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("flawfinder",      std::make_shared<FlawfinderPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("docker_build",    std::make_shared<DocmdPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("pandoc",          std::make_shared<PandocPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("asciidoc",        std::make_shared<AsciidocPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("template",        std::make_shared<TemplatePluginStepParser>(&uCI));
+    uCI.RegisterPlugin("raspberry_pico",  std::make_shared<RaspberryPicoPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("unsafe",          std::make_shared<UnsafePluginStepParser>(&uCI));
+    // clang-format on
 
     loadMicroCIEnviromentVariables(uCI, envp);
     loadGitlabEnvironmentVariables(uCI, envp);
