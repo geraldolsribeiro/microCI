@@ -7,9 +7,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
-## [Unreleased]
-
-Changes on `master` since `v0.54.0`:
+## [v0.55.0] - 2026-12-14
 
 ### Added
 
@@ -846,7 +844,8 @@ Changes on `master` since `v0.54.0`:
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.54.0...HEAD
+[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.55.0...HEAD
+[v0.55.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.55.0
 [v0.54.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.54.0
 [v0.53.2]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.53.2
 [v0.53.1]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.53.1
