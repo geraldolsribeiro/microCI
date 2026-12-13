@@ -1,3 +1,8 @@
+#   # cppcheck plugin
+#   
+#   Defaults: docker image intmain/microci_cpp_compiler:latest, network none.
+#   Tip: you can remove the optional fields, the default values will be applied
+#   
 steps:
   - name: "Create C++ code verification report - cppcheck"
     description: "Check C++ code and generate HTML report"
@@ -8,6 +13,7 @@ steps:
         # - "--clang=clang-11" # uses clang as analyser
         # - "--bug-hunting"    # useful for code review
         # - "--std=c++11"      # specify the C++ standard
+      # std: c++11             # Optional; C++ standard (default c++11)
       include:
         - "include"            # include folder
       source:

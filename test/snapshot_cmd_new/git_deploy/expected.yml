@@ -1,6 +1,5 @@
 #   # git_deploy plugin
 #   
-#{{{
 ---
 steps:
   - name: "Deploy VueJS application page"
@@ -14,6 +13,4 @@ steps:
       # Location on the server where files will be deployed
       work_tree: "/var/www/my-intranet/html/app"
       clean: true
-#}}}
 
-# vim: spell spelllang=pt,en

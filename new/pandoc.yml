@@ -1,6 +1,5 @@
 #   # pandoc plugin
 #   
-#{{{
 steps:
   - name: "Generate PDF from Markdown"
     description: "Description of this step"
@@ -14,5 +13,3 @@ steps:
         - --standalone
         - --toc
         - --number-sections
-#}}}
-# vim: spell spelllang=pt,en

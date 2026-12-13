@@ -1,3 +1,8 @@
+#   # flawfinder plugin
+#   
+#   Defaults: docker image intmain/microci_flawfinder:latest, network none.
+#   Tip: you can remove the optional fields, the default values will be applied
+#   
 steps:
   - name: "SAST with flawfinder"
     description: "Statically analyzes the source code with the flawfinder tool"

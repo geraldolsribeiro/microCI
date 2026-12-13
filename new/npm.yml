@@ -1,7 +1,6 @@
 #   # npm plugin
 #   
-#{{{
-docker: "node:16"
+docker: "node:16"  # default image for npm steps
 steps:
   - name: "Install dependencies"
     description: "Step description"
@@ -19,6 +18,4 @@ steps:
       name: npm
       bash: |
         npm run build
-#}}}
 
-# vim: spell spelllang=en

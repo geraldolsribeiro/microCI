@@ -1,6 +1,5 @@
 #   # git_publish plugin
 #   
-#{{{
 ---
 steps:
   - name: "Publish to another git repository"
@@ -20,6 +19,4 @@ steps:
       copy_to: "/tmp/microci_deploy" # Default folder inside the container
       copy_from: "site"              # Default folder containing the files
       clean_before: true             # Removes all files before copying the new ones
-#}}}
 
-# vim: spell spelllang=pt,en

@@ -1,3 +1,8 @@
+#   # skip plugin
+#   
+#   Steps with this plugin are generated but never executed.
+#   Tip: you can remove the optional fields, the default values will be applied
+#   
 steps:
   - name: "Ignored step"
     description: "This step should be ignored"

@@ -1,6 +1,5 @@
 #   # vhdl-format plugin
 #   
-#{{{
 steps:
   - name: "VHDL source code formatter and beautifier"
     description: "Process source code to make readable or match to a project code style"
@@ -12,5 +11,3 @@ steps:
         - "src/a*.vhd"
         - "src/b*.vhd"
         - "src/c*.vhd"
-#}}}
-# vim: spell spelllang=en

@@ -1,14 +1,13 @@
 #   # AsciiDoc plugin
 #   
-#{{{
 steps:
   - name: "Generate HTML from AsciiDoc"
     description: "Description of this step"
     plugin:
       name: asciidoc
-      output_format: html
-      destination_dir: _book
-      output: my_book.html
+      output_format: html  # default; html or pdf (pdf uses asciidoctor-pdf)
+      destination_dir: _book  # Optional; destination directory
+      output: my_book.html  # Optional; output file, relative to destination_dir
       input:
         - book/index.adoc
 
@@ -21,5 +20,3 @@ steps:
       output: my_book.pdf
       input:
         - book/index.adoc
-#}}}
-# vim: spell spelllang=pt,en

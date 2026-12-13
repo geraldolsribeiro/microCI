@@ -862,6 +862,8 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
       MICROCI_TPL(true,  "pandoc",          ".microCI.yml",  yml, pandoc);
       MICROCI_TPL(true,  "template",        ".microCI.yml",  yml, template);
       MICROCI_TPL(true,  "raspberry_pico",  ".microCI.yml",  yml, raspberry_pico);
+      MICROCI_TPL(true,  "poppler",         ".microCI.yml",  yml, poppler);
+      MICROCI_TPL(true,  "unsafe",          ".microCI.yml",  yml, unsafe);
       // clang-format on
 #undef MICROCI_TPL
 
