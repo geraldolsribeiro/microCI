@@ -17,15 +17,15 @@ so no custom image is required.
 
 Configure a step in `.microCI.yml`:
 
-| Parameter  |   Type | Required | Description                                                        |
-|------------|-------:|---------:|--------------------------------------------------------------------|
-| `name`     | string |      yes | `golang`.                                                          |
-| `bash`     | string | conditional | Shell commands inside the container. Alternative: `sh`.          |
-| `docker`   | string |       no | Docker image. Defaults to `golang:latest`.                         |
-| `volumes`  |  list  |       no | Host paths to mount into the container.                            |
-| `envs`     |  map   |       no | Environment variables for the container. Override predefined vars here. |
-| `run_as`   | string |       no | User to run the container as (e.g. `$(id -u):$(id -g)`).           |
-| `network`  | string |       no | Docker network. Defaults to `none`.                                |
+| Parameter |   Type |    Required | Description                                                             |
+|-----------|-------:|------------:|-------------------------------------------------------------------------|
+| `name`    | string |         yes | `golang`.                                                               |
+| `bash`    | string | conditional | Shell commands inside the container. Alternative: `sh`.                 |
+| `docker`  | string |          no | Docker image. Defaults to `golang:latest`.                              |
+| `volumes` |   list |          no | Host paths to mount into the container.                                 |
+| `envs`    |    map |          no | Environment variables for the container. Override predefined vars here. |
+| `run_as`  | string |          no | User to run the container as (e.g. `$(id -u):$(id -g)`).                |
+| `network` | string |          no | Docker network. Defaults to `none`.                                     |
 
 ## Example
 
