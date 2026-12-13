@@ -16,10 +16,10 @@ Add a pipeline step in `.microCI.yml` and configure the `flawfinder` plugin unde
 
 ### Specific configuration
 
-| Parameter |            Type | Required | Description                                                                |
-|-----------|----------------:|---------:|----------------------------------------------------------------------------|
-| `name`    |          string |      yes | Must be `flawfinder`.                                                      |
-| `source`  | array of string |       no | List of source files/globs to analyze (e.g. `src/*.cpp`, `include/*.hpp`). |
+| Parameter |      Type       | Required | Description                                                                |
+|-----------|:---------------:|:--------:|----------------------------------------------------------------------------|
+| `name`    |     string      |   yes    | Must be `flawfinder`.                                                      |
+| `source`  | array of string |    no    | List of source files/globs to analyze (e.g. `src/*.cpp`, `include/*.hpp`). |
 
 ### Configuration notes
 

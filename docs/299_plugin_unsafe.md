@@ -24,12 +24,12 @@ Add a pipeline step in `.microCI.yml` and configure the `unsafe` plugin under `p
 
 ### Specific configuration
 
-| Parameter |            Type |    Required | Description                                                                               |
-|-----------|----------------:|------------:|-------------------------------------------------------------------------------------------|
-| `name`    |          string |         yes | Must be `unsafe`.                                                                         |
-| `bash`    |          string | conditional | Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
-| `sh`      |          string | conditional | Commands executed (`/bin/sh`).                                                            |
-| `options` | array of string |          no | Extra options appended to the shell invocation.                                           |
+| Field     | Description                                                                                                    |
+| ---       | ---                                                                                                            |
+| `name`    | string, required. Must be `unsafe`.                                                                            |
+| `bash`    | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`      | string, conditional. Commands executed (`/bin/sh`).                                                            |
+| `options` | array of string, optional. Extra options appended to the shell invocation.                                     |
 
 ### Configuration notes
 

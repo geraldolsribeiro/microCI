@@ -21,10 +21,10 @@ To use the image, configure a step in `.microCI.yml`:
 
 `cpp_compiler` is an **image**, not a dedicated step plugin — it is referenced via `docker:` and consumed through the `cpp`/`clang-format`/`cppcheck`/`clang-tidy`/`flawfinder` steps.
 
-| Parameter |   Type |    Required | Description                                            |
-|-----------|-------:|------------:|--------------------------------------------------------|
-| `docker`  | string |         yes | `intmain/microci_cpp_compiler:latest`.                 |
-| `name`    | string |         yes | Usually `cpp` (or a static-analysis plugin).           |
+| Parameter |  Type  |  Required   | Description                                            |
+|-----------|:------:|:-----------:|--------------------------------------------------------|
+| `docker`  | string |     yes     | `intmain/microci_cpp_compiler:latest`.                 |
+| `name`    | string |     yes     | Usually `cpp` (or a static-analysis plugin).           |
 | `bash`    | string | conditional | Shell commands inside the container. Alternative `sh`. |
 
 ### Included tools

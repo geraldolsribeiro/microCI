@@ -16,14 +16,14 @@ Add a pipeline step in `.microCI.yml` and configure the `doxygen` plugin under `
 
 ### Specific configuration
 
-| Parameter         |   Type | Required | Description                           |
-|-------------------|-------:|---------:|---------------------------------------|
-| `name`            | string |      yes | Must be `doxygen`.                    |
-| `doxyfile`        | string |       no | Doxyfile path (default `./Doxyfile`). |
-| `output_dir`      | string |       no | Output directory (default `doxygen`). |
-| `html.header`     | string |       no | Optional HTML header file.            |
-| `html.footer`     | string |       no | Optional HTML footer file.            |
-| `html.stylesheet` | string |       no | Optional HTML stylesheet file.        |
+| Parameter         |  Type  | Required | Description                           |
+|-------------------|:------:|:--------:|---------------------------------------|
+| `name`            | string |   yes    | Must be `doxygen`.                    |
+| `doxyfile`        | string |    no    | Doxyfile path (default `./Doxyfile`). |
+| `output_dir`      | string |    no    | Output directory (default `doxygen`). |
+| `html.header`     | string |    no    | Optional HTML header file.            |
+| `html.footer`     | string |    no    | Optional HTML footer file.            |
+| `html.stylesheet` | string |    no    | Optional HTML stylesheet file.        |
 
 ### Configuration notes
 

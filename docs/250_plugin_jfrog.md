@@ -16,11 +16,11 @@ Add a pipeline step in `.microCI.yml` and configure the `jfrog` plugin under `pl
 
 ### Specific configuration
 
-| Parameter |   Type |    Required | Description                                                                               |
-|-----------|-------:|------------:|-------------------------------------------------------------------------------------------|
-| `name`    | string |         yes | Must be `jfrog`.                                                                          |
-| `bash`    | string | conditional | Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
-| `sh`      | string | conditional | Commands executed (`/bin/sh`).                                                            |
+| Field  | Description                                                                                                    |
+| ---    | ---                                                                                                            |
+| `name` | string, required. Must be `jfrog`.                                                                             |
+| `bash` | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`   | string, conditional. Commands executed (`/bin/sh`).                                                            |
 
 ### Configuration notes
 

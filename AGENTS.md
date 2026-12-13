@@ -158,6 +158,7 @@ agents.
 
 ## Conventions
 
+- Ask for confirmation before committing, unless explicitly told otherwise.
 - Commit messages: short imperative summaries, capitalized
   (e.g. "Refact install.sh", "Bump version 0.53.2").
 - Docs use MkDocs Material with numbered filenames; keep numbering when

@@ -16,11 +16,11 @@ Add a pipeline step in `.microCI.yml` and configure the `vhdl-format` plugin und
 
 ### Specific configuration
 
-| Parameter   |            Type | Required | Description                                                                         |
-|-------------|----------------:|---------:|-------------------------------------------------------------------------------------|
-| `name`      |          string |      yes | Must be `vhdl-format`.                                                              |
-| `source`    | array of string |       no | Files/globs to format (e.g. `src/a*.vhd`, `src/b*.vhd`).                            |
-| `uppercase` |            bool |       no | Uppercase attributes, constants, enum values, keywords and types (default `false`). |
+| Field       | Description                                                                                         |
+| ---         | ---                                                                                                 |
+| `name`      | string, required. Must be `vhdl-format`.                                                            |
+| `source`    | array of string, optional. Files/globs to format (e.g. `src/a*.vhd`, `src/b*.vhd`).                 |
+| `uppercase` | bool, optional. Uppercase attributes, constants, enum values, keywords and types (default `false`). |
 
 ### Configuration notes
 

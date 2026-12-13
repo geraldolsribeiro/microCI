@@ -17,11 +17,11 @@ Add a pipeline step in `.microCI.yml` and configure the `cpp` plugin under `plug
 
 ### Specific configuration
 
-| Parameter |   Type |    Required | Description                                                                          |
-|-----------|-------:|------------:|--------------------------------------------------------------------------------------|
-| `name`    | string |         yes | Must be `cpp`.                                                                       |
-| `bash`    | string | conditional | Shell script (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
-| `sh`      | string | conditional | Shell script (`/bin/sh`).                                                            |
+| Field  | Description                                                                                               |
+| ---    | ---                                                                                                       |
+| `name` | string, required. Must be `cpp`.                                                                          |
+| `bash` | string, conditional. Shell script (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`   | string, conditional. Shell script (`/bin/sh`).                                                            |
 
 ### Configuration notes
 

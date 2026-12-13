@@ -16,12 +16,12 @@ Add a pipeline step in `.microCI.yml` and configure the `pikchr` plugin under `p
 
 ### Specific configuration
 
-| Parameter       |            Type | Required | Description                                             |
-|-----------------|----------------:|---------:|---------------------------------------------------------|
-| `name`          |          string |      yes | Must be `pikchr`.                                       |
-| `source`        | array of string |       no | Files/globs to scan (e.g. `docs/diagrams/*.pikchr`).    |
-| `type`          |          string |       no | Output format (default `svg`; `svg` or `png` or `pdf`). |
-| `output_folder` |          string |       no | Folder for saving generated diagrams (default `""`).    |
+| Parameter       |      Type       | Required | Description                                             |
+|-----------------|:---------------:|:--------:|---------------------------------------------------------|
+| `name`          |     string      |   yes    | Must be `pikchr`.                                       |
+| `source`        | array of string |    no    | Files/globs to scan (e.g. `docs/diagrams/*.pikchr`).    |
+| `type`          |     string      |    no    | Output format (default `svg`; `svg` or `png` or `pdf`). |
+| `output_folder` |     string      |    no    | Folder for saving generated diagrams (default `""`).    |
 
 ### Configuration notes
 

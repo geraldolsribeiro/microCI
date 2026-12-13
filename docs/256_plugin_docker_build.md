@@ -16,15 +16,15 @@ Add a pipeline step in `.microCI.yml` and configure the `docker_build` plugin un
 
 ### Specific configuration
 
-| Parameter    |   Type | Required | Description                                            |
-|--------------|-------:|---------:|--------------------------------------------------------|
-| `name`       | string |      yes | Must be `docker_build`.                                |
-| `folder`     | string |       no | Folder with the Dockerfile (default `dockerfiles`).    |
-| `dockerfile` | string |       no | Dockerfile name (default `Dockerfile`).                |
-| `target`     | string |       no | Target image name (default `my_image`).                |
-| `version`    | string |       no | Version tag (default `0.1.0`).                         |
-| `is_latest`  |   bool |       no | Also tag `:latest` (default `false`).                  |
-| `push`       |   bool |       no | Push versioned (and `:latest`) tags (default `false`). |
+| Parameter    |  Type  | Required | Description                                            |
+|--------------|:------:|:--------:|--------------------------------------------------------|
+| `name`       | string |   yes    | Must be `docker_build`.                                |
+| `folder`     | string |    no    | Folder with the Dockerfile (default `dockerfiles`).    |
+| `dockerfile` | string |    no    | Dockerfile name (default `Dockerfile`).                |
+| `target`     | string |    no    | Target image name (default `my_image`).                |
+| `version`    | string |    no    | Version tag (default `0.1.0`).                         |
+| `is_latest`  |  bool  |    no    | Also tag `:latest` (default `false`).                  |
+| `push`       |  bool  |    no    | Push versioned (and `:latest`) tags (default `false`). |
 
 ### Configuration notes
 

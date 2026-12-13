@@ -23,12 +23,12 @@ Add a pipeline step in `.microCI.yml` and configure the `bash` plugin under `plu
 
 ### Specific configuration
 
-| Parameter |            Type |    Required | Description                                                                                                    |
-|-----------|----------------:|------------:|----------------------------------------------------------------------------------------------------------------|
-| `name`    |          string |         yes | Must be `bash`.                                                                                                |
-| `bash`    |          string | conditional | Commands executed with `/bin/bash`. Alternative `sh` (`/bin/sh`) instead of this key.                          |
-| `sh`      |          string | conditional | Commands executed with `/bin/sh`. Use when the image lacks `/bin/bash`. One of `bash` or `sh` must be present. |
-| `options` | array of string |          no | Extra options appended to the shell invocation (e.g. `-e`, `-x`). Any sequence of strings.                     |
+| Field     | Description                                                                                                                         |
+| ---       | ---                                                                                                                                 |
+| `name`    | string, required. Must be `bash`.                                                                                                   |
+| `bash`    | string, conditional. Commands executed with `/bin/bash`. Alternative `sh` (`/bin/sh`) instead of this key.                          |
+| `sh`      | string, conditional. Commands executed with `/bin/sh`. Use when the image lacks `/bin/bash`. One of `bash` or `sh` must be present. |
+| `options` | array of string, optional. Extra options appended to the shell invocation (e.g. `-e`, `-x`). Any sequence of strings.               |
 
 ### Configuration notes
 

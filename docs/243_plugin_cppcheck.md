@@ -16,14 +16,14 @@ Add a pipeline step in `.microCI.yml` and configure the `cppcheck` plugin under 
 
 ### Specific configuration
 
-| Parameter  |            Type | Required | Description                                                                                    |
-|------------|----------------:|---------:|------------------------------------------------------------------------------------------------|
-| `name`     |          string |      yes | Must be `cppcheck`.                                                                            |
-| `options`  | array of string |       no | Extra cppcheck options (default `--enable=all`, `--inconclusive`, `--xml`, `--xml-version=2`). |
-| `include`  | array of string |       no | `-I` include directories.                                                                      |
-| `source`   | array of string |       no | Source folders or filename(s) to check.                                                        |
-| `platform` |          string |       no | Platform (default `unix64`).                                                                   |
-| `std`      |          string |       no | C++ standard (default `c++11`).                                                                |
+| Field      | Description                                                                                                               |
+| ---        | ---                                                                                                                       |
+| `name`     | string, required. Must be `cppcheck`.                                                                                     |
+| `options`  | array of string, optional. Extra cppcheck options (default `--enable=all`, `--inconclusive`, `--xml`, `--xml-version=2`). |
+| `include`  | array of string, optional. `-I` include directories.                                                                      |
+| `source`   | array of string, optional. Source folders or filename(s) to check.                                                        |
+| `platform` | string, optional. Platform (default `unix64`).                                                                            |
+| `std`      | string, optional. C++ standard (default `c++11`).                                                                         |
 
 ### Configuration notes
 

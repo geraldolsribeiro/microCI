@@ -16,10 +16,10 @@ Add a pipeline step in `.microCI.yml` and configure the `clang-format` plugin un
 
 ### Specific configuration
 
-| Parameter |            Type | Required | Description                                                                    |
-|-----------|----------------:|---------:|--------------------------------------------------------------------------------|
-| `name`    |          string |      yes | Must be `clang-format`.                                                        |
-| `source`  | array of string |       no | Files/globs to be formatted (e.g. `src/*.cpp`, `test/*.cpp`, `include/*.hpp`). |
+| Field    | Description                                                                                               |
+| ---      | ---                                                                                                       |
+| `name`   | string, required. Must be `clang-format`.                                                                 |
+| `source` | array of string, optional. Files/globs to be formatted (e.g. `src/*.cpp`, `test/*.cpp`, `include/*.hpp`). |
 
 ### Configuration notes
 

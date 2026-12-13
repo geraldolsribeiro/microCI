@@ -18,20 +18,20 @@ Add a pipeline step in `.microCI.yml` and configure the `raspberry_pico` plugin 
 
 ### Specific configuration
 
-| Parameter |   Type |    Required | Description                                                                                          |
-|-----------|-------:|------------:|------------------------------------------------------------------------------------------------------|
-| `name`    | string |         yes | Must be `raspberry_pico`.                                                                            |
-| `board`   | string |          no | Target board selector (`pico`, `pico_w`, `pico2`, `pico2_w`).                                        |
-| `bash`    | string | conditional | Shell script run by the step (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
-| `sh`      | string | conditional | Shell script run by the step (`/bin/sh`).                                                            |
+| Field   | Description                                                                                                               |
+| ---     | ---                                                                                                                       |
+| `name`  | string, required. Must be `raspberry_pico`.                                                                               |
+| `board` | string, optional. Target board selector (`pico`, `pico_w`, `pico2`, `pico2_w`).                                           |
+| `bash`  | string, conditional. Shell script run by the step (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`    | string, conditional. Shell script run by the step (`/bin/sh`).                                                            |
 
 ### Environment variables (in-container)
 
-| Variable | Value | Purpose |
-|---|---|---|
-| `PICO_SDK_PATH` | `/opt/pico-sdk` | Location of the Pico SDK. |
-| `picotool_DIR` | `/opt/picotool` | Location of `picotool`. |
-| `PICO_BOARD` | board name | Set by the parser when `board` is valid. |
+| Variable        | Value           | Purpose                                  |
+|-----------------|-----------------|------------------------------------------|
+| `PICO_SDK_PATH` | `/opt/pico-sdk` | Location of the Pico SDK.                |
+| `picotool_DIR`  | `/opt/picotool` | Location of `picotool`.                  |
+| `PICO_BOARD`    | board name      | Set by the parser when `board` is valid. |
 
 ### Configuration notes
 

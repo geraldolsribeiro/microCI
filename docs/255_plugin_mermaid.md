@@ -16,13 +16,13 @@ Add a pipeline step in `.microCI.yml` and configure the `mermaid` plugin under `
 
 ### Specific configuration
 
-| Parameter       |            Type | Required | Description                                                                                                                         |
-|-----------------|----------------:|---------:|-------------------------------------------------------------------------------------------------------------------------------------|
-| `name`          |          string |      yes | Must be `mermaid`.                                                                                                                  |
-| `inputs`        | array of string |       no | List of mermaid input files (`.mmd`).                                                                                               |
-| `output_format` |          string |       no | Output format (default `png`; `png`, `svg`, `pdf`).                                                                                 |
-| `output_folder` |          string |       no | Output folder (default `./`).                                                                                                       |
-| `options`       | array of string |       no | Additional mermaid options (theme, width, height, backgroundColor, configFile, cssFile, svgId, scale, pdfFit, puppeteerConfigFile). |
+| Field           | Description                                                                                                                                                    |
+| ---             | ---                                                                                                                                                            |
+| `name`          | string, required. Must be `mermaid`.                                                                                                                           |
+| `inputs`        | array of string, optional. List of mermaid input files (`.mmd`).                                                                                               |
+| `output_format` | string, optional. Output format (default `png`; `png`, `svg`, `pdf`).                                                                                          |
+| `output_folder` | string, optional. Output folder (default `./`).                                                                                                                |
+| `options`       | array of string, optional. Additional mermaid options (theme, width, height, backgroundColor, configFile, cssFile, svgId, scale, pdfFit, puppeteerConfigFile). |
 
 ### Configuration notes
 

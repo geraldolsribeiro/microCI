@@ -16,13 +16,13 @@ Add a pipeline step in `.microCI.yml` and configure the `asciidoc` plugin under 
 
 ### Specific configuration
 
-| Parameter         |            Type | Required | Description                                    |
-|-------------------|----------------:|---------:|------------------------------------------------|
-| `name`            |          string |      yes | Must be `asciidoc`.                            |
-| `output_format`   |          string |       no | Output format (default `html`; `html`, `pdf`). |
-| `destination_dir` |          string |       no | Destination dir (optional).                    |
-| `output`          |          string |       no | Output file, relative to `destination_dir`.    |
-| `input`           | array of string |       no | List of AsciiDoc source files.                 |
+| Parameter         |      Type       | Required | Description                                    |
+|-------------------|:---------------:|:--------:|------------------------------------------------|
+| `name`            |     string      |   yes    | Must be `asciidoc`.                            |
+| `output_format`   |     string      |    no    | Output format (default `html`; `html`, `pdf`). |
+| `destination_dir` |     string      |    no    | Destination dir (optional).                    |
+| `output`          |     string      |    no    | Output file, relative to `destination_dir`.    |
+| `input`           | array of string |    no    | List of AsciiDoc source files.                 |
 
 ### Configuration notes
 

@@ -18,11 +18,11 @@ Add a pipeline step in `.microCI.yml` and configure the `npm` plugin under `plug
 
 ### Specific configuration
 
-| Parameter |   Type |    Required | Description                                                                               |
-|-----------|-------:|------------:|-------------------------------------------------------------------------------------------|
-| `name`    | string |         yes | Must be `npm`.                                                                            |
-| `bash`    | string | conditional | Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
-| `sh`      | string | conditional | Commands executed (`/bin/sh`).                                                            |
+| Field  | Description                                                                                                    |
+| ---    | ---                                                                                                            |
+| `name` | string, required. Must be `npm`.                                                                               |
+| `bash` | string, conditional. Commands executed (`/bin/bash`). Alternative `sh`. One of `bash` or `sh` must be present. |
+| `sh`   | string, conditional. Commands executed (`/bin/sh`).                                                            |
 
 ### Configuration notes
 
