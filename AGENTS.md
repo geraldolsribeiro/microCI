@@ -32,6 +32,7 @@ It is written in modern C++ (C++20) and distributed as a single binary (`bin/mic
 | `new/`                                     | Example plugin YAML inputs.                                                                                                                  |
 | `skills/`, `ai/`                           | AI agent skills (`microci-pipeline`, `microci-docs`) and agent task logs.                                                                    |
 | `debian/`, `brew/`, `macos/`, `install.sh` | Packaging and installation.                                                                                                                  |
+| `Changelog.md`                                | Release notes per tag, Keep-a-Changelog style. Edited by hand on releases — see "Changelog" below.                                            |
 
 ## Build
 
@@ -145,6 +146,30 @@ Base files that ARE edited by hand: `src/*.cpp`, `include/*.hpp`
 **Do NOT edit `.microCI.yml`** unless the user explicitly asks for it —
 it is this repo's own pipeline configuration, treated as read-only by
 agents.
+
+## Changelog (`Changelog.md`)
+
+The project changelog follows [Keep a Changelog](https://keepachangelog.com/)
+with Semantic Versioning. Rules when updating it:
+
+- One `## [x.y.z] - YYYY-MM-DD` section per release tag, plus an
+  `[Unreleased]` section at the top for changes on `master` since the last
+  tag. Latest release on top (reverse chronological).
+- Inside each section, group entries under `### Added`, `### Changed`,
+  `### Fixed`, `### Documentation`, `### Tests`, `### Removed` (only the
+  groups that apply).
+- Derive entries from the commit messages between tags
+  (`git log --no-merges <prev>..<tag>`). When a message is vague, inspect the
+  commit diff and describe what actually changed.
+- Deduplicate: repeated per-item commits inside one release (e.g. a dozen
+  "Add plugin documentation - X") collapse into a single bullet listing all
+  items. Never repeat the same change in two sections.
+- Keep issue references (`#NN`) that appear in commit messages.
+- End the file with link definitions, one per version:
+  `[x.y.z]: https://github.com/geraldolsribeiro/microCI/releases/tag/x.y.z`
+  plus `[Unreleased]: .../compare/<latest>...HEAD`.
+- On a version bump, rename `[Unreleased]` to the new version (with the date)
+  and update the link definitions — never leave the same content under both.
 
 ## Code style
 
