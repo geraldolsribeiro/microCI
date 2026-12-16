@@ -105,11 +105,30 @@ jobs:
         name: microCI-windows
         path: bin/microCI_*.zip
 
+  release-source:
+    # Tag provenance guard: a release tag must point to a commit already
+    # on origin/master, so nothing unreviewed can publish assets. Runs on
+    # plain master pushes too (no-op there) so `release` keeps working.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Tag points to a commit on origin/master
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          git fetch origin master
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+            echo "::error::Tag ${GITHUB_REF_NAME} is not an ancestor of origin/master; refusing to publish assets."
+            exit 1
+          fi
+
   release:
     # if: false # Uncomment to disable
     if: github.event_name == 'push'
     # needs: [linux, windows]
-    needs: [linux]
+    needs: [linux, release-source]
     runs-on: ubuntu-latest
     permissions:
       contents: write
