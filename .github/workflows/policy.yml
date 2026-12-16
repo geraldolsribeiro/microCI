@@ -1,0 +1,27 @@
+name: Policy
+
+# Lightweight repository policy checks (workflow sanity, changelog
+# structure, version consistency). This workflow is deliberately NOT
+# covered by the docs-only skip of c-cpp.yml: it is the check that can
+# serve as a required status check on every push.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    name: Policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      - run: python3 .github/scripts/check-repo-policy.py
