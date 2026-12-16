@@ -43,13 +43,10 @@ jobs:
       run: |
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install -y xxd libspdlog-dev libyaml-cpp-dev libcrypto++-dev libssl-dev libzstd-dev zlib1g-dev upx equivs alien devscripts git-buildpackage glow make g++ wget git
-    - name: Download headers
-      run: |
-        mkdir -p include/3rd/nlohmann
-        wget -P include/3rd https://raw.githubusercontent.com/adishavit/argh/master/argh.h
-        wget -P include/3rd https://raw.githubusercontent.com/pantor/inja/master/single_include/inja/inja.hpp
-        wget -P include/3rd https://raw.githubusercontent.com/Rookfighter/inifile-cpp/master/include/inicpp.h
-        wget -P include/3rd/nlohmann https://raw.githubusercontent.com/nlohmann/json/develop/single_include/nlohmann/json.hpp
+    - name: Fetch single-header dependencies
+      # Pinned revisions + SHA-256 verification; see the script header for
+      # the upgrade procedure. Replaces mutable master/develop fetches.
+      run: bash .github/scripts/fetch-dependency-headers.sh
     - name: Build
       run: make -C src clean all USE_BIN_COMPRESSION=1
     - name: Debian/RHEL
@@ -93,13 +90,9 @@ jobs:
           mingw-w64-ucrt-x86_64-spdlog
           mingw-w64-ucrt-x86_64-7zip
           mingw-w64-ucrt-x86_64-upx
-    - name: Download headers
-      run: |
-        mkdir -p include/3rd/nlohmann
-        curl -L https://raw.githubusercontent.com/adishavit/argh/master/argh.h -o include/3rd/argh.h
-        curl -L https://raw.githubusercontent.com/pantor/inja/master/single_include/inja/inja.hpp -o include/3rd/inja.hpp
-        curl -L https://raw.githubusercontent.com/Rookfighter/inifile-cpp/master/include/inicpp.h -o include/3rd/inicpp.h
-        curl -L https://raw.githubusercontent.com/nlohmann/json/develop/single_include/nlohmann/json.hpp -o include/3rd/nlohmann/json.hpp
+    - name: Fetch single-header dependencies
+      # Same pinned, checksum-verified headers as the Linux job.
+      run: bash .github/scripts/fetch-dependency-headers.sh
     - name: Compile
       run: make -C src
     - uses: actions/upload-artifact@v5
