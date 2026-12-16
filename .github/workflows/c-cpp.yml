@@ -33,6 +33,7 @@ jobs:
   linux:
     # if: false # Uncomment to disable
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     container:
       image: debian:trixie-slim
 
@@ -69,6 +70,7 @@ jobs:
   windows:
     # if: false # Uncomment to disable
     runs-on: windows-latest
+    timeout-minutes: 20
     defaults:
       run:
         shell: msys2 {0}
@@ -111,6 +113,7 @@ jobs:
     # plain master pushes too (no-op there) so `release` keeps working.
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
         with:
@@ -130,6 +133,7 @@ jobs:
     # needs: [linux, windows]
     needs: [linux, release-source]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
