@@ -42,13 +42,29 @@ jobs:
     - name: Install dependencies
       run: |
         apt-get update
-        DEBIAN_FRONTEND=noninteractive apt-get install -y xxd libspdlog-dev libyaml-cpp-dev libcrypto++-dev libssl-dev libzstd-dev zlib1g-dev upx equivs alien devscripts git-buildpackage glow make g++ wget git
+        DEBIAN_FRONTEND=noninteractive apt-get install -y xxd libspdlog-dev libyaml-cpp-dev libcrypto++-dev libssl-dev libzstd-dev zlib1g-dev upx equivs alien devscripts git-buildpackage glow make g++ wget git ccache
+    - name: Compute toolchain cache key
+      id: toolchain
+      run: echo "version=$(g++ -dumpversion)" >> "$GITHUB_OUTPUT"
+    # ccache keyed by toolchain version + all compiled sources/headers, so a
+    # compiler or source change gets a fresh cache and unrelated doc-only
+    # churn reuses the previous one.
+    - uses: actions/cache@v5
+      with:
+        path: /github/home/.ccache
+        key: ccache-${{ runner.os }}-${{ steps.toolchain.outputs.version }}-${{ hashFiles('src/Makefile', 'src/**/*.cpp', 'include/**/*.hpp') }}
+        restore-keys: |
+          ccache-${{ runner.os }}-${{ steps.toolchain.outputs.version }}-
+          ccache-${{ runner.os }}-
     - name: Fetch single-header dependencies
       # Pinned revisions + SHA-256 verification; see the script header for
       # the upgrade procedure. Replaces mutable master/develop fetches.
       run: bash .github/scripts/fetch-dependency-headers.sh
     - name: Build
-      run: make -C src clean all USE_BIN_COMPRESSION=1
+      env:
+        CCACHE_DIR: /github/home/.ccache
+        CCACHE_MAXSIZE: 500M
+      run: make -C src clean all USE_BIN_COMPRESSION=1 CXX="ccache g++"
     - name: Debian/RHEL
       run: make deb rpm
     - uses: actions/upload-artifact@v5
