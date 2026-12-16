@@ -7,6 +7,36 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
+## [v0.56.0] - 2026-12-16
+
+### Added
+
+- CI hardening: policy check workflow (workflows parse, every job has a
+  timeout, changelog ordering, version consistency) as a required-check
+  candidate; per-job `timeout-minutes` across all workflows.
+- CI hardening: single-header dependencies fetched pinned to release tags or
+  commit SHAs and verified by SHA-256; Linux build container pinned by digest.
+- CI hardening: ccache on the Linux build keyed by toolchain version and
+  sources; SLSA build-provenance attestations for the release artifacts.
+- New verification workflows: installer lifecycle (install, `--version`,
+  uninstall on debian, ubuntu and alpine) and package verification (`.deb`
+  via apt, `.rpm` via dnf) on every published release.
+- CI hardening: IndexNow ping after the documentation deploy, with the key
+  served from the site root; `settle-released-issues` workflow closing issues
+  fixed by a released tag.
+- CI hardening (zapfast imports): documentation-only changes skip the build
+  matrix, superseded runs are cancelled, deploys serialized with `group:
+  pages`, and releases guarded by a tag provenance check.
+- Funding documentation page (Patreon and Liberapay), linked from the docs
+  index.
+- `AGENTS.md`: Keep-a-Changelog rules for `Changelog.md`.
+
+### Changed
+
+- IndexNow ping sends a JSON body, the only format the API accepts.
+- ccache key computed in shell, since `hashFiles()` fails in the containerized
+  cache post step.
+
 ## [v0.55.0] - 2026-12-14
 
 ### Added
@@ -844,7 +874,8 @@ tagged release. Latest changes on top.
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.55.0...HEAD
+[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.56.0...HEAD
+[v0.56.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.56.0
 [v0.55.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.55.0
 [v0.54.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.54.0
 [v0.53.2]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.53.2
