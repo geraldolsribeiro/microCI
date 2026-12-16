@@ -49,7 +49,10 @@ jobs:
           elif [ -n "${RELEASE_TAG:-}" ]; then
             version="${RELEASE_TAG#v}"
           else
-            version="$(gh api repos/geraldolsribeiro/microCI/releases/latest --jq .tag_name | sed 's/^v//')"
+            # curl + sed, not `gh`: the distro containers do not ship it.
+            version="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              https://api.github.com/repos/geraldolsribeiro/microCI/releases/latest \
+              | sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p' | sed 's/^v//')"
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -60,10 +63,20 @@ jobs:
         run: |
           set -eu
           mkdir -p dist
-          gh release download "v$VERSION" \
-            -R geraldolsribeiro/microCI \
-            -p 'microci_*.deb' -p 'microci-*.rpm' \
-            -D dist
+          # curl against the REST API, not `gh release download`: the distro
+          # containers (debian-slim, ubuntu, fedora) do not ship the gh CLI.
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/geraldolsribeiro/microCI/releases/tags/v$VERSION" \
+            | sed -n 's/.*"browser_download_url": "\([^"]*\)".*/\1/p' \
+            | while read -r url; do
+                case "$url" in
+                  *microci_*.deb|*microci-*.rpm)
+                    curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -o "dist/$(basename "$url")" "$url"
+                    ;;
+                esac
+              done
           ls -la dist
 
       - name: Install and run (${{ matrix.kind }})
