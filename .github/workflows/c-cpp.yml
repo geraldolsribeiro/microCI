@@ -4,8 +4,22 @@ name: C/C++ CI
 on:
   push:
   #  branches: [ "master" ]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'help/**'
+      - 'include/help/**'
   pull_request:
   #  branches: [ "master" ]
+    # Documentation-only changes skip the build matrix: the site markdown is
+    # not part of the binary, and the help text embedded via include/help/*.hpp
+    # (generated from docs/plugins/*.md through help/*.txt) is data — a rebuild
+    # embeds the committed bytes unchanged. Mixed PRs (docs + code) still build.
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'help/**'
+      - 'include/help/**'
 
 jobs:
   linux:
