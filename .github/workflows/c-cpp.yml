@@ -2,6 +2,8 @@
 name: C/C++ CI
 
 on:
+  # No branch filter on purpose: documentation can be updated from any branch
+  # (publish-documentation.yml deploys the site from whichever branch pushed).
   push:
   #  branches: [ "master" ]
     paths-ignore:
