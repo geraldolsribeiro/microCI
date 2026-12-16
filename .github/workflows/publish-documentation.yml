@@ -17,6 +17,7 @@ concurrency:
 jobs:
   execute-docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -38,6 +39,28 @@ jobs:
           git config user.name "Geraldo Ribeiro"
           ./microCI -N 7,9,10,11 | bash
           cat .microCI.log
+
+      # IndexNow: tell search engines the deployed pages changed. The key is
+      # public by design -- it lives in docs/indexnow.txt, which mkdocs serves
+      # at https://microci.dev/indexnow.txt (the keyLocation Bing/Google fetch
+      # to authorise the ping). A failed ping must not fail the deploy.
+      - name: Ping IndexNow
+        run: |
+          KEY="d1b5623497e02c560ad1d80fc2d075a7"
+          KEYLOC="https://microci.dev/indexnow.txt"
+          if [ -d site ]; then
+            urls=$(cd site && find . -name '*.html' ! -name '404.html' \
+              | sed 's#^\./#https://microci.dev/#' \
+              | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          else
+            urls='["https://microci.dev/"]'
+          fi
+          # The IndexNow API expects a JSON body; form-encoded posts get 415.
+          curl -fsS --max-time 30 https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json' \
+            -d "{\"host\":\"microci.dev\",\"key\":\"$KEY\",\"keyLocation\":\"$KEYLOC\",\"urlList\":$urls}" \
+            && echo "IndexNow pinged" \
+            || echo "::warning::IndexNow ping failed (docs are still deployed)"
 
 # microCI -l
 #  1 05b1 C++ check with clang-tidy

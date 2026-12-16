@@ -1,0 +1,79 @@
+name: Verify installer
+
+# Installer lifecycle test: run docs/install.sh (the same script served at
+# https://microci.dev/install.sh) inside clean, distro-fresh containers and
+# verify the full lifecycle -- install, run, uninstall. The binary is
+# statically linked, so the same x86-64 binary must work across distros
+# including musl (alpine).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "microCI version to test (without v); empty = latest release"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  installer-lifecycle:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [debian:stable-slim, ubuntu:24.04, alpine:3.20]
+    runs-on: ubuntu-latest
+    container: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Resolve version under test
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          if [ -n "${INPUT_VERSION:-}" ]; then
+            version="$INPUT_VERSION"
+          elif [ -n "${RELEASE_TAG:-}" ]; then
+            version="${RELEASE_TAG#v}"
+          else
+            version="$(gh api repos/geraldolsribeiro/microCI/releases/latest --jq .tag_name | sed 's/^v//')"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Install prerequisites
+        run: |
+          if command -v apk >/dev/null 2>&1; then
+            apk add --no-cache curl
+          else
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl
+          fi
+
+      - name: Install microCI via docs/install.sh
+        env:
+          MICROCI_VERSION: ${{ steps.ver.outputs.version }}
+        run: bash docs/install.sh
+
+      - name: Verify the installed binary runs
+        run: |
+          installed="$(command -v microCI)"
+          echo "installed at: $installed"
+          "$installed" --version
+
+      - name: Uninstall
+        run: |
+          rm -f "${PREFIX:-/usr}/bin/microCI"
+          if command -v microCI >/dev/null 2>&1; then
+            echo "::error::microCI is still on PATH after removal"
+            exit 1
+          fi
+          echo "uninstall OK"

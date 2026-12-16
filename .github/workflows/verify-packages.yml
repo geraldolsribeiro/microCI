@@ -1,0 +1,98 @@
+name: Verify packages
+
+# Installs the .deb/.rpm assets of a published release in clean distro
+# containers, runs the binary, and removes the package again -- the same
+# path a user takes with apt/dnf. Catches packaging regressions (wrong
+# paths, missing dependencies, broken maintainer scripts) that a raw
+# binary test cannot.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "microCI version to test (without v); empty = latest release"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  package-install:
+    name: ${{ matrix.os }} (${{ matrix.kind }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: debian:stable-slim
+            kind: deb
+          - os: ubuntu:24.04
+            kind: deb
+          - os: fedora:42
+            kind: rpm
+    runs-on: ubuntu-latest
+    container: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Resolve version under test
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          if [ -n "${INPUT_VERSION:-}" ]; then
+            version="$INPUT_VERSION"
+          elif [ -n "${RELEASE_TAG:-}" ]; then
+            version="${RELEASE_TAG#v}"
+          else
+            version="$(gh api repos/geraldolsribeiro/microCI/releases/latest --jq .tag_name | sed 's/^v//')"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -eu
+          mkdir -p dist
+          gh release download "v$VERSION" \
+            -R geraldolsribeiro/microCI \
+            -p 'microci_*.deb' -p 'microci-*.rpm' \
+            -D dist
+          ls -la dist
+
+      - name: Install and run (${{ matrix.kind }})
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -eu
+          if [ "${{ matrix.kind }}" = "deb" ]; then
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ./dist/microci_"$VERSION"_amd64.deb
+          else
+            dnf install -y ./dist/microci-"$VERSION"-*.rpm
+          fi
+          installed="$(command -v microCI)"
+          echo "installed at: $installed"
+          "$installed" --version
+
+      - name: Remove package
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -eu
+          if [ "${{ matrix.kind }}" = "deb" ]; then
+            apt-get purge -y microci && apt-get autoremove -y -qq
+          else
+            dnf remove -y microci
+          fi
+          if command -v microCI >/dev/null 2>&1; then
+            echo "::error::microCI is still on PATH after removal"
+            exit 1
+          fi
+          echo "package removal OK"
