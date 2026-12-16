@@ -77,7 +77,7 @@ void VHDLFormatPluginStepParser::Parse(const YAML::Node &step) {
   '(vhdl-beautify-options '(t      ;; whitespace cleanup
                             t      ;; single statement per line
                             t      ;; indentation
-                            t      ;; aligment
+                            t      ;; alignment
                             t))    ;; case fixing
   ;; '(vhdl-standard '(8 nil))
   '(vhdl-standard '(8 (ams math))) ;; VHDL-08

@@ -354,7 +354,7 @@ MICROCI_STEP_NUMBER=0
 # ----------------------------------------------------------------------
 # Descrição do passo
 # ----------------------------------------------------------------------
-function step_instalar_dependencias() {
+function step_install_dependencies() {
   local SECONDS=0
   local MICROCI_STEP_NAME="Instalar dependências"
   local MICROCI_STEP_DESCRIPTION="Descrição do passo"
@@ -392,7 +392,7 @@ function step_instalar_dependencias() {
         --attach stdout \
         --attach stderr \
         --rm \
-        --name microci_instalar_dependencias_$(head -c 8 /proc/sys/kernel/random/uuid) \
+        --name microci_install_dependencies_$(head -c 8 /proc/sys/kernel/random/uuid) \
         --network none \
         --workdir /microci_workspace \
         --env ENV1="xxx" \
@@ -532,7 +532,7 @@ function step_construir() {
 function main() {
   date >> .microCI.log
 
-  step_instalar_dependencias
+  step_install_dependencies
   step_construir
 
   date >> .microCI.log
@@ -547,6 +547,6 @@ main
 # To execute this workflow inside a terminal use the following command:
 # microCI | bash
 #
-# To save the workflow as a bash scritp just redirect the output to a file:
+# To save the workflow as a bash script just redirect the output to a file:
 # microCI > build.sh
 
