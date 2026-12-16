@@ -1,6 +1,18 @@
 name: Publish documentation to microci.dev
 
-on: [push]
+on:
+  push:
+    # No branch filter on purpose: the site can be updated from any branch.
+    paths:
+      - 'docs/**'
+      - 'mkdocs.yml'
+      - 'src/**'
+
+# Deploys must not be cancelled halfway through an SSH publish; a newer
+# push waits for the running one to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   execute-docker:

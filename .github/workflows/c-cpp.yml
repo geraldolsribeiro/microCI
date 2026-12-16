@@ -2,10 +2,32 @@
 name: C/C++ CI
 
 on:
+  # No branch filter on purpose: documentation can be updated from any branch
+  # (publish-documentation.yml deploys the site from whichever branch pushed).
   push:
   #  branches: [ "master" ]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'help/**'
+      - 'include/help/**'
   pull_request:
   #  branches: [ "master" ]
+    # Documentation-only changes skip the build matrix: the site markdown is
+    # not part of the binary, and the help text embedded via include/help/*.hpp
+    # (generated from docs/plugins/*.md through help/*.txt) is data — a rebuild
+    # embeds the committed bytes unchanged. Mixed PRs (docs + code) still build.
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'help/**'
+      - 'include/help/**'
+
+# A new push to the same branch/PR cancels the in-flight run instead of
+# burning runner minutes on a superseded build.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   linux:
@@ -83,11 +105,30 @@ jobs:
         name: microCI-windows
         path: bin/microCI_*.zip
 
+  release-source:
+    # Tag provenance guard: a release tag must point to a commit already
+    # on origin/master, so nothing unreviewed can publish assets. Runs on
+    # plain master pushes too (no-op there) so `release` keeps working.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Tag points to a commit on origin/master
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          git fetch origin master
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+            echo "::error::Tag ${GITHUB_REF_NAME} is not an ancestor of origin/master; refusing to publish assets."
+            exit 1
+          fi
+
   release:
     # if: false # Uncomment to disable
     if: github.event_name == 'push'
     # needs: [linux, windows]
-    needs: [linux]
+    needs: [linux, release-source]
     runs-on: ubuntu-latest
     permissions:
       contents: write
