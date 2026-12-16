@@ -145,6 +145,11 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      # Build provenance attestations (SLSA): lets users verify that a
+      # released artifact was built by this workflow via
+      # `gh attestation verify <file> -R geraldolsribeiro/microCI`.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@v5
       - name: Generate SHA-256 checksum
@@ -155,6 +160,15 @@ jobs:
           cd microCI-linux
           sha256sum microCI > microCI.sha256
           cat microCI.sha256
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: |
+            microCI-linux/microCI
+            microCI-linux/microCI.sha256
+            package-deb/microci_*.deb
+            package-rpm/microci-*.x86_64.rpm
+            microCI-windows/microCI_*.zip
       - uses: "marvinpinto/action-automatic-releases@latest"
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
