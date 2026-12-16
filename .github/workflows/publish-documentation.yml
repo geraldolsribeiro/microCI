@@ -49,14 +49,16 @@ jobs:
           KEY="d1b5623497e02c560ad1d80fc2d075a7"
           KEYLOC="https://microci.dev/indexnow.txt"
           if [ -d site ]; then
-            urls=$(cd site && find . -name '*.html' ! -name '404.html' | sed 's#^\./#https://microci.dev/#' | paste -sd, -)
+            urls=$(cd site && find . -name '*.html' ! -name '404.html' \
+              | sed 's#^\./#https://microci.dev/#' \
+              | jq -R -s -c 'split("\n") | map(select(length > 0))')
           else
-            urls="https://microci.dev/"
+            urls='["https://microci.dev/"]'
           fi
+          # The IndexNow API expects a JSON body; form-encoded posts get 415.
           curl -fsS --max-time 30 https://api.indexnow.org/indexnow \
-            --data-urlencode "key=$KEY" \
-            --data-urlencode "keyLocation=$KEYLOC" \
-            --data-urlencode "urlList=$urls" \
+            -H 'Content-Type: application/json' \
+            -d "{\"host\":\"microci.dev\",\"key\":\"$KEY\",\"keyLocation\":\"$KEYLOC\",\"urlList\":$urls}" \
             && echo "IndexNow pinged" \
             || echo "::warning::IndexNow ping failed (docs are still deployed)"
 
