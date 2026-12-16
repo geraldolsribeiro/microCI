@@ -48,14 +48,22 @@ jobs:
         DEBIAN_FRONTEND=noninteractive apt-get install -y xxd libspdlog-dev libyaml-cpp-dev libcrypto++-dev libssl-dev libzstd-dev zlib1g-dev upx equivs alien devscripts git-buildpackage glow make g++ wget git ccache
     - name: Compute toolchain cache key
       id: toolchain
-      run: echo "version=$(g++ -dumpversion)" >> "$GITHUB_OUTPUT"
+      # Shell-computed instead of hashFiles(): the actions/cache post step
+      # re-evaluates the key template inside the container and hashFiles()
+      # fails there ("Fail to hash files under directory").
+      run: |
+        set -eu
+        src_hash="$(find src include -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 \
+          | sort -z | xargs -0 cat | sha256sum | cut -c1-16)"
+        echo "version=$(g++ -dumpversion)" >> "$GITHUB_OUTPUT"
+        echo "hash=$src_hash" >> "$GITHUB_OUTPUT"
     # ccache keyed by toolchain version + all compiled sources/headers, so a
     # compiler or source change gets a fresh cache and unrelated doc-only
     # churn reuses the previous one.
     - uses: actions/cache@v5
       with:
         path: /github/home/.ccache
-        key: ccache-${{ runner.os }}-${{ steps.toolchain.outputs.version }}-${{ hashFiles('src/Makefile', 'src/**/*.cpp', 'include/**/*.hpp') }}
+        key: ccache-${{ runner.os }}-${{ steps.toolchain.outputs.version }}-${{ steps.toolchain.outputs.hash }}
         restore-keys: |
           ccache-${{ runner.os }}-${{ steps.toolchain.outputs.version }}-
           ccache-${{ runner.os }}-
