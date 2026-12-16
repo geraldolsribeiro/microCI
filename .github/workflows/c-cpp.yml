@@ -35,7 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: debian:trixie-slim
+      # Pinned by digest: the mutable trixie-slim tag could rotate glibc or
+      # the whole toolchain underneath a release. Bump deliberately, and
+      # only after a local build with that digest (see Changelog notes).
+      image: debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 # debian:trixie-slim
 
     steps:
     - uses: actions/checkout@v5
