@@ -23,6 +23,12 @@ on:
       - 'help/**'
       - 'include/help/**'
 
+# A new push to the same branch/PR cancels the in-flight run instead of
+# burning runner minutes on a superseded build.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   linux:
     # if: false # Uncomment to disable
