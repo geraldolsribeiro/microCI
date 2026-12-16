@@ -180,6 +180,32 @@ jobs:
             package-deb/microci_*.deb
             package-rpm/microci-*.x86_64.rpm
             microCI-windows/microCI_*.zip
+      - name: Attach artifacts to the version release
+        # The rolling `latest` pre-release below cannot serve
+        # MICROCI_VERSION-pinned installs (docs/install.sh downloads
+        # releases/download/<tag>/...), so a tag push must also attach the
+        # assets to the release created for that tag.
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          # If the version release does not exist yet, create it as a draft:
+          # assets get attached now, and the curated notes are filled in (and
+          # the release published) before the verification workflows run.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft \
+              --title "microCI $TAG" \
+              --notes "Draft created by CI with the release assets attached; edit the notes before publishing."
+          fi
+          gh release upload "$TAG" \
+            microCI-linux/microCI \
+            microCI-linux/microCI.sha256 \
+            microCI-windows/microCI_*.zip \
+            package-deb/microci_*.deb \
+            package-rpm/microci-*.rpm \
+            --clobber
       - uses: "marvinpinto/action-automatic-releases@latest"
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
