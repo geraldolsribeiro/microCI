@@ -7,6 +7,19 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
+## [Unreleased]
+
+### Changed
+
+- The Debian package now depends on `docker.io` instead of `docker-ce`, so it
+  can be installed from the standard Debian/Ubuntu repositories.
+
+### Fixed
+
+- Package verification workflow: install `curl` and CA certificates in the
+  distro containers before downloading release assets, and fail loudly when a
+  download fails or no assets match the release.
+
 ## [v0.56.0] - 2026-12-16
 
 ### Added
