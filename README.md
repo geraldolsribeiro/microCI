@@ -82,3 +82,9 @@ Define automation in YAML. Generate plain Bash. Run the same pipeline anywhere.
 The result: one pipeline definition, one source of truth, one script, everywhere.
 
 Curious how it works under the hood? See [What microCI does?](101_what_microci_does.md).
+
+## Support the project
+
+microCI is free, MIT-licensed, and maintained in spare time. If it saves you
+vendor lock-in, consider [funding its development](998_funding.md) — or just
+star the repository and send pull requests.
