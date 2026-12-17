@@ -211,6 +211,7 @@ tidy:
 #   - new/*.txt      → include/new/*.hpp (from text files)
 #   - sh/*.sh        → include/sh/*.hpp (from shell scripts)
 #   - 3rd/*          → include/3rd/*.hpp (third-party headers)
+#   - editor/*       → include/editor/*.hpp (web UI assets)
 #   - external/*.yml → include/external/*.hpp (third-party headers only libraries)
 
 ../include/new/%.hpp: ../new/%.yml
@@ -251,6 +252,15 @@ tidy:
 
 ../include/external/%.hpp: ../external/%.yml
 	$(Q)echo "Creating $@..."
+	$(Q)cat .header.cpp > $@
+	$(Q)echo "// DON'T EDIT THIS FILE, INSTEAD UPDATE $^" >> $@
+	$(Q)echo "// clang-format off" >> $@
+	$(Q)xxd -i $^ | sed "s/ 0x0a/\n\n\n  0x0a/g" >> $@
+	$(Q)echo "// clang-format on" >> $@
+	$(Q)touch main.cpp
+
+../include/editor/%.hpp: ../editor/%
+	$(Q)echo "Creating $@ from $<..."
 	$(Q)cat .header.cpp > $@
 	$(Q)echo "// DON'T EDIT THIS FILE, INSTEAD UPDATE $^" >> $@
 	$(Q)echo "// clang-format off" >> $@
@@ -318,6 +328,7 @@ single_compilation_unit.cpp: \
 	$(wildcard ../include/new/*hpp) \
 	$(wildcard ../include/sh/*hpp) \
 	$(wildcard ../include/3rd/*hpp) \
+	$(wildcard ../include/editor/*hpp) \
 	$(wildcard ../include/external/*hpp) \
 	Makefile
 	$(Q)echo "// DON'T EDIT THIS FILE" > $@
