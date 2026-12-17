@@ -174,6 +174,14 @@ steps:
         - url: https://raw.githubusercontent.com/nlohmann/json/develop/single_include/nlohmann/json.hpp
           target: include/3rd/nlohmann # inja expects nlohmann/json.hpp
 
+  - name: "Fetch microci-editor web UI"
+    description: "Download the embedded web editor UI."
+    plugin:
+      name: "fetch"
+      target: editor/
+      items:
+        - url: https://github.com/geraldolsribeiro/microci-editor/releases/latest/download/index.html
+
   - name: "Build microCI static version"
     docker: "intmain/microci_cpp_compiler:latest"
     run_as: root
