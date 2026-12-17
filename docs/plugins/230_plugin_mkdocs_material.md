@@ -7,8 +7,8 @@ Use it when documentation should be part of the same portable pipeline as the co
 
 ## Features
 
-* **Build** — generates the static HTML site from `docs/` + `mkdocs.yml` (site output `site/`).
-* **Serve** — runs the local preview server (`mkdocs serve`), publishing `<port>:8000` and serving on `0.0.0.0`.
+* **Build** — generates the static HTML site from `docs/` + `mkdocs.yml` (default output folder is `site/`).
+* **Serve** — runs the local preview server (`mkdocs serve`) `localhost:8000`.
 
 ## Setup and configuration
 
@@ -19,8 +19,8 @@ Add a pipeline step in `.microCI.yml` and configure the `mkdocs_material` plugin
 | Field    | Description                                                                                                                                                                                   |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`   | string, required. Must be `mkdocs_material`.                                                                                                                                                  |
-| `action` | string, optional. mkdocs action (default `build`). `serve` runs `mkdocs serve --dev-addr=0.0.0.0:8000`; free-form actions are passed through verbatim, e.g. `build --site-dir nome_da_pasta`. |
-| `port`   | string, optional. Local port published by the container (default `8000`).                                                                                                                     |
+| `action` | string, optional. mkdocs action (default `build`). `serve` runs `mkdocs serve --dev-addr=0.0.0.0:8000`; free-form actions are passed through verbatim, e.g. `build --site-dir folder_name`.   |
+| `port`   | integer, optional. Local port published by the container (default `8000`).                                                                                                                    |
 
 ### Configuration notes
 
@@ -33,15 +33,32 @@ Add a pipeline step in `.microCI.yml` and configure the `mkdocs_material` plugin
 
 ```yaml
 steps:
-  - name: "Build documentation"
-    description: "Description of this step"
-    docker: "intmain/microci_mkdocs_material:0.4"  # default image for this plugin
-    network: host                                  # default network for this plugin
-    envs:
-      MY_VAR: "value"                              # example environment variable
+      
+  - name: "Build HTML documentation"
+    description: "Build project documentation"
     plugin:
       name: "mkdocs_material"
       action: "build"
+
+  - name: "Documentation preview http://localhost:8000 (Ctrl+C to stop)"
+    description: "Serve documentation preview at port 8000"
+    only: "serve"
+    plugin:
+      name: "mkdocs_material"
+      action: "serve"
+      port: 8000
+
+  - name: "Publish documentation"
+    description: "Publish documentation using git"
+    ssh:
+      copy_from: "${HOME}/.ssh"
+      copy_to: "/root/.ssh"
+    plugin:
+      name: "git_publish"
+      git_url: "ssh://git@someurl.com/site.git"
+      copy_to: "/deploy"
+      copy_from: "site"
+      clean_before: true
 ```
 
 Build into a custom folder:
@@ -51,20 +68,7 @@ steps:
   - name: "Build documentation"
     plugin:
       name: "mkdocs_material"
-      action: "build --site-dir nome_da_pasta"
-```
-
-Local preview:
-
-```yaml
-steps:
-  - name: "Launch local documentation server 127.0.0.1:8000"
-    only: "serve"
-    network: host
-    plugin:
-      name: "mkdocs_material"
-      action: "serve"
-      port: 8000
+      action: "build --site-dir folder_name"
 ```
 
 ## Notes

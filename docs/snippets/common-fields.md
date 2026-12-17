@@ -19,20 +19,20 @@ steps:                          # required; a list of steps
 
 #### Step-level common fields
 
-| Field         | Description                                                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`        | string; required. Shown by `microCI -l`, used in logs                                                                                                          |
-| `description` | string. Free text, stored in the observability db                                                                                                              |
-| `docker`      | string; default global `docker:` or `debian:stable-slim`. Image used for the step container                                                                    |
-| `network`     | `none` \| `bridge` \| `host`; default `none`. `bridge`/`host` when the step needs network (fetch, apt, git push)                                               |
-| `run_as`      | `root` \| `user`; default `user` in templates. User id inside the container                                                                                    |
-| `uid` / `gid` | string; default host `$(id -u)` / `$(id -g)`. Custom ownership for outputs                                                                                     |
-| `envs`        | map. Values may reference `${VAR}` from `.env`, `.env.yml` or `$HOME/.microCI.env`                                                                             |
-| `volumes`     | list of `{source, destination, mode}`. `mode: rw` (or ro); host paths mounted in the container                                                                 |
-| `devices`     | list of strings. E.g. `"/dev/dri/"`; passed to docker                                                                                                          |
-| `privileged`  | bool; default `false`. Needed for picotool USB access                                                                                                          |
-| `ssh`         | map `{copy_from, copy_to, format}`. Inject SSH keys; `format: "id_ed25519"` etc.; with only `format`, the key is mounted from the default location for git ops |
-| `only`        | string tag. Step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs                                                                            |
+| Field         | Description                                                                                                           |
+| ------------- | ----------------------------------------------------------------                                                      |
+| `name`        | required. Step name shown by `microCI -l`, used in logs                                                               |
+| `description` | optional. Step description                                                                                            |
+| `docker`      | optional. Docker image used by the step.                                                                              |
+| `network`     | optional. Network visibility. `none` \| `bridge` \| `host`; default `none`.                                           |
+| `run_as`      | optional. User id inside the container. `root` \| `user`; default `user`.                                             |
+| `uid` / `gid` | optional. Custom ownership for outputs. Default host `$(id -u)` / `$(id -g)`.                                         |
+| `envs`        | optional. Environment variables. Values may reference `${VAR}` from files: `.env`, `.env.yml` or `$HOME/.microCI.env` |
+| `volumes`     | optional. List of `{source, destination, mode}`. Host paths mounted in the container. `mode:` shall be `rw` or `ro`.  |
+| `devices`     | optional. List of devices exposed to the container; e.g. `/dev/dri/`                                                  |
+| `privileged`  | optional. Privileged mode; default `false`.                                                                           |
+| `ssh`         | optional. Inject SSH key to container. `{copy_from, copy_to, format}`.                                                |
+| `only`        | optional. Step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs                                     |
 
 #### Workspace
 
