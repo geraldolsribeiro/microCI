@@ -7,6 +7,21 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
+## [Unreleased]
+
+### Added
+
+- Spell check CI with typos (`.github/workflows/typos.yml` + `.typos.toml`),
+  mirroring the microci-editor setup; exclusions documented per category.
+
+### Fixed
+
+- Spelling fixes in user-facing and internal text: the generated-script
+  footer, the bash pipeline template comment, an internal
+  environment-variable loader function name, and several code comments and
+  documentation pages; snapshot goldens and generated test scripts updated
+  to match.
+
 ## [v0.56.0] - 2026-12-16
 
 ### Added

@@ -278,7 +278,7 @@ void mergeTemplateToFile(const std::string &yamlFileName, [[maybe_unused]] const
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
-void loadMicroCIEnviromentVariables(MicroCI &uCI, char **envp) {
+void loadMicroCIEnvironmentVariables(MicroCI &uCI, char **envp) {
   // Load environment variables
   for (char **env = envp; *env != nullptr; env++) {
     auto envStr = std::string{*env};
@@ -691,7 +691,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     uCI.RegisterPlugin("unsafe",          std::make_shared<UnsafePluginStepParser>(&uCI));
     // clang-format on
 
-    loadMicroCIEnviromentVariables(uCI, envp);
+    loadMicroCIEnvironmentVariables(uCI, envp);
     loadGitlabEnvironmentVariables(uCI, envp);
 
     std::map<std::string, std::string> helps;

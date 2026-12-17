@@ -463,6 +463,6 @@ main
 # To execute this workflow inside a terminal use the following command:
 # microCI | bash
 #
-# To save the workflow as a bash scritp just redirect the output to a file:
+# To save the workflow as a bash script just redirect the output to a file:
 # microCI > build.sh
 

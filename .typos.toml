@@ -1,0 +1,54 @@
+# https://github.com/crate-ci/typos
+# install:  cargo install typos-cli
+# run:      typos
+#
+# Exceptions are grouped below by the reason they are excluded. Keep the
+# list honest: only exclude generated, vendored or intentionally non-English
+# content — never a real typo.
+
+[files]
+extend-exclude = [
+    # Vendored third-party single-header dependencies.
+    "include/3rd/",
+    "include/external/",
+
+    # Help text embedded into the binary via xxd. These are rendered with
+    # ANSI color escapes, so fragments like the "m" before a colored word
+    # read as typos (e.g. "...mport"). Regenerate, don't hand-edit.
+    "help/",
+    "include/help/",
+    "include/new/",
+
+    # Generated MkDocs output.
+    "site/",
+
+    # Presentation slides and diagram sources: vector noise, base64
+    # payloads and auto-generated identifiers.
+    "presentation/",
+    "docs/diagrams/",
+    "docs/images/",
+
+    # Vendored demo assets (docmd sample tooling) with non-English sample
+    # content kept verbatim from upstream.
+    "dockerfiles/",
+
+    # Intentionally pt-BR user-facing strings (note the spelllang=pt modeline).
+    "sh/NotifyDiscord.sh",
+
+    # Historical changelog entries, kept verbatim.
+    "debian/changelog",
+
+    # Historical AI task log: short commit SHAs (e.g. "08a66ba") read as typos.
+    "ai/AI_TASKLOG.md",
+
+    # Generated test scripts (DON'T EDIT THIS FILE) that embed base64 test
+    # credentials; the encoded blobs produce false positives like "Iy".
+    "test/step_7.sh",
+    "test/step_7_9_11_A.sh",
+    "test/step_7_9_11_B.sh",
+    "test/docker_build.sh",
+    "test/dot_env_minio",
+    "test/flawfinder.sh",
+    "test/jfrog.sh",
+    "test/minio.sh",
+]
