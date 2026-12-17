@@ -1,0 +1,25 @@
+# Spell check with typos, mirroring the microci-editor setup
+# (template: https://github.com/rerun-io/rerun_template).
+#
+# https://github.com/crate-ci/typos
+# Add exceptions to `.typos.toml`.
+# install and run locally: cargo install typos-cli && typos
+
+name: Spell Check
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Spell Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Actions Repository
+        uses: actions/checkout@v5
+
+      - name: Check spelling of entire workspace
+        uses: crate-ci/typos@master

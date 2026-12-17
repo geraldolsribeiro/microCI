@@ -112,7 +112,7 @@ CXXFLAGS+= -static
 # Keeps data in separate data sections, so they can be discarded if unused.
 CXXFLAGS+= -fdata-sections
 
-# Keeps funcitons in separate data sections, so they can be discarded if unused.
+# Keeps functions in separate data sections, so they can be discarded if unused.
 CXXFLAGS+= -ffunction-sections
 
 # Tell the linker to garbage collect and discard unused sections.

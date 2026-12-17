@@ -77,7 +77,7 @@ git clone --depth 1 --branch master https://github.com/geraldolsribeiro/microCI 
 
 ## Freshness policy
 
-- Cache is **stale** when `.sync_meta` is missing, unparseable, `synced_at` older than 24 h, or a
+- Cache is **stale** when `.sync_meta` is missing, unparsable, `synced_at` older than 24 h, or a
   needed file is absent.
 - On stale → resync (any method) before editing pipeline files.
 - Resync failure with an existing cache → you may continue using it, but warn the user it is

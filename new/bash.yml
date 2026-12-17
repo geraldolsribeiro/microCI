@@ -10,7 +10,7 @@ steps:
     devices:             # Optional; Default: empty
       - "/dev/dri/"
     run_as: root         # Optional; Default: user; Options: root | user
-    # In this example I choosed root because I need to install package inside the temporary image
+    # In this example I chose root because I need to install package inside the temporary image
     envs:                # Optional;
       ENV1: "value of the environment variable ENV1"
       ENV2: "value of the environment variable ENV2"

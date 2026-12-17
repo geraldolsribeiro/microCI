@@ -52,7 +52,7 @@ list:
 
 ## config-default.yml
 
-A tipical config extracted by using the Makefile above has the following structure:
+A typical config extracted by using the Makefile above has the following structure:
 
 ```yml
 version: 0.1

@@ -410,7 +410,7 @@ function step_vhdl_source_code_formatter_and_beautifier() {
   '(vhdl-beautify-options '(t      ;; whitespace cleanup
                             t      ;; single statement per line
                             t      ;; indentation
-                            t      ;; aligment
+                            t      ;; alignment
                             t))    ;; case fixing
   ;; '(vhdl-standard '(8 nil))
   '(vhdl-standard '(8 (ams math))) ;; VHDL-08
@@ -495,6 +495,6 @@ main
 # To execute this workflow inside a terminal use the following command:
 # microCI | bash
 #
-# To save the workflow as a bash scritp just redirect the output to a file:
+# To save the workflow as a bash script just redirect the output to a file:
 # microCI > build.sh
 
