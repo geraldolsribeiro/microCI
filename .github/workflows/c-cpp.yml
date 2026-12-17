@@ -162,6 +162,11 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      # Full history is needed to list the commits behind the rolling
+      # pre-release notes below.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v5
       - name: Generate SHA-256 checksum
         run: |
@@ -219,3 +224,26 @@ jobs:
             package-deb/microci_*.deb
             package-rpm/microci-*.x86_64.rpm
             # LICENSE
+      - name: Write rolling pre-release notes
+        # The `latest` tag moves, so tag-diff-based notes would only ever
+        # cover the last push. List every commit since the last version tag
+        # instead.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          LAST_TAG=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          {
+            echo 'Rolling development build from `master` - not a stable release.'
+            echo
+            if [ -n "$LAST_TAG" ]; then
+              echo "## Changes since \`$LAST_TAG\`"
+              echo
+              git log "$LAST_TAG..HEAD" --no-merges --pretty='- %s (%h)'
+            else
+              echo '## Recent commits (no version tag found)'
+              echo
+              git log -20 --no-merges --pretty='- %s (%h)'
+            fi
+          } > /tmp/latest_notes.md
+          gh release edit latest --notes-file /tmp/latest_notes.md
