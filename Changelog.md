@@ -47,7 +47,7 @@ tagged release. Latest changes on top.
 - CI hardening: IndexNow ping after the documentation deploy, with the key
   served from the site root; `settle-released-issues` workflow closing issues
   fixed by a released tag.
-- CI hardening (zapfast imports): documentation-only changes skip the build
+- CI hardening: documentation-only changes skip the build
   matrix, superseded runs are cancelled, deploys serialized with `group:
   pages`, and releases guarded by a tag provenance check.
 - Funding documentation page (Patreon and Liberapay), linked from the docs
