@@ -19,6 +19,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # name | url | sha256 | destination (relative to repo root)
 DEPENDENCIES=(
   "argh.h|https://raw.githubusercontent.com/adishavit/argh/v1.3.2/argh.h|aa271d85efe19fd02c4328cba062b167279bfaf20f8d85cc027602c5cc3d4a52|include/3rd/argh.h"
+  "httplib.h|https://raw.githubusercontent.com/yhirose/cpp-httplib/v0.71.0/httplib.h|46b65a60191ad2ece1b3e15288ee95c10929d22b965a08f8e61dc44a45e2b9b9|include/3rd/httplib.h"
   "inja.hpp|https://raw.githubusercontent.com/pantor/inja/v3.5.0/single_include/inja/inja.hpp|5f3d3a54e49a9ef256969e8e1db067fae618e1049e749d0ea814bb26ce7f364b|include/3rd/inja.hpp"
   "inicpp.h|https://raw.githubusercontent.com/Rookfighter/inifile-cpp/7bb1ec3534768e0d1fd9893d01027468b72af5ec/include/inicpp.h|27193b41115ab77ef73b3212c0a052c052232cae5a15c857fb28759329bb2f69|include/3rd/inicpp.h"
   "json.hpp|https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp|aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63|include/3rd/nlohmann/json.hpp"
