@@ -13,7 +13,8 @@ tagged release. Latest changes on top.
 
 - `microCI --editor` starts a local server on http://127.0.0.1:10000 and
   serves the embedded microci-editor web UI, bundled into the binary via
-  xxd; documented in the embedded editor docs page.
+  xxd; `GET /stop` shuts the server down from the browser; documented in
+  the embedded editor docs page.
 - cpp-httplib is vendored under `include/3rd/` and fetched pinned to
   release tag v0.71.0 by the project pipeline and the CI dependency
   fetch script.

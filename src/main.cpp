@@ -30,6 +30,7 @@
 // https://stackoverflow.com/questions/69806220/advice-needed-for-migration-of-low-level-openssl-api-to-high-level-openssl-apis
 
 #include <algorithm>
+#include <chrono>
 #include <csignal>
 #include <filesystem>
 #include <fstream>
@@ -38,11 +39,21 @@
 #include <openssl/evp.h>
 #include <set>
 #include <sstream>
+#include <thread>
 
 #include "3rd/argh.h"
 #include "3rd/httplib.h"
 #include "3rd/inicpp.h"
 #include "ConsoleBox.hpp"
+
+// winbase.h renames SetEnvironmentVariable to its ANSI form (and cpp-httplib
+// drags winbase.h into this translation unit via winsock2.h), which would
+// break the MicroCI class member of the same name. Undo the rename.
+#ifdef _WIN32
+#ifdef SetEnvironmentVariable
+#undef SetEnvironmentVariable
+#endif
+#endif
 
 // Plugins
 #include "AsciidocPluginStepParser.hpp"
@@ -628,8 +639,18 @@ auto startEmbeddedEditor() -> int {
   const auto serveEditor = [&editorPage](const httplib::Request & /*request*/, httplib::Response &response) {
     response.set_content(editorPage, "text/html; charset=utf-8");
   };
+  const auto stopEditor = [](const httplib::Request & /*request*/, httplib::Response &response) {
+    response.set_content("<h1>microCI Editor</h1><p>Goodbye!</p>", "text/html; charset=utf-8");
+    // Give the browser time to receive the goodbye page before closing
+    // the listening socket and tearing the server down.
+    std::thread([] {
+      std::this_thread::sleep_for(std::chrono::milliseconds(200));
+      svr.stop();
+    }).detach();
+  };
   svr.Get("/", serveEditor);
   svr.Get("/index.html", serveEditor);
+  svr.Get("/stop", stopEditor);
 
   std::cout << "microCI Editor: http://" << host << ":" << port << " (press Ctrl-C to stop)" << std::endl;
   if (not svr.listen(host, port)) {
