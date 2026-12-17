@@ -36,6 +36,25 @@ jobs:
     container: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
+      - name: Install curl
+        # debian-slim and ubuntu do not ship curl (and none of these images
+        # ship gh); the download steps below need it.
+        run: |
+          set -eu
+          if command -v curl >/dev/null 2>&1; then
+            echo "curl already available"
+            exit 0
+          fi
+          case "${{ matrix.os }}" in
+            debian*|ubuntu*)
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends curl ca-certificates
+              ;;
+            fedora*)
+              dnf install -y -q curl
+              ;;
+          esac
+
       - name: Resolve version under test
         id: ver
         env:
@@ -65,19 +84,25 @@ jobs:
           mkdir -p dist
           # curl against the REST API, not `gh release download`: the distro
           # containers (debian-slim, ubuntu, fedora) do not ship the gh CLI.
-          curl -fsSL \
+          # The asset URLs are captured first and iterated in the main shell,
+          # so a failing curl aborts the step instead of being masked by the
+          # pipeline's exit status (sh has no pipefail here).
+          release_json="$(curl -fsSL \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/geraldolsribeiro/microCI/releases/tags/v$VERSION" \
-            | sed -n 's/.*"browser_download_url": "\([^"]*\)".*/\1/p' \
-            | while read -r url; do
-                case "$url" in
-                  *microci_*.deb|*microci-*.rpm)
-                    curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -o "dist/$(basename "$url")" "$url"
-                    ;;
-                esac
-              done
+            "https://api.github.com/repos/geraldolsribeiro/microCI/releases/tags/v$VERSION")"
+          for url in $(printf '%s\n' "$release_json" | sed -n 's/.*"browser_download_url": "\([^"]*\)".*/\1/p'); do
+            case "$url" in
+              *microci_*.deb|*microci-*.rpm)
+                curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -o "dist/$(basename "$url")" "$url"
+                ;;
+            esac
+          done
           ls -la dist
+          if [ -z "$(ls -A dist)" ]; then
+            echo "::error::no release assets matched for v$VERSION"
+            exit 1
+          fi
 
       - name: Install and run (${{ matrix.kind }})
         env:

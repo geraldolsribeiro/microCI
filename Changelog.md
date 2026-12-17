@@ -14,6 +14,11 @@ tagged release. Latest changes on top.
 - Spell check CI with typos (`.github/workflows/typos.yml` + `.typos.toml`),
   mirroring the microci-editor setup; exclusions documented per category.
 
+### Changed
+
+- The Debian package now depends on `docker.io` instead of `docker-ce`, so it
+  can be installed from the standard Debian/Ubuntu repositories.
+
 ### Fixed
 
 - Spelling fixes in user-facing and internal text: the generated-script
@@ -21,6 +26,9 @@ tagged release. Latest changes on top.
   environment-variable loader function name, and several code comments and
   documentation pages; snapshot goldens and generated test scripts updated
   to match.
+- Package verification workflow: install `curl` and CA certificates in the
+  distro containers before downloading release assets, and fail loudly when a
+  download fails or no assets match the release.
 
 ## [v0.56.0] - 2026-12-16
 
