@@ -139,6 +139,7 @@ LDLIBS+= -lyaml-cpp    # YAML parsing library
 LDLIBS+= -lcrypto      # OpenSSL crypto library
 LDLIBS+= -lzstd        # Zstandard compression library
 LDLIBS+= -lz           # Standard zlib
+LDLIBS+= -pthread      # Threading support (cpp-httplib)
 
 # ==============================================================================
 # Section 5.1: macOS ARM64 Specific Settings
