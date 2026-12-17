@@ -7,7 +7,7 @@ microCI --editor
 ```
 
 starts a local HTTP server and opens the editor in your browser at
-<http://127.0.0.1:8080>. Press Ctrl-C to stop the server.
+<http://127.0.0.1:10000>. Press Ctrl-C to stop the server.
 
 The editor UI is the [microci-editor](https://github.com/geraldolsribeiro/microci-editor)
 project, a standalone single-file web application that edits `.microCI.yml`
@@ -44,7 +44,7 @@ build is reproducible and offline.
 
 ## Limitations
 
-* The server binds to `127.0.0.1:8080` only — it is not reachable from other
+* The server binds to `127.0.0.1:10000` only — it is not reachable from other
   machines, and there is no authentication or HTTPS.
 * The port is fixed; it is not configurable yet.
 * The editor runs in standalone mode (browser-local drafts). The
