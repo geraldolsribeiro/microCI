@@ -11,13 +11,18 @@
 #
 name: "CodeQL Advanced"
 
-# TEMPORARILY DISABLED (2026-12-16): the c-cpp autobuild runs the repository's
-# root `make`, whose default target is the microCI bootstrap (`microCI -u |
-# bash`), so CodeQL never sees any compiled C/C++ and the analysis fails with
-# "CodeQL could not process any code written in C/C++".
-# To re-enable: restore the `on:` block below and switch c-cpp to
-# `build-mode: manual` with an explicit build step (fetch dependency headers
-# then `make -C src`).
+# TEMPORARILY DISABLED (2026-12-16/17), moved out of .github/workflows/:
+# 1. The c-cpp autobuild runs the repository's root `make`, whose default
+#    target is the microCI bootstrap (`microCI -u | bash`), so CodeQL never
+#    sees any compiled C/C++ and the analysis fails with "CodeQL could not
+#    process any code written in C/C++".
+# 2. Leaving the file in .github/workflows/ with the `on:` block commented
+#    out does NOT de-register it: GitHub still creates a workflow run on
+#    every push that completes instantly with zero jobs and a failed
+#    conclusion (verified on a scratch repository), keeping CI red.
+# To re-enable: move this file back to .github/workflows/codeql.yml,
+# restore the `on:` block below and switch c-cpp to `build-mode: manual`
+# with an explicit build step (fetch dependency headers then `make -C src`).
 # on:
 #   push:
 #     branches: [ "master" ]
