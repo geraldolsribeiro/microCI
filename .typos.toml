@@ -12,6 +12,11 @@ extend-exclude = [
     "include/3rd/",
     "include/external/",
 
+    # Vendored microci-editor web UI asset (minified single-file bundle)
+    # and its xxd-generated header.
+    "editor/index.html",
+    "include/editor/",
+
     # Help text embedded into the binary via xxd. These are rendered with
     # ANSI color escapes, so fragments like the "m" before a colored word
     # read as typos (e.g. "...mport"). Regenerate, don't hand-edit.
