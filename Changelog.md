@@ -9,6 +9,18 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+### Added
+
+- `microCI --editor` now implements the microci-editor API v1 contract:
+  `GET /api/v1/session`, `GET`/`PUT /api/v1/config` with optimistic
+  concurrency (`If-Match` revisions, `.bak` backup on save) and
+  `POST /api/v1/validate`, guarded by a per-run session token. Saves from
+  the editor now land back in the pipeline file.
+- `microCI --editor [-i file.yml]` resolves the input pipeline file first
+  (`.microCI.yml` by default) and the editor loads and saves that file; a
+  missing file aborts with `The input file '...' was not found`, the same
+  rule as normal runs.
+
 ### Changed
 
 - Refreshed the bundled microci-editor web UI to v0.4.3 (version badge in
