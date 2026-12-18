@@ -915,7 +915,6 @@ struct EmbeddedEditorSession {
   std::string configPath;  // configuration file, resolved to an absolute path
   std::string filename;    // basename of the configuration file
   std::string html;        // editor HTML with the bootstrap script injected
-  bool readOnly = false;   // true when the configuration file does not exist
   std::mutex mutex;        // serializes file read-modify-write cycles
 };
 
@@ -937,6 +936,12 @@ auto startEmbeddedEditor(const std::string &configFileName) -> int {
   std::signal(SIGTERM, [](int) { svr.stop(); });
 
   EmbeddedEditorSession session{};
+  // Same rule as normal runs: a missing input file is a hard error, so the
+  // editor never starts against a file it cannot load or save.
+  if (not std::filesystem::exists(std::filesystem::absolute(configFileName))) {
+    criticalErrorConsoleBox({std::format("The input file '{}' was not found", configFileName)});
+    return 1;
+  }
   session.token = randomTokenHex();
   session.configPath = std::filesystem::absolute(configFileName).string();
   session.filename = std::filesystem::path(configFileName).filename().string();
@@ -944,10 +949,6 @@ auto startEmbeddedEditor(const std::string &configFileName) -> int {
     const std::string editorPage{reinterpret_cast<const char *>(___editor_index_html),
                                  ___editor_index_html_len};
     session.html = injectEditorBootstrap(editorPage, session.token);
-  }
-  {
-    std::string probe;
-    session.readOnly = not readFile(session.configPath, probe);
   }
 
   const auto serveEditor =
@@ -1045,10 +1046,8 @@ auto startEmbeddedEditor(const std::string &configFileName) -> int {
         const std::string &target = request.path;
 
         if (method == "GET" && target == "/api/v1/session") {
-          const auto canSave = not session.readOnly;
-          std::string body{"{\"user\":{\"name\":\"microci\"},\"capabilities\":{\"canSave\":" +
-                           std::string{canSave ? "true" : "false"} + ",\"canValidate\":true,"
-                           "\"readOnly\":" + std::string{session.readOnly ? "true" : "false"} + "}}"};
+          std::string body{"{\"user\":{\"name\":\"microci\"},\"capabilities\":{\"canSave\":true,"
+                           "\"canValidate\":true,\"readOnly\":false}}"};
           sendJson(response, 200, body);
           return;
         }
@@ -1076,11 +1075,8 @@ auto startEmbeddedEditor(const std::string &configFileName) -> int {
   svr.Put(R"(/api/v1/.*)", handleApi);
   svr.Post(R"(/api/v1/.*)", handleApi);
 
-  std::cout << "microCI Editor: http://" << host << ":" << port << " — editing " << configFileName;
-  if (session.readOnly) {
-    std::cout << " (not found; the editor starts read-only)";
-  }
-  std::cout << " (press Ctrl-C to stop)" << std::endl;
+  std::cout << "microCI Editor: http://" << host << ":" << port << " — editing " << configFileName
+            << " (press Ctrl-C to stop)" << std::endl;
   if (not svr.listen(host, port)) {
     criticalErrorConsoleBox({std::format("Unable to start the editor server at {}:{} (is the port in use?)", host, port)});
     return 1;

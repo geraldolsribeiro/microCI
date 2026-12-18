@@ -18,7 +18,8 @@ tagged release. Latest changes on top.
   the editor now land back in the pipeline file.
 - `microCI --editor [-i file.yml]` resolves the input pipeline file first
   (`.microCI.yml` by default) and the editor loads and saves that file; a
-  missing file starts the editor read-only.
+  missing file aborts with `The input file '...' was not found`, the same
+  rule as normal runs.
 
 ### Changed
 

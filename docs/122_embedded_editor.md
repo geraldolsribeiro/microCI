@@ -72,5 +72,6 @@ build is reproducible and offline.
   loopback page, so anyone who can reach the port can read and write the
   pipeline file or stop the server via `/stop`.
 * The port is fixed; it is not configurable yet.
-* If the pipeline file does not exist, the editor starts read-only (it can
-  still edit and download a draft).
+* If the pipeline file does not exist — no `.microCI.yml` in the current
+  directory, or a `-i` file that is not there — `microCI --editor` reports
+  `The input file '...' was not found` and exits, exactly like normal runs.

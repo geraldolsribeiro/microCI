@@ -206,6 +206,21 @@ verify_sigint_shutdown() {
 	}
 }
 
+# A missing input file must abort with the same error as normal runs.
+verify_missing_file() {
+	local status=0
+	wait "$server_pid" || status=$?
+	server_pid=""
+	[[ "$status" -eq 1 ]] || {
+		echo "the editor exited with status $status on a missing input file, want 1" >&2
+		return 1
+	}
+	grep -q "was not found" server.log || {
+		echo "the missing-input-file error does not mention the file" >&2
+		return 1
+	}
+}
+
 if [[ ! -x "$microci_bin" ]]; then
 	echo "binary not found: $microci_bin" >&2
 	exit 1
@@ -213,7 +228,7 @@ fi
 
 printf '%s' "$fixture_source" >"$fixture_name"
 
-if ! start_server; then
+if ! start_server -i "$fixture_name"; then
 	echo "[runtime] FAIL  $test_name"
 	exit 1
 fi
@@ -241,6 +256,16 @@ if ! verify_api_routes; then
 fi
 
 if ! verify_sigint_shutdown; then
+	echo "[runtime] FAIL  $test_name"
+	exit 1
+fi
+
+# The same missing-file rule as normal runs: error out instead of starting.
+rm -f missing.microCI.yml
+"$microci_bin" --editor -i missing.microCI.yml >server.log 2>&1 &
+server_pid=$!
+
+if ! verify_missing_file; then
 	echo "[runtime] FAIL  $test_name"
 	exit 1
 fi
