@@ -1075,8 +1075,11 @@ auto startEmbeddedEditor(const std::string &configFileName) -> int {
   svr.Put(R"(/api/v1/.*)", handleApi);
   svr.Post(R"(/api/v1/.*)", handleApi);
 
-  std::cout << "microCI Editor: http://" << host << ":" << port << " — editing " << configFileName
-            << " (press Ctrl-C to stop)" << std::endl;
+  infoConsoleBox({"microCI Editor",
+                  std::format("http://{}:{}", host, port),
+                  std::format("Editing {}", configFileName),
+                  "Press Ctrl-C to stop"});
+  std::cout << std::flush;
   if (not svr.listen(host, port)) {
     criticalErrorConsoleBox({std::format("Unable to start the editor server at {}:{} (is the port in use?)", host, port)});
     return 1;
