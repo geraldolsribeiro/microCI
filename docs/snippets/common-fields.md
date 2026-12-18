@@ -33,6 +33,58 @@ steps:                          # required; a list of steps
 | `privileged`  | optional. Privileged mode; default `false`.                                                                           |
 | `ssh`         | optional. Inject SSH key to container. `{copy_from, copy_to, format}`.                                                |
 | `only`        | optional. Step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs                                     |
+| `if`          | optional. Runtime guard; when false the step prints `SKIP (if condition not met)` and the pipeline continues          |
+
+#### Conditional steps (`if`)
+
+The `if:` property evaluates at runtime: when the condition is false the step is
+recorded as **skipped** (same JSON status as `plugin.name: skip`) and the pipeline
+continues with the next step. `plugin.name: skip` disables a step statically;
+`if:` guards it conditionally.
+
+`if:` accepts two styles:
+
+1. **Context expressions** — when the value contains `env.`, `git.`, `==`, `!=`,
+   `&&`, `||` or starts with `!`, microCI translates it into a shell test:
+   - `env.NAME` reads the environment variable `NAME`
+   - `git.branch`, `git.commitSha`, `git.origin`, `git.commitMsg`
+   - `'single'` / `"double"` quoted literals, `==`, `!=`, `&&`, `||`, leading `!`
+   - parentheses are not supported; unbalanced quotes are rejected
+2. **Raw shell** — anything else is passed verbatim, so you write the full
+   shell condition yourself.
+
+```yaml
+steps:
+  # 1. Only in a specific branch
+  - name: "Publish docs on main only"
+    if: git.branch == 'main'
+    plugin: {name: mkdocs-material}
+
+  # 2. Env var defined and matching an expected value
+  - name: "Deploy to production"
+    if: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
+    plugin: {name: git-deploy}
+
+  # 3. Nightly/scheduled runs (the CI system sets the variable)
+  - name: "Nightly full build"
+    if: env.NIGHTLY == 'true'
+    plugin: {name: golang}
+
+  # 4. Never publish a '[skip ci]' commit
+  - name: "Announce release"
+    if: git.commitMsg != '[skip ci] announce'
+    plugin: {name: bash}
+
+  # 5. Only on a specific hostname (dedicated build agent)
+  - name: "Flash device"
+    if: '[ "$(hostname)" = "build-agent-01" ]'
+    plugin: {name: bash}
+
+  # 6. Only if a file exists
+  - name: "Package artifacts"
+    if: '[ -f dist/release.tar.zst ]'
+    plugin: {name: bash}
+```
 
 #### Workspace
 

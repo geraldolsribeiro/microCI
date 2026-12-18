@@ -9,6 +9,15 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+### Added
+
+- New step-level `if:` guard property: when the condition is false the step
+  prints `SKIP (if condition not met)`, is recorded as skipped in the JSON
+  output and the pipeline continues. Accepts context expressions
+  (`env.NAME`, `git.branch`, `git.commitSha`, `git.origin`, `git.commitMsg`
+  with `==`, `!=`, `&&`, `||` and leading `!`) that are translated to shell
+  tests, or a verbatim raw shell condition for full power.
+
 ## [v0.58.0] - 2026-12-18
 
 ### Added

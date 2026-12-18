@@ -36,11 +36,13 @@ steps:                         # required; a list (a map of steps also parses)
 | `privileged` | bool | `false` | needed for picotool USB access |
 | `ssh` | map `{copy_from, copy_to, format}` | — | inject SSH keys; `format: "id_ed25519"` etc.; with only `format`, key is mounted from default location for git ops |
 | `only` | string tag | — | step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs |
+| `if` | string | — | runtime guard; false → step skipped like `plugin.name: skip`; `env.X`/`git.x`/`==`/`&&`/`\|\|` translated to shell tests, otherwise verbatim raw shell |
 
 Notes:
 - The workspace inside the container is `/microci_workspace` (repo root is mounted there).
 - Generated script is plain Bash: `microCI | bash`; inspect it with `microCI > /tmp/script.sh`.
 - `unsafe` plugin = run on host; forbids `docker`, `network`, `volumes`, `run_as`, `devices`, `ssh`.
+- `if:` guards a step at runtime (skip status when false); `plugin.name: skip` disables statically. `if` with `git.branch` uses `git rev-parse --abbrev-ref HEAD`.
 
 ## Useful CLI flags (full list: `<cache>/docs/120_help.md`)
 
