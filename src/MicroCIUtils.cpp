@@ -27,7 +27,9 @@
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 // IN THE SOFTWARE.
 
+#include <cctype>
 #include <format>
+#include <stdexcept>
 #include <string>
 
 namespace microci {
@@ -130,6 +132,213 @@ auto stepName(const YAML::Node &step) -> std::string { return stepRequiredValue(
 // ----------------------------------------------------------------------
 auto stepDescription(const YAML::Node &step, const std::string &defaultValue) -> std::string {
   return stepOptionalValue(step, "description", defaultValue);
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+namespace {
+
+auto escapeDoubleQuoted(const std::string &text) -> std::string {
+  std::string ret;
+  for (const auto c : text) {
+    if (c == '"' || c == '\\' || c == '$' || c == '`') {
+      ret.push_back('\\');
+    }
+    ret.push_back(c);
+  }
+  return ret;
+}
+
+// Makes text safe to embed inside the double-quoted echo lines of a console box.
+auto escapeForConsole(const std::string &text) -> std::string {
+  std::string ret;
+  for (const auto c : text) {
+    if (c == '"' || c == '\\' || c == '$' || c == '`') {
+      ret += std::format("\\x{:02x}", static_cast<unsigned char>(c));
+    } else {
+      ret.push_back(c);
+    }
+  }
+  return ret;
+}
+
+// Translates a GitHub-Workflow-like expression into a POSIX shell condition.
+// Supported contexts: env.NAME, git.commitSha, git.origin, git.commitMsg, git.branch.
+// Throws std::invalid_argument when the expression is not valid.
+class StepIfTranslator {
+ public:
+  explicit StepIfTranslator(const std::string &expression) : mExpr(expression) {}
+
+  auto translate() -> std::string {
+    std::string result;
+    while (true) {
+      skipSpaces();
+      if (mPos < mExpr.size() && (mExpr[mPos] == '(' || mExpr[mPos] == ')')) {
+        fail("parentheses are not supported in 'if' expressions");
+      }
+      if (!result.empty()) {
+        result += " ";
+      }
+      result += parseTerm();
+      skipSpaces();
+      if (mPos >= mExpr.size()) {
+        break;
+      }
+      if (mExpr.compare(mPos, 2, "&&") == 0) {
+        result += " &&";
+        mPos += 2;
+      } else if (mExpr.compare(mPos, 2, "||") == 0) {
+        result += " ||";
+        mPos += 2;
+      } else {
+        fail(std::format("unexpected character '{}'", mExpr[mPos]));
+      }
+    }
+    return result;
+  }
+
+ private:
+  [[noreturn]] void fail(const std::string &message) const {
+    throw std::invalid_argument(
+        std::format("Invalid 'if' expression [{}]: {}", escapeForConsole(mExpr), escapeForConsole(message)));
+  }
+
+  void skipSpaces() {
+    while (mPos < mExpr.size() && std::isspace(static_cast<unsigned char>(mExpr[mPos])) != 0) {
+      ++mPos;
+    }
+  }
+
+  auto parseQuoted() -> std::string {
+    const auto quote = mExpr[mPos];
+    ++mPos;
+    std::string text;
+    while (mPos < mExpr.size() && mExpr[mPos] != quote) {
+      text.push_back(mExpr[mPos]);
+      ++mPos;
+    }
+    if (mPos >= mExpr.size()) {
+      fail("unbalanced quote");
+    }
+    ++mPos;
+    return std::format("\"{}\"", escapeDoubleQuoted(text));
+  }
+
+  [[nodiscard]] static auto isValidEnvName(const std::string &name) -> bool {
+    if (name.empty() || !(std::isalpha(static_cast<unsigned char>(name.front())) != 0 || name.front() == '_')) {
+      return false;
+    }
+    for (const auto c : name) {
+      if (!(std::isalnum(static_cast<unsigned char>(c)) != 0 || c == '_')) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  auto parseOperand() -> std::string {
+    skipSpaces();
+    if (mPos >= mExpr.size()) {
+      fail("unexpected end of expression");
+    }
+    const auto c = mExpr[mPos];
+    if (c == '\'' || c == '"') {
+      return parseQuoted();
+    }
+    if (std::isdigit(static_cast<unsigned char>(c)) != 0 || c == '-') {
+      std::string number;
+      while (mPos < mExpr.size() &&
+             (std::isdigit(static_cast<unsigned char>(mExpr[mPos])) != 0 || mExpr[mPos] == '.')) {
+        number.push_back(mExpr[mPos]);
+        ++mPos;
+      }
+      return std::format("\"{}\"", number);
+    }
+    if (std::isalpha(static_cast<unsigned char>(c)) != 0 || c == '_') {
+      std::string word;
+      while (mPos < mExpr.size() &&
+             (std::isalnum(static_cast<unsigned char>(mExpr[mPos])) != 0 || mExpr[mPos] == '_' || mExpr[mPos] == '.')) {
+        word.push_back(mExpr[mPos]);
+        ++mPos;
+      }
+      if (word.rfind("env.", 0) == 0) {
+        auto name = word.substr(4);
+        if (!isValidEnvName(name)) {
+          fail(std::format("invalid environment variable name '{}' (expected env.NAME)", word));
+        }
+        return std::format("\"${{{}:-}}\"", name);
+      }
+      if (word == "git.commitSha") {
+        return "\"${MICROCI_GIT_COMMIT_SHA:-}\"";
+      }
+      if (word == "git.origin") {
+        return "\"${MICROCI_GIT_ORIGIN:-}\"";
+      }
+      if (word == "git.commitMsg") {
+        return "\"${MICROCI_GIT_COMMIT_MSG:-}\"";
+      }
+      if (word == "git.branch") {
+        return "\"$(git rev-parse --abbrev-ref HEAD)\"";
+      }
+      fail(std::format(
+          "unknown context '{}' (supported: env.NAME, git.commitSha, git.origin, git.commitMsg, git.branch)", word));
+    }
+    fail(std::format("unexpected character '{}'", c));
+  }
+
+  auto parseTerm() -> std::string {
+    skipSpaces();
+    bool negate = false;
+    if (mPos < mExpr.size() && mExpr[mPos] == '!') {
+      negate = true;
+      ++mPos;
+    }
+    auto left = parseOperand();
+    skipSpaces();
+    std::string op;
+    if (mExpr.compare(mPos, 2, "==") == 0) {
+      op = "=";
+      mPos += 2;
+    } else if (mExpr.compare(mPos, 2, "!=") == 0) {
+      op = "!=";
+      mPos += 2;
+    } else {
+      if (negate) {
+        return std::format("[ ! {} ]", left);
+      }
+      return std::format("[ {} ]", left);
+    }
+    auto right = parseOperand();
+    if (negate) {
+      return std::format("[ ! {} {} {} ]", left, op, right);
+    }
+    return std::format("[ {} {} {} ]", left, op, right);
+  }
+
+  const std::string &mExpr;
+  std::size_t mPos = 0;
+};
+
+}  // namespace
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+// Translates the step-level 'if' property into a POSIX shell condition.
+// GitHub-Workflow-like expressions (using env./git./==/!=/&&/||/!) are
+// translated; anything else is passed through verbatim as raw shell.
+auto translateStepIf(const std::string &expression) -> std::string {
+  const auto usesContextSyntax =
+      expression.find("env.") != std::string::npos || expression.find("git.") != std::string::npos ||
+      expression.find("==") != std::string::npos || expression.find("!=") != std::string::npos ||
+      expression.find("&&") != std::string::npos || expression.find("||") != std::string::npos ||
+      (!expression.empty() && expression.front() == '!');
+  if (!usesContextSyntax) {
+    return expression;  // Raw shell condition, used verbatim
+  }
+  StepIfTranslator translator{expression};
+  return translator.translate();
 }
 
 }  // namespace microci

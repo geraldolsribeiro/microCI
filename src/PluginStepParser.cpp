@@ -199,6 +199,22 @@ function step_{{ FUNCTION_NAME }}() {
     mMicroCI->Script() << std::format("  local {}=\"{}\"\n", env.name, env.value);
   }
 
+  auto stepIf = mMicroCI->CurrentStepIf();
+  if (!stepIf.empty()) {
+    auto guardData       = data;
+    guardData["STEP_IF"] = stepIf;
+    mMicroCI->Script() << inja::render(R"STEP_IF(
+  # Step-level 'if' guard: skip the step when the condition is not met
+  if ! ( {{ STEP_IF }} ); then
+    echo -e "{{BLUE}}SKIP{{CLEAR}} (if condition not met)"
+    setStepStatusSkipJson
+    ((++MICROCI_STEP_NUMBER))
+    return 0
+  fi
+)STEP_IF",
+                                       guardData);
+  }
+
   mMicroCI->Script() << inja::render(R"(
   {
     (
