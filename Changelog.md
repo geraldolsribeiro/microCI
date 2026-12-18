@@ -7,6 +7,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
+## [Unreleased]
+
+### Changed
+
+- Refreshed the bundled microci-editor web UI to v0.4.3 (version badge in
+  the top banner, GitHub link button, toolbar guide home page).
+
 ## [v0.57.0] - 2026-12-18
 
 ### Added
