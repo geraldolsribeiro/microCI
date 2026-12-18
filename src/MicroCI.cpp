@@ -28,6 +28,7 @@
 // IN THE SOFTWARE.
 
 #include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <format>
 #include <iostream>
@@ -73,12 +74,37 @@ auto MicroCI::IsValid() const -> bool { return mIsValid; }
 // ----------------------------------------------------------------------
 void MicroCI::invalidConfigurationDetected() { mIsValid = false; }
 
+namespace {
+
+// True when the step-level 'if' node is a scalar whose unquoted value is
+// 'false' (quoted or bare), i.e. the step always skips at runtime.
+auto isStaticFalseIf(const YAML::Node &node) -> bool {
+  if (!node || !node.IsScalar()) {
+    return false;
+  }
+  std::string value{node.Scalar()};
+  if (value.size() >= 2 &&
+      ((value.front() == '\'' && value.back() == '\'') || (value.front() == '"' && value.back() == '"'))) {
+    value = value.substr(1, value.size() - 2);
+  }
+  const auto first = value.find_first_not_of(" \t");
+  if (first == std::string::npos) {
+    return false;
+  }
+  const auto last = value.find_last_not_of(" \t");
+  value           = value.substr(first, last - first + 1);
+  std::transform(value.begin(), value.end(), value.begin(),
+                 [](unsigned char c) -> char { return static_cast<char>(std::tolower(c)); });
+  return value == "false";
+}
+
+}  // namespace
+
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
 auto MicroCI::List(const std::string &fileName) const -> std::string {
   std::string ret;
-
   YAML::Node CI;
 
   try {
@@ -94,11 +120,11 @@ auto MicroCI::List(const std::string &fileName) const -> std::string {
         if (step["only"]) {
           decorator = "[ONLY]";
         }
-        if (plugin == "skip") {
-          decorator = "[SKIP]";
-        }
         if (plugin == "unsafe") {
           decorator = "[UNSAFE]";
+        }
+        if (plugin == "skip" || isStaticFalseIf(step["if"])) {
+          decorator = "[SKIP]";
         }
 
         if (decorator.empty()) {

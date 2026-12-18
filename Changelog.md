@@ -16,7 +16,9 @@ tagged release. Latest changes on top.
   output and the pipeline continues. Accepts context expressions
   (`env.NAME`, `git.branch`, `git.commitSha`, `git.origin`, `git.commitMsg`
   with `==`, `!=`, `&&`, `||` and leading `!`) that are translated to shell
-  tests, or a verbatim raw shell condition for full power.
+  tests, or a verbatim raw shell condition for full power. `microCI -l`
+  shows statically disabled steps (`if: false`) with the `[SKIP]`
+  decorator.
 
 ## [v0.58.0] - 2026-12-18
 
