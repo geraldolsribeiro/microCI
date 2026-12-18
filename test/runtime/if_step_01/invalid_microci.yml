@@ -1,0 +1,7 @@
+steps:
+  - name: "Invalid if context"
+    if: "github.ref == 'refs/heads/main'"
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "i" >> .if_step_marker

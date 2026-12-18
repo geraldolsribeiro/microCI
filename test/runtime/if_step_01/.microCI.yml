@@ -1,0 +1,55 @@
+steps:
+  - name: "Step A runs without if"
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "a" >> .if_step_marker
+
+  - name: "Step B static false"
+    if: "false"
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "b" >> .if_step_marker
+
+  - name: "Step C unset env variable"
+    if: env.MISSING_VAR == 'yes'
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "c" >> .if_step_marker
+
+  - name: "Step D raw shell true"
+    if: "[ true ]"
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "d" >> .if_step_marker
+
+  - name: "Step E commit sha available"
+    if: git.commitSha != ''
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "e" >> .if_step_marker
+
+  - name: "Step F branch available"
+    if: git.branch != ''
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "f" >> .if_step_marker
+
+  - name: "Step G fixture file exists"
+    if: "[ -f fixture.txt ]"
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "g" >> .if_step_marker
+
+  - name: "Step H absent file negated"
+    if: "[ ! -f absent.txt ]"
+    plugin:
+      name: "unsafe"
+      bash: |
+        echo "h" >> .if_step_marker
