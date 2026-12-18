@@ -168,10 +168,19 @@ steps:
       target: include/3rd/
       items:
         - url: https://raw.githubusercontent.com/adishavit/argh/master/argh.h
+        - url: https://raw.githubusercontent.com/yhirose/cpp-httplib/v0.71.0/httplib.h
         - url: https://raw.githubusercontent.com/pantor/inja/master/single_include/inja/inja.hpp
         - url: https://raw.githubusercontent.com/Rookfighter/inifile-cpp/master/include/inicpp.h
         - url: https://raw.githubusercontent.com/nlohmann/json/develop/single_include/nlohmann/json.hpp
           target: include/3rd/nlohmann # inja expects nlohmann/json.hpp
+
+  - name: "Fetch microci-editor web UI"
+    description: "Download the embedded web editor UI."
+    plugin:
+      name: "fetch"
+      target: editor/
+      items:
+        - url: https://github.com/geraldolsribeiro/microci-editor/releases/latest/download/index.html
 
   - name: "Build microCI static version"
     docker: "intmain/microci_cpp_compiler:latest"

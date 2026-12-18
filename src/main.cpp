@@ -30,6 +30,8 @@
 // https://stackoverflow.com/questions/69806220/advice-needed-for-migration-of-low-level-openssl-api-to-high-level-openssl-apis
 
 #include <algorithm>
+#include <chrono>
+#include <csignal>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -37,10 +39,21 @@
 #include <openssl/evp.h>
 #include <set>
 #include <sstream>
+#include <thread>
 
 #include "3rd/argh.h"
+#include "3rd/httplib.h"
 #include "3rd/inicpp.h"
 #include "ConsoleBox.hpp"
+
+// winbase.h renames SetEnvironmentVariable to its ANSI form (and cpp-httplib
+// drags winbase.h into this translation unit via winsock2.h), which would
+// break the MicroCI class member of the same name. Undo the rename.
+#ifdef _WIN32
+#ifdef SetEnvironmentVariable
+#undef SetEnvironmentVariable
+#endif
+#endif
 
 // Plugins
 #include "AsciidocPluginStepParser.hpp"
@@ -68,6 +81,9 @@
 #include "TemplatePluginStepParser.hpp"
 #include "UnsafePluginStepParser.hpp"
 #include "VHDLFormatPluginStepParser.hpp"
+
+// Embedded web UI (generated from ../editor/index.html)
+#include "editor/index.html.hpp"
 
 // Configuration templates
 #include "new/asciidoc.hpp"
@@ -154,6 +170,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "a", "append-log",
       "c", "config",
       "D", "update-dev",
+      "editor",
       "e", "external",
       "h", "help",
       "H", "home",
@@ -193,6 +210,7 @@ Options:
   -D,--update-dev          Update microCI to development stream
   -X,--uninstall           Uninstall
   -S,--stop                Stop docker containers
+  --editor                 Start the embedded web editor at http://127.0.0.1:10000
   -i,--input file.yml      Load the configuration from file.yml
   -H,--home alt_home_dir   Alternative home directory
   -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
@@ -606,6 +624,43 @@ sudo rm -f /usr/bin/microCI
 }
 
 // ----------------------------------------------------------------------
+// Serve the embedded microci-editor web UI (https://github.com/
+// geraldolsribeiro/microci-editor) on localhost until Ctrl-C.
+// ----------------------------------------------------------------------
+auto startEmbeddedEditor() -> int {
+  constexpr auto host = "127.0.0.1";
+  constexpr auto port = 10000;
+
+  const std::string editorPage{reinterpret_cast<const char *>(___editor_index_html), ___editor_index_html_len};
+
+  static auto svr = httplib::Server{};
+  std::signal(SIGINT, [](int) { svr.stop(); });
+  std::signal(SIGTERM, [](int) { svr.stop(); });
+  const auto serveEditor = [&editorPage](const httplib::Request & /*request*/, httplib::Response &response) {
+    response.set_content(editorPage, "text/html; charset=utf-8");
+  };
+  const auto stopEditor = [](const httplib::Request & /*request*/, httplib::Response &response) {
+    response.set_content("<h1>microCI Editor</h1><p>Goodbye!</p>", "text/html; charset=utf-8");
+    // Give the browser time to receive the goodbye page before closing
+    // the listening socket and tearing the server down.
+    std::thread([] {
+      std::this_thread::sleep_for(std::chrono::milliseconds(200));
+      svr.stop();
+    }).detach();
+  };
+  svr.Get("/", serveEditor);
+  svr.Get("/index.html", serveEditor);
+  svr.Get("/stop", stopEditor);
+
+  std::cout << "microCI Editor: http://" << host << ":" << port << " (press Ctrl-C to stop)" << std::endl;
+  if (not svr.listen(host, port)) {
+    criticalErrorConsoleBox({std::format("Unable to start the editor server at {}:{} (is the port in use?)", host, port)});
+    return 1;
+  }
+  return 0;
+}
+
+// ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
 auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
@@ -654,6 +709,9 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     if (cmdl[{"-V", "--version"}]) {
       std::cout << microci::version() << std::endl;
       return 0;
+    }
+    if (cmdl[{"--editor"}]) {
+      return startEmbeddedEditor();
     }
 
     MicroCI uCI{};

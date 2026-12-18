@@ -7,10 +7,17 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
-## [Unreleased]
+## [v0.57.0] - 2026-12-18
 
 ### Added
 
+- `microCI --editor` starts a local server on http://127.0.0.1:10000 and
+  serves the embedded microci-editor web UI, bundled into the binary via
+  xxd; `GET /stop` shuts the server down from the browser; documented in
+  the embedded editor docs page.
+- cpp-httplib is vendored under `include/3rd/` and fetched pinned to
+  release tag v0.71.0 by the project pipeline and the CI dependency
+  fetch script.
 - Spell check CI with typos (`.github/workflows/typos.yml` + `.typos.toml`),
   mirroring the microci-editor setup; exclusions documented per category.
 
@@ -897,7 +904,8 @@ tagged release. Latest changes on top.
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.56.0...HEAD
+[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.57.0...HEAD
+[v0.57.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.57.0
 [v0.56.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.56.0
 [v0.55.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.55.0
 [v0.54.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.54.0

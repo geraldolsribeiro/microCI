@@ -13,7 +13,7 @@ microCI --help
                            ░░░█▀▀░▀▀▀░▀▀▀░░░
                            ░░░▀░░░░░░░░░░░░░
                            ░░░░░░░░░░░░░░░░░
-                             microCI 0.56.0
+                             microCI 0.57.0
 
 
 Options:
@@ -32,6 +32,7 @@ Options:
   -D,--update-dev          Update microCI to development stream
   -X,--uninstall           Uninstall
   -S,--stop                Stop docker containers
+  --editor                 Start the embedded web editor at http://127.0.0.1:10000
   -i,--input file.yml      Load the configuration from file.yml
   -H,--home alt_home_dir   Alternative home directory
   -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
