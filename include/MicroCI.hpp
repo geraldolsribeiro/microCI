@@ -108,6 +108,7 @@ class MicroCI {
   auto DefaultWorkspace() const -> const std::string &;
   [[nodiscard]] static auto DefaultVolumes() -> std::set<DockerVolume>;
   [[nodiscard]] auto DefaultEnvs() const -> const std::set<EnvironmentVariable> &;
+  [[nodiscard]] auto CurrentStepIf() const -> const std::string & { return mCurrentStepIf; }
   void RegisterPlugin(const std::string &name, std::shared_ptr<microci::PluginStepParser> pluginStepParser);
   auto PluginNames() const -> std::set<std::string>;
 
@@ -124,6 +125,7 @@ class MicroCI {
   std::set<std::string> mDockerImages;
   std::string mOnlyStep;
   std::set<std::size_t> mOnlyStepNumbers;
+  std::string mCurrentStepIf;
   std::string mDefaultDockerImage;
   std::string mDefaultWorkspace;
   std::stringstream mScript;

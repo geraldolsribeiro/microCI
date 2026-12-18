@@ -518,9 +518,40 @@ main
 //
 // ----------------------------------------------------------------------
 void MicroCI::parsePluginStep(const YAML::Node &step) {
+  mCurrentStepIf.clear();
   auto pluginName = step["plugin"]["name"].as<std::string>();
 
   if (mPluginParserMap.count(pluginName)) {
+    if (step["if"]) {
+      if (!step["if"].IsScalar()) {
+        errorConsoleBox({std::format("The 'if' property at the step '{}' must be a single-line string",
+                                     step["name"].as<std::string>())});
+        invalidConfigurationDetected();
+        return;
+      }
+      auto expression          = step["if"].as<std::string>();
+      const auto firstNonBlank = expression.find_first_not_of(" \t");
+      if (firstNonBlank == std::string::npos) {
+        expression.clear();
+      } else {
+        const auto lastNonBlank = expression.find_last_not_of(" \t");
+        expression              = expression.substr(firstNonBlank, lastNonBlank - firstNonBlank + 1);
+      }
+      if (expression.empty() || expression == "true") {
+        // No guard: the step always runs
+      } else if (expression == "false") {
+        mCurrentStepIf = "false";
+      } else {
+        try {
+          mCurrentStepIf = translateStepIf(expression);
+        } catch (const std::invalid_argument &e) {
+          errorConsoleBox(
+              {std::format("Invalid 'if' property at the step '{}'", step["name"].as<std::string>()), e.what()});
+          invalidConfigurationDetected();
+          return;
+        }
+      }
+    }
     mPluginParserMap.at(pluginName)->Parse(step);
     if (!mPluginParserMap.at(pluginName)->IsValid()) {
       invalidConfigurationDetected();
