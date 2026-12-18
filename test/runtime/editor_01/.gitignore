@@ -1,1 +1,7 @@
 server.log
+fixture.microCI.yml
+fixture.microCI.yml.bak
+api_body.json
+api_headers.txt
+api_config.json
+api_save.json

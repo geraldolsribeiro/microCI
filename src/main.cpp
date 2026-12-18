@@ -30,12 +30,17 @@
 // https://stackoverflow.com/questions/69806220/advice-needed-for-migration-of-low-level-openssl-api-to-high-level-openssl-apis
 
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <csignal>
+#include <cstdint>
+#include <cstdio>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <mutex>
 #include <openssl/evp.h>
 #include <set>
 #include <sstream>
@@ -624,21 +629,331 @@ sudo rm -f /usr/bin/microCI
 }
 
 // ----------------------------------------------------------------------
-// Serve the embedded microci-editor web UI (https://github.com/
-// geraldolsribeiro/microci-editor) on localhost until Ctrl-C.
+// microci-editor API v1 helpers. Contract reference: the microci-editor
+// repository, docs/microci-integration.md and dev/server/main.cpp (the same
+// cpp-httplib version vendored under include/3rd/).
 // ----------------------------------------------------------------------
-auto startEmbeddedEditor() -> int {
+namespace {
+
+// FNV-1a 64-bit hash of the content bytes. Deriving the revision from the
+// content makes external edits (another editor, or `microCI` itself) change
+// the revision, so the next editor save collides with 412 without bookkeeping.
+auto contentRevision(const std::string &content) -> std::string {
+  constexpr uint64_t fnvOffsetBasis = 14695981039346656037ULL;
+  constexpr uint64_t fnvPrime = 1099511628211ULL;
+  uint64_t hash = fnvOffsetBasis;
+  for (const unsigned char c : content) {
+    hash ^= c;
+    hash *= fnvPrime;
+  }
+  char hex[17];
+  std::snprintf(hex, sizeof(hex), "%016llx", static_cast<unsigned long long>(hash));
+  return std::string("W/\"") + hex + "\"";
+}
+
+auto readFile(const std::string &path, std::string &out) -> bool {
+  std::ifstream in(path, std::ios::binary);
+  if (not in) {
+    return false;
+  }
+  std::ostringstream buffer;
+  buffer << in.rdbuf();
+  out = buffer.str();
+  return true;
+}
+
+auto writeFile(const std::string &path, const std::string &content) -> bool {
+  std::ofstream out(path, std::ios::binary | std::ios::trunc);
+  if (not out) {
+    return false;
+  }
+  out.write(content.data(), static_cast<std::streamsize>(content.size()));
+  return static_cast<bool>(out);
+}
+
+// Atomic save: write to <path>.tmp then rename over the target.
+auto writeFileAtomic(const std::string &path, const std::string &content) -> bool {
+  if (not writeFile(path + ".tmp", content)) {
+    return false;
+  }
+  return std::rename((path + ".tmp").c_str(), path.c_str()) == 0;
+}
+
+auto nowIso8601() -> std::string {
+  const auto now = std::chrono::system_clock::now();
+  const std::time_t t = std::chrono::system_clock::to_time_t(now);
+  std::tm utc{};
+#ifdef _WIN32
+  gmtime_s(&utc, &t);
+#else
+  ::gmtime_r(&t, &utc);
+#endif
+  char buffer[32];
+  std::strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%SZ", &utc);
+  return buffer;
+}
+
+// Random 128-bit hex session token, one per server run.
+auto randomTokenHex() -> std::string {
+  unsigned char bytes[16];
+  std::ifstream urandom("/dev/urandom", std::ios::binary);
+  if (urandom.read(reinterpret_cast<char *>(bytes), sizeof(bytes))) {
+    std::ostringstream hex;
+    hex << std::hex;
+    for (const unsigned char b : bytes) {
+      hex.width(2), hex.fill('0'), hex << static_cast<int>(b);
+    }
+    return hex.str();
+  }
+  // Fallback (Windows builds have no /dev/urandom): mix in the clock. The
+  // loopback bind is the security boundary, same as the token gate.
+  const auto seed =
+      static_cast<unsigned long>(std::chrono::steady_clock::now().time_since_epoch().count());
+  std::ostringstream hex;
+  hex << std::hex << seed;
+  return hex.str();
+}
+
+// Escape a string as a JSON string value (without the surrounding quotes).
+auto jsonEscape(const std::string &raw) -> std::string {
+  std::string out;
+  out.reserve(raw.size() + 8);
+  for (const unsigned char c : raw) {
+    switch (c) {
+    case '"':
+      out += "\\\"";
+      break;
+    case '\\':
+      out += "\\\\";
+      break;
+    case '\b':
+      out += "\\b";
+      break;
+    case '\f':
+      out += "\\f";
+      break;
+    case '\n':
+      out += "\\n";
+      break;
+    case '\r':
+      out += "\\r";
+      break;
+    case '\t':
+      out += "\\t";
+      break;
+    default:
+      if (c < 0x20) {
+        char buffer[8];
+        std::snprintf(buffer, sizeof(buffer), "\\u%04x", c);
+        out += buffer;
+      } else {
+        out += static_cast<char>(c);
+      }
+    }
+  }
+  return out;
+}
+
+auto jsonQuote(const std::string &raw) -> std::string { return "\"" + jsonEscape(raw) + "\""; }
+
+auto appendUtf8(std::string &out, uint32_t codePoint) -> void {
+  if (codePoint < 0x80) {
+    out += static_cast<char>(codePoint);
+  } else if (codePoint < 0x800) {
+    out += static_cast<char>(0xC0 | (codePoint >> 6));
+    out += static_cast<char>(0x80 | (codePoint & 0x3F));
+  } else if (codePoint < 0x10000) {
+    out += static_cast<char>(0xE0 | (codePoint >> 12));
+    out += static_cast<char>(0x80 | ((codePoint >> 6) & 0x3F));
+    out += static_cast<char>(0x80 | (codePoint & 0x3F));
+  } else {
+    out += static_cast<char>(0xF0 | (codePoint >> 18));
+    out += static_cast<char>(0x80 | ((codePoint >> 12) & 0x3F));
+    out += static_cast<char>(0x80 | ((codePoint >> 6) & 0x3F));
+    out += static_cast<char>(0x80 | (codePoint & 0x3F));
+  }
+}
+
+auto hexDigitValue(char c) -> int {
+  if (c >= '0' && c <= '9')
+    return c - '0';
+  if (c >= 'a' && c <= 'f')
+    return c - 'a' + 10;
+  if (c >= 'A' && c <= 'F')
+    return c - 'A' + 10;
+  return -1;
+}
+
+auto parseHex4(const std::string &s, size_t at, uint32_t &out) -> bool {
+  if (at + 4 > s.size()) {
+    return false;
+  }
+  uint32_t value = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    const int digit = hexDigitValue(s[at + i]);
+    if (digit < 0)
+      return false;
+    value = value * 16 + static_cast<uint32_t>(digit);
+  }
+  out = value;
+  return true;
+}
+
+// Minimal JSON object reader: extracts the string value of a top-level key.
+// Enough for {"source": "..."} request bodies — no general parser needed.
+auto extractJsonString(const std::string &body, const std::string &key, std::string &out) -> bool {
+  const std::string needle = "\"" + key + "\"";
+  size_t pos = body.find(needle);
+  if (pos == std::string::npos)
+    return false;
+  pos = body.find(':', pos + needle.size());
+  if (pos == std::string::npos)
+    return false;
+  ++pos;
+  while (pos < body.size() && std::isspace(static_cast<unsigned char>(body[pos])))
+    ++pos;
+  if (pos >= body.size() || body[pos] != '"')
+    return false;
+  ++pos;
+
+  std::string result;
+  while (pos < body.size()) {
+    const char c = body[pos++];
+    if (c == '"') {
+      out = result;
+      return true;
+    }
+    if (c != '\\') {
+      result += c;
+      continue;
+    }
+    if (pos >= body.size())
+      return false;
+    const char escape = body[pos++];
+    switch (escape) {
+    case '"':
+      result += '"';
+      break;
+    case '\\':
+      result += '\\';
+      break;
+    case '/':
+      result += '/';
+      break;
+    case 'b':
+      result += '\b';
+      break;
+    case 'f':
+      result += '\f';
+      break;
+    case 'n':
+      result += '\n';
+      break;
+    case 'r':
+      result += '\r';
+      break;
+    case 't':
+      result += '\t';
+      break;
+    case 'u': {
+      uint32_t codePoint = 0;
+      if (!parseHex4(body, pos, codePoint))
+        return false;
+      pos += 4;
+      // Combine surrogate pairs into a single code point.
+      if (codePoint >= 0xD800 && codePoint <= 0xDBFF && pos + 6 <= body.size() &&
+          body[pos] == '\\' && body[pos + 1] == 'u') {
+        uint32_t low = 0;
+        if (parseHex4(body, pos + 2, low) && low >= 0xDC00 && low <= 0xDFFF) {
+          codePoint = 0x10000 + ((codePoint - 0xD800) << 10) + (low - 0xDC00);
+          pos += 6;
+        }
+      }
+      appendUtf8(result, codePoint);
+      break;
+    }
+    default:
+      return false;
+    }
+  }
+  return false;
+}
+
+constexpr const char *jsonContentType = "application/json; charset=utf-8";
+
+auto sendJson(httplib::Response &response, int status, const std::string &body) -> void {
+  response.status = status;
+  response.set_content(body, jsonContentType);
+}
+
+auto sendJsonError(httplib::Response &response, int status, const std::string &code,
+                   const std::string &message, const std::string &details = {}) -> void {
+  std::string body{"{\"error\":{\"code\":\"" + jsonEscape(code) + "\",\"message\":\"" +
+                   jsonEscape(message) + "\""};
+  if (not details.empty()) {
+    body += ",\"details\":" + details;
+  }
+  body += "}}";
+  sendJson(response, status, body);
+}
+
+// One-line script setting the bootstrap fragment when the URL has none, so
+// any plain visit boots the editor in embedded mode (the editor scrubs the
+// token from the address bar immediately).
+auto injectEditorBootstrap(const std::string &html, const std::string &token) -> std::string {
+  const std::string script =
+      "<script>if(!location.hash)location.hash=\"mode=embedded&token=" + token + "\";</script>";
+  const size_t headClose = html.find("</head>");
+  if (headClose == std::string::npos) {
+    return script + html;
+  }
+  return html.substr(0, headClose) + script + html.substr(headClose);
+}
+
+struct EmbeddedEditorSession {
+  std::string token;
+  std::string configPath;  // configuration file, resolved to an absolute path
+  std::string filename;    // basename of the configuration file
+  std::string html;        // editor HTML with the bootstrap script injected
+  bool readOnly = false;   // true when the configuration file does not exist
+  std::mutex mutex;        // serializes file read-modify-write cycles
+};
+
+}  // namespace
+
+// ----------------------------------------------------------------------
+// Serve the embedded microci-editor web UI (https://github.com/
+// geraldolsribeiro/microci-editor) on localhost until Ctrl-C. The editor
+// boots in embedded mode and loads/saves the configuration file through the
+// API v1 contract (session, config GET/PUT with optimistic concurrency and
+// validate), guarded by a per-run session token.
+// ----------------------------------------------------------------------
+auto startEmbeddedEditor(const std::string &configFileName) -> int {
   constexpr auto host = "127.0.0.1";
   constexpr auto port = 10000;
-
-  const std::string editorPage{reinterpret_cast<const char *>(___editor_index_html), ___editor_index_html_len};
 
   static auto svr = httplib::Server{};
   std::signal(SIGINT, [](int) { svr.stop(); });
   std::signal(SIGTERM, [](int) { svr.stop(); });
-  const auto serveEditor = [&editorPage](const httplib::Request & /*request*/, httplib::Response &response) {
-    response.set_content(editorPage, "text/html; charset=utf-8");
-  };
+
+  EmbeddedEditorSession session{};
+  session.token = randomTokenHex();
+  session.configPath = std::filesystem::absolute(configFileName).string();
+  session.filename = std::filesystem::path(configFileName).filename().string();
+  {
+    const std::string editorPage{reinterpret_cast<const char *>(___editor_index_html),
+                                 ___editor_index_html_len};
+    session.html = injectEditorBootstrap(editorPage, session.token);
+  }
+  {
+    std::string probe;
+    session.readOnly = not readFile(session.configPath, probe);
+  }
+
+  const auto serveEditor =
+      [&session](const httplib::Request & /*request*/, httplib::Response &response) {
+        response.set_content(session.html, "text/html; charset=utf-8");
+      };
   const auto stopEditor = [](const httplib::Request & /*request*/, httplib::Response &response) {
     response.set_content("<h1>microCI Editor</h1><p>Goodbye!</p>", "text/html; charset=utf-8");
     // Give the browser time to receive the goodbye page before closing
@@ -648,11 +963,124 @@ auto startEmbeddedEditor() -> int {
       svr.stop();
     }).detach();
   };
+
+  // GET /api/v1/config — serve the file as it is on disk right now.
+  const auto handleGetConfig =
+      [&session](const httplib::Request & /*request*/, httplib::Response &response) {
+        std::lock_guard<std::mutex> lock(session.mutex);
+        std::string source;
+        if (not readFile(session.configPath, source)) {
+          sendJsonError(response, 500, "unavailable", "Could not read the configuration file.");
+          return;
+        }
+        const std::string revision = contentRevision(source);
+        std::string body{"{\"filename\":" + jsonQuote(session.filename) + ",\"path\":" +
+                         jsonQuote(session.configPath) + ",\"source\":" + jsonQuote(source) +
+                         ",\"revision\":" + jsonQuote(revision) + "}"};
+        response.set_header("ETag", revision);
+        sendJson(response, 200, body);
+      };
+
+  // PUT /api/v1/config — optimistic-concurrency save back to the same file.
+  const auto handlePutConfig =
+      [&session](const httplib::Request &request, httplib::Response &response) {
+        const std::string ifMatch = request.get_header_value("If-Match");
+        if (ifMatch.empty() || ifMatch == "*") {
+          sendJsonError(response, 428, "precondition_required",
+                        "Saves must send If-Match with the last known revision.");
+          return;
+        }
+
+        std::string submitted;
+        if (not extractJsonString(request.body, "source", submitted)) {
+          sendJsonError(response, 422, "invalid_source",
+                        "The request body must include a source string.");
+          return;
+        }
+
+        std::lock_guard<std::mutex> lock(session.mutex);
+        std::string current;
+        if (not readFile(session.configPath, current)) {
+          sendJsonError(response, 500, "unavailable", "Could not read the configuration file.");
+          return;
+        }
+        const std::string currentRevision = contentRevision(current);
+        if (ifMatch != currentRevision) {
+          const std::string details = "{\"serverRevision\":" + jsonQuote(currentRevision) +
+                                      ",\"serverSource\":" + jsonQuote(current) + "}";
+          sendJsonError(response, 412, "revision_conflict",
+                        "The configuration changed on the server.", details);
+          return;
+        }
+
+        const bool unchanged = submitted == current;
+        if (not unchanged) {
+          // Keep the previous content as a backup, then swap atomically.
+          writeFile(session.configPath + ".bak", current);
+          if (not writeFileAtomic(session.configPath, submitted)) {
+            sendJsonError(response, 500, "unavailable", "Could not write the configuration file.");
+            return;
+          }
+        }
+        const std::string revision = contentRevision(submitted);
+        std::string body{"{\"revision\":" + jsonQuote(revision) + "," +
+                         (unchanged ? "" : "\"backup\":" + jsonQuote(session.configPath + ".bak") +
+                                               ",") +
+                         "\"savedAt\":" + jsonQuote(nowIso8601()) + ",\"unchanged\":" +
+                         (unchanged ? "true" : "false") + "}"};
+        response.set_header("ETag", revision);
+        sendJson(response, 200, body);
+      };
+
+  // Every /api/v1 request must carry the session token; unknown routes get
+  // the structured 404 error body.
+  const auto handleApi =
+      [&session, &handleGetConfig, &handlePutConfig](const httplib::Request &request,
+                                                     httplib::Response &response) {
+        if (request.get_header_value("X-microCI-Token") != session.token) {
+          sendJsonError(response, 401, "unauthorized", "Missing or invalid session token.");
+          return;
+        }
+        const std::string &method = request.method;
+        const std::string &target = request.path;
+
+        if (method == "GET" && target == "/api/v1/session") {
+          const auto canSave = not session.readOnly;
+          std::string body{"{\"user\":{\"name\":\"microci\"},\"capabilities\":{\"canSave\":" +
+                           std::string{canSave ? "true" : "false"} + ",\"canValidate\":true,"
+                           "\"readOnly\":" + std::string{session.readOnly ? "true" : "false"} + "}}"};
+          sendJson(response, 200, body);
+          return;
+        }
+        if (method == "GET" && target == "/api/v1/config") {
+          handleGetConfig(request, response);
+          return;
+        }
+        if (method == "PUT" && target == "/api/v1/config") {
+          handlePutConfig(request, response);
+          return;
+        }
+        if (method == "POST" && target == "/api/v1/validate") {
+          // The editor validates the pipeline client side (schema + syntax),
+          // so the host stays permissive.
+          sendJson(response, 200, "{\"ok\":true,\"errors\":[],\"warnings\":[]}");
+          return;
+        }
+        sendJsonError(response, 404, "not_found", "No route for " + method + " " + target + ".");
+      };
+
   svr.Get("/", serveEditor);
   svr.Get("/index.html", serveEditor);
   svr.Get("/stop", stopEditor);
+  svr.Get(R"(/api/v1/.*)", handleApi);
+  svr.Put(R"(/api/v1/.*)", handleApi);
+  svr.Post(R"(/api/v1/.*)", handleApi);
 
-  std::cout << "microCI Editor: http://" << host << ":" << port << " (press Ctrl-C to stop)" << std::endl;
+  std::cout << "microCI Editor: http://" << host << ":" << port << " — editing " << configFileName;
+  if (session.readOnly) {
+    std::cout << " (not found; the editor starts read-only)";
+  }
+  std::cout << " (press Ctrl-C to stop)" << std::endl;
   if (not svr.listen(host, port)) {
     criticalErrorConsoleBox({std::format("Unable to start the editor server at {}:{} (is the port in use?)", host, port)});
     return 1;
@@ -709,9 +1137,6 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     if (cmdl[{"-V", "--version"}]) {
       std::cout << microci::version() << std::endl;
       return 0;
-    }
-    if (cmdl[{"--editor"}]) {
-      return startEmbeddedEditor();
     }
 
     MicroCI uCI{};
@@ -815,6 +1240,11 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     // Alternative path for the configuration file
     auto yamlFileName = std::string{".microCI.yml"};
     cmdl({"-i", "--input"}) >> yamlFileName;
+
+    // After the input file is known, so the editor loads and saves it.
+    if (cmdl[{"--editor"}]) {
+      return startEmbeddedEditor(yamlFileName);
+    }
 
     auto newConfig = std::string{};
     if ((cmdl({"-c", "--config"}) >> newConfig)) {
