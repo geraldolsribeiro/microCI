@@ -37,4 +37,5 @@ auto stepOptionalValue(const YAML::Node &step, const std::string &var, const std
 auto stepName(const YAML::Node &step) -> std::string;
 auto stepDescription(const YAML::Node &step, const std::string &defaultDescription = "") -> std::string;
 auto replaceAll(std::string str, const std::string &from, const std::string &to) -> std::string;
+auto translateStepIf(const std::string &expression) -> std::string;
 }  // namespace microci
