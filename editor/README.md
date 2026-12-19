@@ -4,7 +4,7 @@ Single-file web UI for editing microCI pipelines, embedded into the microCI
 binary: `microCI --editor` serves this file over HTTP (cpp-httplib).
 
 - **Source:** <https://github.com/geraldolsribeiro/microci-editor>, asset
-  `index.html` of the latest release (currently `v0.4.3`).
+  `index.html` of the latest release (currently `v0.4.4`).
 - **Do not edit by hand:** the file is a build artifact of the upstream
   project; local changes would be lost on the next refresh.
 - **Refresh:** run the "Fetch microci-editor web UI" step of this pipeline

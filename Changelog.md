@@ -9,6 +9,10 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+### Changed
+
+- Refreshed the bundled microci-editor web UI to v0.4.4.
+
 ## [v0.59.0] - 2026-12-19
 
 ### Added
