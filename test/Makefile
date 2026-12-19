@@ -97,7 +97,7 @@ test_old:
 	../bin/microCI --input=x.yml    || echo "OK"
 	../bin/microCI -n invalid_type  || echo "OK"
 	../bin/microCI                                               > default.sh
-	../bin/microCI -h                                            > help.txt
+	../bin/microCI -h                                            | grep -v '^ *build: ' > help.txt  # hide dev-build banner line
 	../bin/microCI -n npm -i test_npm.yml
 	../bin/microCI -n npm -i test_npm.yml
 	../bin/microCI -i ../snapshot_cmd_new/git_deploy.yml                      > git_deploy.sh
