@@ -614,6 +614,12 @@ auto MicroCI::DefaultEnvs() const -> const std::set<EnvironmentVariable> & { ret
 auto MicroCI::DefaultDataTemplate() const -> json {
   json data;
   data["VERSION"]           = std::format("v{}       ", microCI_version).substr(0, 10);
+  // Dev builds add a centered "build: <git describe>" line to the welcome box;
+  // release builds leave it out entirely (inja treats empty strings as truthy,
+  // so the section is gated on an explicit boolean).
+  const auto buildLabel     = buildInfoLabel();
+  data["BUILD_INFO"]        = buildLabel.empty() ? std::string{} : std::format("{:^68}", buildLabel);
+  data["BUILD_INFO_ON"]     = !buildLabel.empty();
   data["WORKSPACE"]         = mDefaultWorkspace;
   data["DOCKER_NETWORK"]    = "none";
   data["DOCKER_IMAGE"]      = mDefaultDockerImage;

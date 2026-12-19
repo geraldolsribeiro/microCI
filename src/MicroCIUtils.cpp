@@ -39,18 +39,23 @@ using std::string;
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
-auto banner() -> std::string {
-  // Release builds (exact v<version> tag) show the clean version only; dev builds
-  // get an extra line with the git describe (e.g. v0.58.0-14-g4f72b06).
-  auto buildLine = std::string{};
+auto buildInfoLabel() -> std::string {
+  // Release builds (exact v<version> tag) show the clean version only; dev
+  // builds get the git describe (e.g. v0.58.0-14-g4f72b06).
 #ifdef microCI_build_info
   const std::string buildInfo{microCI_build_info};
   const std::string releaseTag{std::string("v") + microCI_version};
-  if (!buildInfo.empty() && buildInfo != releaseTag) {
-    // Center the label under the ASCII box with std::format's centered spec.
-    buildLine = std::format("{:^73}\n", std::format("build: {}", buildInfo));
-  }
+  if (!buildInfo.empty() && buildInfo != releaseTag) { return std::format("build: {}", buildInfo); }
 #endif
+  return {};
+}
+
+auto banner() -> std::string {
+  auto buildLine = std::string{};
+  if (const auto label = buildInfoLabel(); !label.empty()) {
+    // Center the label under the ASCII box with std::format's centered spec.
+    buildLine = std::format("{:^73}\n", label);
+  }
   return std::format(R"(
 
 

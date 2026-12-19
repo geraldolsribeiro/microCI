@@ -12,8 +12,9 @@ tagged release. Latest changes on top.
 ### Added
 
 - The banner now shows a `build:` line with the git describe (`vX.Y.Z-N-g<hash>`) for
-  non-tagged dev builds; release builds from an exact `v*` tag keep the clean version
-  only.
+  non-tagged dev builds, both in `microCI --help` and in the pipeline welcome box
+  printed by generated scripts; release builds from an exact `v*` tag keep the
+  clean version only.
 
 ### Added
 

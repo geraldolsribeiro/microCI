@@ -29,6 +29,9 @@
 
 namespace microci {
 auto banner() -> std::string;
+// "build: <git describe>" for non-tagged dev builds; empty for release builds
+// (exact v<version> tag) or when the build info is unavailable.
+auto buildInfoLabel() -> std::string;
 auto version() -> std::string;
 auto sanitizeName(const std::string &name) -> std::string;
 auto stepRequiredValue(const YAML::Node &step, const std::string &var) -> std::string;

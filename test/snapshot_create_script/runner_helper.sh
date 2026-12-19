@@ -53,6 +53,7 @@ normalize() {
   # Keep snapshots stable by removing runtime-only paths.
   sed -E 's#/tmp/tmp\.[^/]+/##g;' |
     sed -E "s/microCI v0.[0-9][0-9].[0-9]/microCI v9.99.9/" |
+    sed -E "s/build: [A-Za-z0-9._-]+/build: TEST/" |
     sed -E "s#uuidgen \\| head -c 8#head -c 8 /proc/sys/kernel/random/uuid#" |
     sed -E "s#/var/folders/.*input.yml#input.yml#"
   # sed -E 's#/tmp/tmp\.[^/]+#<TMPDIR>#g; s#<TMPDIR>/input\.yml#<INPUT>#g; s#snapshot_create_script/[^" ]+/input\.yml#<INPUT>#g; s#[A-Za-z0-9_-]+//input\.yml#<INPUT>#g'
