@@ -41,7 +41,19 @@ jobs:
       image: debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 # debian:trixie-slim
 
     steps:
+    # The pinned slim image ships without git, so actions/checkout@v5 falls
+    # back to downloading a REST API tarball (no .git metadata) and the build
+    # bakes an empty build-info string. Install git (plus CA certs for the
+    # HTTPS clone) before checkout so it creates a real repository.
+    - name: Bootstrap git for checkout
+      run: |
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y git ca-certificates
     - uses: actions/checkout@v5
+      with:
+        # Full history + tags so the build's `git describe --tags --always`
+        # resolves a real tag (e.g. v0.58.0-25-g<hash>) instead of a bare SHA.
+        fetch-depth: 0
     - name: Install dependencies
       run: |
         apt-get update
