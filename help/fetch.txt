@@ -203,32 +203,38 @@
       [38;5;61m# 1. Only in a specific branch[0m
       - [38;5;212mname[0m: [38;5;228m"Publish docs on main only"[0m
         [38;5;212mif[0m: git.branch == 'main'
-        [38;5;212mplugin[0m: {[38;5;212mname[0m: mkdocs-material}
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: mkdocs-material
 
       [38;5;61m# 2. Env var defined and matching an expected value[0m
       - [38;5;212mname[0m: [38;5;228m"Deploy to production"[0m
         [38;5;212mif[0m: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
-        [38;5;212mplugin[0m: {[38;5;212mname[0m: git-deploy}
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: git-deploy
 
       [38;5;61m# 3. Nightly/scheduled runs (the CI system sets the variable)[0m
       - [38;5;212mname[0m: [38;5;228m"Nightly full build"[0m
         [38;5;212mif[0m: env.NIGHTLY == 'true'
-        [38;5;212mplugin[0m: {[38;5;212mname[0m: golang}
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: golang
 
       [38;5;61m# 4. Never publish a '[skip ci]' commit[0m
       - [38;5;212mname[0m: [38;5;228m"Announce release"[0m
         [38;5;212mif[0m: git.commitMsg != '[skip ci] announce'
-        [38;5;212mplugin[0m: {[38;5;212mname[0m: bash}
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
 
       [38;5;61m# 5. Only on a specific hostname (dedicated build agent)[0m
       - [38;5;212mname[0m: [38;5;228m"Flash device"[0m
         [38;5;212mif[0m: [38;5;228m'[ "$(hostname)" = "build-agent-01" ]'[0m
-        [38;5;212mplugin[0m: {[38;5;212mname[0m: bash}
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
 
       [38;5;61m# 6. Only if a file exists[0m
       - [38;5;212mname[0m: [38;5;228m"Package artifacts"[0m
         [38;5;212mif[0m: [38;5;228m'[ -f dist/release.tar.zst ]'[0m
-        [38;5;212mplugin[0m: {[38;5;212mname[0m: bash}
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
 

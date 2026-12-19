@@ -21,7 +21,7 @@ steps:                          # required; a list of steps
 
 | Field         | Description                                                                                                           |
 | ------------- | ----------------------------------------------------------------                                                      |
-| `name`        | required. Step name shown by `microCI -l`, used in logs                                                               |
+| `name`        | **required**. Step name shown by `microCI -l`, used in logs                                                           |
 | `description` | optional. Step description                                                                                            |
 | `docker`      | optional. Docker image used by the step.                                                                              |
 | `network`     | optional. Network visibility. `none` \| `bridge` \| `host`; default `none`.                                           |
@@ -31,7 +31,7 @@ steps:                          # required; a list of steps
 | `volumes`     | optional. List of `{source, destination, mode}`. Host paths mounted in the container. `mode:` shall be `rw` or `ro`.  |
 | `devices`     | optional. List of devices exposed to the container; e.g. `/dev/dri/`                                                  |
 | `privileged`  | optional. Privileged mode; default `false`.                                                                           |
-| `ssh`         | optional. Inject the host `~/.ssh` into the container for SSH-based operations. See [SSH access](#ssh-access).         |
+| `ssh`         | optional. Inject the host `~/.ssh` into the container for SSH-based operations. See [SSH access](#ssh-access).        |
 | `only`        | optional. Step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs                                     |
 | `if`          | optional. Runtime guard; when false the step prints `SKIP (if condition not met)` and the pipeline continues          |
 
@@ -78,32 +78,38 @@ steps:
   # 1. Only in a specific branch
   - name: "Publish docs on main only"
     if: git.branch == 'main'
-    plugin: {name: mkdocs-material}
+    plugin:
+      name: mkdocs-material
 
   # 2. Env var defined and matching an expected value
   - name: "Deploy to production"
     if: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
-    plugin: {name: git-deploy}
+    plugin:
+      name: git-deploy
 
   # 3. Nightly/scheduled runs (the CI system sets the variable)
   - name: "Nightly full build"
     if: env.NIGHTLY == 'true'
-    plugin: {name: golang}
+    plugin:
+      name: golang
 
   # 4. Never publish a '[skip ci]' commit
   - name: "Announce release"
     if: git.commitMsg != '[skip ci] announce'
-    plugin: {name: bash}
+    plugin:
+      name: bash
 
   # 5. Only on a specific hostname (dedicated build agent)
   - name: "Flash device"
     if: '[ "$(hostname)" = "build-agent-01" ]'
-    plugin: {name: bash}
+    plugin:
+      name: bash
 
   # 6. Only if a file exists
   - name: "Package artifacts"
     if: '[ -f dist/release.tar.zst ]'
-    plugin: {name: bash}
+    plugin:
+      name: bash
 ```
 
 #### Workspace
