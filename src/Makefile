@@ -364,6 +364,8 @@ single_compilation_unit.cpp: \
 ifeq ($(IS_LINUX),1)
 $(BIN_MICROCI):: single_compilation_unit.cpp
 	$(Q)mkdir -p ../bin/
+	$(Q)echo "Build info (make shell): [$(MICROCI_GIT_INFO)]"
+	$(Q)echo "Build info (direct git):  [$$(git -c safe.directory='*' describe --tags --always --dirty 2>&1)]"
 	$(Q)$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ -o $@ $(LDLIBS)
 	$(Q)strip --strip-all $@  # Remove all debug symbols
 ifeq ($(USE_BIN_COMPRESSION),1)
