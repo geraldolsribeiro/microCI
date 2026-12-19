@@ -38,7 +38,7 @@ GLOW_STYLE=$(CURDIR)/glow-dracula.json
 	echo "" >> $@
 	echo "\`\`\`" >> $@
 	echo "microCI --help" >> $@
-	../bin/microCI --help >> $@
+	../bin/microCI --help | grep -v '^ *build: ' >> $@  # hide dev-build banner line
 	echo "\`\`\`" >> $@
 
 microCI_activity_diagram.puml: ../bin/microCI
