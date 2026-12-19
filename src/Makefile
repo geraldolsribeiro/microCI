@@ -99,6 +99,12 @@ CXXFLAGS+= -D_REENTRANT
 CXXFLAGS+= -DYAML_CPP_STATIC_DEFINE
 CXXFLAGS+= -std=c++20
 
+# Git build info baked into the binary: an exact tag match (v<version>) marks a
+# release build; anything else (e.g. v0.58.0-14-g4f72b06 or <hash>) is a dev
+# build and gets an extra line in the banner. Empty outside a git checkout.
+MICROCI_GIT_INFO=$(shell git describe --tags --always --dirty 2>/dev/null)
+CXXFLAGS+= -DmicroCI_build_info=\"$(MICROCI_GIT_INFO)\"
+
 # ==============================================================================
 # Section 3: Static Library Linking (Non-macOS ARM only)
 # ==============================================================================

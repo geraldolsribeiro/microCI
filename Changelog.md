@@ -11,6 +11,12 @@ tagged release. Latest changes on top.
 
 ### Added
 
+- The banner now shows a `build:` line with the git describe (`vX.Y.Z-N-g<hash>`) for
+  non-tagged dev builds; release builds from an exact `v*` tag keep the clean version
+  only.
+
+### Added
+
 - The `fetch` plugin now supports Git servers reachable over SSH that do not
   implement `git-upload-archive`, such as gitolite: `git_archive` accepts
   URLs like `ssh://gitolite/intmain/GrDateTime` where the host is a Host

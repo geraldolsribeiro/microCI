@@ -15,7 +15,6 @@ microCI --help
                            ░░░░░░░░░░░░░░░░░
                              microCI 0.58.0
 
-
 Options:
   -h,--help                Print this help
   -h,--help plugin_name    Print plugin usage
