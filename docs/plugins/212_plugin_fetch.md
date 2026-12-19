@@ -40,7 +40,7 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 
 * Use `ssh.copy_from` / `ssh.copy_to` (in the step) when fetching from SSH-based Git repositories.
 * `git_archive` over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository is shallow-fetched and the files are extracted locally, so the server does not need to support `git archive --remote`.
-* `ssh://` URLs use the host name as written; when that name is a Host alias in `~/.ssh/config` (e.g. `Host gitolite`), the file is injected into the container via `ssh.copy_from` and honored through `GIT_SSH_COMMAND`.
+* `ssh://` URLs only need the host as written: the user, IP (and identity) are guessed from the Host block in `~/.ssh/config` (e.g. `Host gitolite` with `User`/`HostName`), so passing `.ssh` into the step (`ssh.copy_from`) is enough to reach gitolite or any unknown domain.
 * Use `token` for HTTPS-authenticated access to private repositories.
 * Use `offline` to support deterministic or disconnected builds.
 * Set `strip-components` when the archive contains nested directories you want to flatten.

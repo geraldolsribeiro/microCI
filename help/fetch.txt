@@ -59,9 +59,9 @@
   • [38;2;80;250;123mgit_archive[m over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository
   is shallow-fetched and the files are extracted locally, so the server does not need to support
   [38;2;80;250;123mgit archive --remote[m.
-  • [38;2;80;250;123mssh://[m URLs use the host name as written; when that name is a Host alias in [38;2;80;250;123m~/.ssh/config[m (e.g.
-  [38;2;80;250;123mHost gitolite[m), the file is injected into the container via [38;2;80;250;123mssh.copy_from[m and honored through
-  [38;2;80;250;123mGIT_SSH_COMMAND[m.
+  • [38;2;80;250;123mssh://[m URLs only need the host as written: the user, IP (and identity) are guessed from the
+  Host block in [38;2;80;250;123m~/.ssh/config[m (e.g. [38;2;80;250;123mHost gitolite[m with [38;2;80;250;123mUser[m/[38;2;80;250;123mHostName[m), so passing [38;2;80;250;123m.ssh[m into the
+  step ([38;2;80;250;123mssh.copy_from[m) is enough to reach gitolite or any unknown domain.
   • Use [38;2;80;250;123mtoken[m for HTTPS-authenticated access to private repositories.
   • Use [38;2;80;250;123moffline[m to support deterministic or disconnected builds.
   • Set [38;2;80;250;123mstrip-components[m when the archive contains nested directories you want to flatten.
