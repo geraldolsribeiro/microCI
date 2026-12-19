@@ -11,6 +11,7 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 * **Extract files from a Git archive** — download a repository archive and extract only the required paths. Useful for a small subset of a large repository.
 * **Fetch from GitHub repositories** — download source content from GitHub using a branch, tag, or offline archive. Useful for reproducible dependency retrieval.
 * **Private repositories** — authenticate with SSH keys or tokens when downloading protected content.
+* **SSH Git servers, including gitolite** — fetch from any Git server reachable over SSH, such as `ssh://gitolite/intmain/GrDateTime` with the host name resolved by private DNS; repositories are shallow-fetched locally, so servers without `git-upload-archive` support work too.
 * **Offline fallback** — use a local archive when network access is unavailable. Useful for air-gapped or cached builds.
 * **Path filtering and globbing** — extract specific files using path patterns such as `include/*.h` or `lib/*.so`.
 
@@ -25,7 +26,7 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 | `name`                     | string, required. Must be `fetch`.                                                                                    |
 | `target`                   | string, optional. Default destination directory for fetched files (default `external/include`); overridable per item. |
 | `items`                    | array, required. List of files or archives to fetch. Each item requires one of `git_archive`, `url` or `github`.      |
-| `items[].git_archive`      | string, conditional. Git repository URL to archive and extract.                                                       |
+| `items[].git_archive`      | string, conditional. Git repository URL to archive and extract (HTTPS, SSH `git@host:path`, or `ssh://host/path`).  |
 | `items[].url`              | string, conditional. Direct URL to a single file.                                                                     |
 | `items[].github`           | string, conditional. GitHub repository specifier in the form `owner/repo ref`.                                        |
 | `items[].target`           | string, optional. Destination directory for the specific item.                                                        |
@@ -38,6 +39,8 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 ### Configuration notes
 
 * Use `ssh.copy_from` / `ssh.copy_to` (in the step) when fetching from SSH-based Git repositories.
+* `git_archive` over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository is shallow-fetched and the files are extracted locally, so the server does not need to support `git archive --remote`.
+* `ssh://` URLs use the host name as written; pair them with `network: host` (the default for this plugin) so private DNS entries resolve inside the container.
 * Use `token` for HTTPS-authenticated access to private repositories.
 * Use `offline` to support deterministic or disconnected builds.
 * Set `strip-components` when the archive contains nested directories you want to flatten.
@@ -68,6 +71,10 @@ steps:
             - test/help.txt
         - url: https://raw.githubusercontent.com/adishavit/argh/master/argh.h
           target: /tmp/include
+        - git_archive: ssh://gitolite/intmain/Common # gitolite server, host resolved by private DNS
+          target: ./
+          files:
+            - AGENTS_COMMON.md
         - github: adishavit/argh master
 ```
 
