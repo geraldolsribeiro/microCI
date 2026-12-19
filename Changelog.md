@@ -9,6 +9,8 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+## [v0.59.1] - 2026-12-20
+
 ### Changed
 
 - Refreshed the bundled microci-editor web UI to v0.4.4.
@@ -959,7 +961,8 @@ tagged release. Latest changes on top.
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.59.0...HEAD
+[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.59.1...HEAD
+[v0.59.1]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.1
 [v0.59.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.0
 [v0.58.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.58.0
 [v0.57.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.57.0
