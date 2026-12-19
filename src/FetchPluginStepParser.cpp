@@ -263,7 +263,7 @@ void FetchPluginStepParser::parseGitArchive(const YAML::Node &item, json &data) 
         data);
   } else {
     // Remote Git servers such as gitolite (e.g. ssh://gitolite/intmain/GrDateTime,
-    // with the host name resolved through private DNS) usually do not support
+    // where the host name is a Host alias in ~/.ssh/config) usually do not support
     // git-upload-archive, so `git archive --remote=` fails against them.
     // Shallow-fetch the repository and archive locally instead: this only
     // requires the universal git-upload-pack operation.

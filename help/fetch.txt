@@ -17,8 +17,8 @@
   offline archive. Useful for reproducible dependency retrieval.
   • [38;2;255;184;108;1mPrivate repositories[m — authenticate with SSH keys or tokens when downloading protected content.
   • [38;2;255;184;108;1mSSH Git servers, including gitolite[m — fetch from any Git server reachable over SSH, such as
-  [38;2;80;250;123mssh://gitolite/intmain/GrDateTime[m with the host name resolved by private DNS; repositories are
-  shallow-fetched locally, so servers without [38;2;80;250;123mgit-upload-archive[m support work too.
+  [38;2;80;250;123mssh://gitolite/intmain/GrDateTime[m where [38;2;80;250;123mgitolite[m is a Host alias in [38;2;80;250;123m~/.ssh/config[m; repositories
+  are shallow-fetched locally, so servers without [38;2;80;250;123mgit-upload-archive[m support work too.
   • [38;2;255;184;108;1mOffline fallback[m — use a local archive when network access is unavailable. Useful for air-
   gapped or cached builds.
   • [38;2;255;184;108;1mPath filtering and globbing[m — extract specific files using path patterns such as [38;2;80;250;123minclude/*.h[m
@@ -59,8 +59,9 @@
   • [38;2;80;250;123mgit_archive[m over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository
   is shallow-fetched and the files are extracted locally, so the server does not need to support
   [38;2;80;250;123mgit archive --remote[m.
-  • [38;2;80;250;123mssh://[m URLs use the host name as written; pair them with [38;2;80;250;123mnetwork: host[m (the default for this
-  plugin) so private DNS entries resolve inside the container.
+  • [38;2;80;250;123mssh://[m URLs use the host name as written; when that name is a Host alias in [38;2;80;250;123m~/.ssh/config[m (e.g.
+  [38;2;80;250;123mHost gitolite[m), the file is injected into the container via [38;2;80;250;123mssh.copy_from[m and honored through
+  [38;2;80;250;123mGIT_SSH_COMMAND[m.
   • Use [38;2;80;250;123mtoken[m for HTTPS-authenticated access to private repositories.
   • Use [38;2;80;250;123moffline[m to support deterministic or disconnected builds.
   • Set [38;2;80;250;123mstrip-components[m when the archive contains nested directories you want to flatten.
@@ -90,8 +91,8 @@
                 - test/help.txt
             - [38;5;212murl[0m: https://raw.githubusercontent.com/adishavit/argh/master/argh.h
               [38;5;212mtarget[0m: /tmp/include
-            - [38;5;212mgit_archive[0m: ssh://gitolite/intmain/Common [38;5;61m# gitolite server, host resolved by[m
-  [38;5;61mprivate DNS[0m
+            - [38;5;212mgit_archive[0m: ssh://gitolite/intmain/Common [38;5;61m# gitolite server; host alias from ~/.[m
+  [38;5;61mssh/config[0m
               [38;5;212mtarget[0m: ./
               [38;5;212mfiles[0m:
                 - AGENTS_COMMON.md

@@ -47,7 +47,7 @@ steps:
           strip-components: 2 # Remove two directory levels from extracted files
           files:
             - path1/path2/lib/*.so # Final file will be /tmp/lib/lib/*.so
-        - git_archive: ssh://gitolite/intmain/Common # Fetch via SSH from a gitolite server; the host name is resolved by DNS
+        - git_archive: ssh://gitolite/intmain/Common # Fetch via SSH from a gitolite server; the host alias comes from ~/.ssh/config
           target: ./
           files:
             - AGENTS_COMMON.md

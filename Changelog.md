@@ -13,8 +13,8 @@ tagged release. Latest changes on top.
 
 - The `fetch` plugin now supports Git servers reachable over SSH that do not
   implement `git-upload-archive`, such as gitolite: `git_archive` accepts
-  URLs like `ssh://gitolite/intmain/GrDateTime` with the host name resolved
-  by private DNS (#160).
+  URLs like `ssh://gitolite/intmain/GrDateTime` where the host is a Host
+  alias in `~/.ssh/config` (#160).
 - New step-level `if:` guard property: when the condition is false the step
   prints `SKIP (if condition not met)`, is recorded as skipped in the JSON
   output and the pipeline continues. Accepts context expressions
