@@ -38,7 +38,8 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 
 ### Configuration notes
 
-* Use `ssh.copy_from` / `ssh.copy_to` (in the step) when fetching from SSH-based Git repositories.
+* Pass the host `~/.ssh` into the step with `ssh.copy_from`: the injected `~/.ssh/config` and `known_hosts` are honored through `GIT_SSH_COMMAND` (`-F /.microCI_ssh/config`), independently of the user running `git` inside the container. Set `ssh.format` when the private key name differs from the default `id_rsa` (e.g. `format: id_ed25519`).
+* Alternatively use `ssh.copy_to` to copy `.ssh` to the git user's home inside the container; it must match the user running `git` — the default image runs as root (`HOME=/root`), so `copy_to: "/root/.ssh"` there.
 * `git_archive` over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository is shallow-fetched and the files are extracted locally, so the server does not need to support `git archive --remote`.
 * `ssh://` URLs only need the host as written: the user, IP (and identity) are guessed from the Host block in `~/.ssh/config` (e.g. `Host gitolite` with `User`/`HostName`), so passing `.ssh` into the step (`ssh.copy_from`) is enough to reach gitolite or any unknown domain.
 * Use `token` for HTTPS-authenticated access to private repositories.
@@ -57,8 +58,8 @@ steps:
     envs:
       DISABLE_WELCOME_MESSAGE: "true"   # default environment variable
     ssh:
-      copy_from: "${HOME}/.ssh"
-      copy_to: "/home/bitnami/.ssh"
+      copy_from: "${HOME}/.ssh"  # honored via GIT_SSH_COMMAND (-F /.microCI_ssh/config)
+      format: id_ed25519         # private key name when it is not id_rsa
     plugin:
       name: "fetch"
       target: include
