@@ -262,10 +262,19 @@ void FetchPluginStepParser::parseGitArchive(const YAML::Node &item, json &data) 
            && tar -C {{ TARGET }}{{ STRIP_COMPONENTS }} -vxf {{ GIT_REMOTE }} {{ FILES }} 2>&1)",
         data);
   } else {
+    // Remote Git servers such as gitolite (e.g. ssh://gitolite/intmain/GrDateTime,
+    // where the host name is a Host alias in ~/.ssh/config) usually do not support
+    // git-upload-archive, so `git archive --remote=` fails against them.
+    // Shallow-fetch the repository and archive locally instead: this only
+    // requires the universal git-upload-pack operation.
     mMicroCI->Script() << inja::render(
         R"( \
-           && git archive --format=tar --remote={{ GIT_REMOTE }} {{ GIT_TAG }} {{ FILES }} \
-             | tar -C {{ TARGET }}{{ STRIP_COMPONENTS }} -vxf - 2>&1)",
+           && rm -rf {{ WORKSPACE }}/.microCI_fetch_tmp \
+           && git init -q {{ WORKSPACE }}/.microCI_fetch_tmp \
+           && git -C {{ WORKSPACE }}/.microCI_fetch_tmp fetch -q --depth=1 {{ GIT_REMOTE }} {{ GIT_TAG }} \
+           && git -C {{ WORKSPACE }}/.microCI_fetch_tmp archive --format=tar FETCH_HEAD {{ FILES }} \
+             | tar -C {{ TARGET }}{{ STRIP_COMPONENTS }} -vxf - 2>&1 \
+           && rm -rf {{ WORKSPACE }}/.microCI_fetch_tmp)",
         data);
   }
 }

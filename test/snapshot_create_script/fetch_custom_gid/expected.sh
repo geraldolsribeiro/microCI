@@ -414,18 +414,30 @@ function step_download_external_files_into_the_project() {
            ; echo 'chown item target' \
            ; chown $(id -u):1213 -Rv /tmp/ \
            && mkdir -p /tmp/include/ \
-           && git archive --format=tar --remote=git@gitlabcorp.xyz.com.br:group/repo.git HEAD 'README.md' 'include/*.h'  \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
+           && git init -q /microci_workspace/.microCI_fetch_tmp \
+           && git -C /microci_workspace/.microCI_fetch_tmp fetch -q --depth=1 git@gitlabcorp.xyz.com.br:group/repo.git HEAD \
+           && git -C /microci_workspace/.microCI_fetch_tmp archive --format=tar FETCH_HEAD 'README.md' 'include/*.h'  \
              | tar -C /tmp/include/ -vxf - 2>&1 \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
            ; echo 'chown item target' \
            ; chown $(id -u):1213 -Rv /tmp/include/ \
            && mkdir -p /tmp/lib/ \
-           && git archive --format=tar --remote=git@gitlabcorp.xyz.com.br:group/repo.git master 'lib/*.so'  \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
+           && git init -q /microci_workspace/.microCI_fetch_tmp \
+           && git -C /microci_workspace/.microCI_fetch_tmp fetch -q --depth=1 git@gitlabcorp.xyz.com.br:group/repo.git master \
+           && git -C /microci_workspace/.microCI_fetch_tmp archive --format=tar FETCH_HEAD 'lib/*.so'  \
              | tar -C /tmp/lib/ -vxf - 2>&1 \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
            ; echo 'chown item target' \
            ; chown $(id -u):1213 -Rv /tmp/lib/ \
            && mkdir -p /tmp/lib/ \
-           && git archive --format=tar --remote=git@gitlabcorp.xyz.com.br:group/repo.git master 'path1/path2/lib/*.so'  \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
+           && git init -q /microci_workspace/.microCI_fetch_tmp \
+           && git -C /microci_workspace/.microCI_fetch_tmp fetch -q --depth=1 git@gitlabcorp.xyz.com.br:group/repo.git master \
+           && git -C /microci_workspace/.microCI_fetch_tmp archive --format=tar FETCH_HEAD 'path1/path2/lib/*.so'  \
              | tar -C /tmp/lib/ --strip-components=2 -vxf - 2>&1 \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
            ; echo 'chown item target' \
            ; chown $(id -u):1213 -Rv /tmp/lib/ \
            && mkdir -p /tmp/include \
@@ -539,13 +551,21 @@ function step_download_external_files_into_the_project() {
            && chmod 600 /home/bitnami/.ssh/id_* 2>&1 \
            && chmod 644 /home/bitnami/.ssh/id_*.pub 2>&1 \
            && mkdir -p /tmp/include/ \
-           && git archive --format=tar --remote=git@gitlabcorp.xyz.com.br:group/repo.git master 'README.md' 'include/*.h'  \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
+           && git init -q /microci_workspace/.microCI_fetch_tmp \
+           && git -C /microci_workspace/.microCI_fetch_tmp fetch -q --depth=1 git@gitlabcorp.xyz.com.br:group/repo.git master \
+           && git -C /microci_workspace/.microCI_fetch_tmp archive --format=tar FETCH_HEAD 'README.md' 'include/*.h'  \
              | tar -C /tmp/include/ -vxf - 2>&1 \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
            ; echo 'chown item target' \
            ; chown $(id -u):$(id -g) -Rv /tmp/include/ \
            && mkdir -p /tmp/lib/ \
-           && git archive --format=tar --remote=git@gitlabcorp.xyz.com.br:group/repo.git master 'lib/*.so'  \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
+           && git init -q /microci_workspace/.microCI_fetch_tmp \
+           && git -C /microci_workspace/.microCI_fetch_tmp fetch -q --depth=1 git@gitlabcorp.xyz.com.br:group/repo.git master \
+           && git -C /microci_workspace/.microCI_fetch_tmp archive --format=tar FETCH_HEAD 'lib/*.so'  \
              | tar -C /tmp/lib/ -vxf - 2>&1 \
+           && rm -rf /microci_workspace/.microCI_fetch_tmp \
            ; echo 'chown item target' \
            ; chown $(id -u):$(id -g) -Rv /tmp/lib/ \
            && mkdir -p /tmp/include \

@@ -11,6 +11,10 @@ tagged release. Latest changes on top.
 
 ### Added
 
+- The `fetch` plugin now supports Git servers reachable over SSH that do not
+  implement `git-upload-archive`, such as gitolite: `git_archive` accepts
+  URLs like `ssh://gitolite/intmain/GrDateTime` where the host is a Host
+  alias in `~/.ssh/config` (#160).
 - New step-level `if:` guard property: when the condition is false the step
   prints `SKIP (if condition not met)`, is recorded as skipped in the JSON
   output and the pipeline continues. Accepts context expressions
@@ -19,6 +23,13 @@ tagged release. Latest changes on top.
   tests, or a verbatim raw shell condition for full power. `microCI -l`
   shows statically disabled steps (`if: false`) with the `[SKIP]`
   decorator.
+
+### Changed
+
+- `git_archive` of non-GitHub remotes (SSH and other Git servers) is now
+  performed with a shallow `git fetch` followed by a local `git archive`,
+  instead of `git archive --remote=`, which requires server-side support
+  that many Git servers (e.g. gitolite) lack.
 
 ## [v0.58.0] - 2026-12-18
 

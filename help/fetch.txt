@@ -16,6 +16,9 @@
   • [38;2;255;184;108;1mFetch from GitHub repositories[m — download source content from GitHub using a branch, tag, or
   offline archive. Useful for reproducible dependency retrieval.
   • [38;2;255;184;108;1mPrivate repositories[m — authenticate with SSH keys or tokens when downloading protected content.
+  • [38;2;255;184;108;1mSSH Git servers, including gitolite[m — fetch from any Git server reachable over SSH, such as
+  [38;2;80;250;123mssh://gitolite/intmain/GrDateTime[m where [38;2;80;250;123mgitolite[m is a Host alias in [38;2;80;250;123m~/.ssh/config[m; repositories
+  are shallow-fetched locally, so servers without [38;2;80;250;123mgit-upload-archive[m support work too.
   • [38;2;255;184;108;1mOffline fallback[m — use a local archive when network access is unavailable. Useful for air-
   gapped or cached builds.
   • [38;2;255;184;108;1mPath filtering and globbing[m — extract specific files using path patterns such as [38;2;80;250;123minclude/*.h[m
@@ -34,7 +37,8 @@
                             │ (default [38;2;80;250;123mexternal/include[m); overridable per item.
    [38;2;80;250;123mitems[m                    │ array, required. List of files or archives to fetch. Each item
                             │ requires one of [38;2;80;250;123mgit_archive[m, [38;2;80;250;123murl[m or [38;2;80;250;123mgithub[m.
-   [38;2;80;250;123mitems[].git_archive[m      │ string, conditional. Git repository URL to archive and extract.
+   [38;2;80;250;123mitems[].git_archive[m      │ string, conditional. Git repository URL to archive and extract
+                            │ (HTTPS, SSH [38;2;80;250;123mgit@host:path[m, or [38;2;80;250;123mssh://host/path[m).
    [38;2;80;250;123mitems[].url[m              │ string, conditional. Direct URL to a single file.
    [38;2;80;250;123mitems[].github[m           │ string, conditional. GitHub repository specifier in the form
                             │ [38;2;80;250;123mowner/repo ref[m.
@@ -51,7 +55,19 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
 
-  • Use [38;2;80;250;123mssh.copy_from[m / [38;2;80;250;123mssh.copy_to[m (in the step) when fetching from SSH-based Git repositories.
+  • Pass the host [38;2;80;250;123m~/.ssh[m into the step with [38;2;80;250;123mssh.copy_from[m: the injected [38;2;80;250;123m~/.ssh/config[m and
+  [38;2;80;250;123mknown_hosts[m are honored through [38;2;80;250;123mGIT_SSH_COMMAND[m ([38;2;80;250;123m-F /.microCI_ssh/config[m), independently of the
+  user running [38;2;80;250;123mgit[m inside the container. Set [38;2;80;250;123mssh.format[m when the private key name differs from the
+  default [38;2;80;250;123mid_rsa[m (e.g. [38;2;80;250;123mformat: id_ed25519[m).
+  • Alternatively use [38;2;80;250;123mssh.copy_to[m to copy [38;2;80;250;123m.ssh[m to the git user's home inside the container; it
+  must match the user running [38;2;80;250;123mgit[m — the default image runs as root ([38;2;80;250;123mHOME=/root[m), so [38;2;80;250;123mcopy_to:[m
+  [38;2;80;250;123m"/root/.ssh"[m there.
+  • [38;2;80;250;123mgit_archive[m over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository
+  is shallow-fetched and the files are extracted locally, so the server does not need to support
+  [38;2;80;250;123mgit archive --remote[m.
+  • [38;2;80;250;123mssh://[m URLs only need the host as written: the user, IP (and identity) are guessed from the
+  Host block in [38;2;80;250;123m~/.ssh/config[m (e.g. [38;2;80;250;123mHost gitolite[m with [38;2;80;250;123mUser[m/[38;2;80;250;123mHostName[m), so passing [38;2;80;250;123m.ssh[m into the
+  step ([38;2;80;250;123mssh.copy_from[m) is enough to reach gitolite or any unknown domain.
   • Use [38;2;80;250;123mtoken[m for HTTPS-authenticated access to private repositories.
   • Use [38;2;80;250;123moffline[m to support deterministic or disconnected builds.
   • Set [38;2;80;250;123mstrip-components[m when the archive contains nested directories you want to flatten.
@@ -67,8 +83,8 @@
         [38;5;212menvs[0m:
           [38;5;212mDISABLE_WELCOME_MESSAGE[0m: [38;5;228m"true"[0m   [38;5;61m# default environment variable[0m
         [38;5;212mssh[0m:
-          [38;5;212mcopy_from[0m: [38;5;228m"${HOME}/.ssh"[0m
-          [38;5;212mcopy_to[0m: [38;5;228m"/home/bitnami/.ssh"[0m
+          [38;5;212mcopy_from[0m: [38;5;228m"${HOME}/.ssh"[0m  [38;5;61m# honored via GIT_SSH_COMMAND (-F /.microCI_ssh/config)[0m
+          [38;5;212mformat[0m: id_ed25519         [38;5;61m# private key name when it is not id_rsa[0m
         [38;5;212mplugin[0m:
           [38;5;212mname[0m: [38;5;228m"fetch"[0m
           [38;5;212mtarget[0m: include
@@ -81,6 +97,11 @@
                 - test/help.txt
             - [38;5;212murl[0m: https://raw.githubusercontent.com/adishavit/argh/master/argh.h
               [38;5;212mtarget[0m: /tmp/include
+            - [38;5;212mgit_archive[0m: ssh://gitolite/intmain/Common [38;5;61m# gitolite server; host alias from ~/.[m
+  [38;5;61mssh/config[0m
+              [38;5;212mtarget[0m: ./
+              [38;5;212mfiles[0m:
+                - AGENTS_COMMON.md
             - [38;5;212mgithub[0m: adishavit/argh master
 
   [38;2;189;147;249;1m## [m[38;2;189;147;249;1mUsage[m[38;2;189;147;249;1m guidance[m
@@ -115,23 +136,105 @@
 
    Field       │ Description
   ─────────────┼──────────────────────────────────────────────────────────────────────────────────
-   [38;2;80;250;123mname[m        │ string; required. Shown by [38;2;80;250;123mmicroCI -l[m, used in logs
-   [38;2;80;250;123mdescription[m │ string. Free text, stored in the observability db
-   [38;2;80;250;123mdocker[m      │ string; default global [38;2;80;250;123mdocker:[m or [38;2;80;250;123mdebian:stable-slim[m. Image used for the step
-               │ container
-   [38;2;80;250;123mnetwork[m     │ [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m. [38;2;80;250;123mbridge[m/[38;2;80;250;123mhost[m when the step needs network
-               │ (fetch, apt, git push)
-   [38;2;80;250;123mrun_as[m      │ [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m in templates. User id inside the container
-   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ string; default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m. Custom ownership for outputs
-   [38;2;80;250;123menvs[m        │ map. Values may reference [38;2;80;250;123m${VAR}[m from [38;2;80;250;123m.env[m, [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
-   [38;2;80;250;123mvolumes[m     │ list of [38;2;80;250;123m{source, destination, mode}[m. [38;2;80;250;123mmode: rw[m (or ro); host paths mounted in the
-               │ container
-   [38;2;80;250;123mdevices[m     │ list of strings. E.g. [38;2;80;250;123m"/dev/dri/"[m; passed to docker
-   [38;2;80;250;123mprivileged[m  │ bool; default [38;2;80;250;123mfalse[m. Needed for picotool USB access
-   [38;2;80;250;123mssh[m         │ map [38;2;80;250;123m{copy_from, copy_to, format}[m. Inject SSH keys; [38;2;80;250;123mformat: "id_ed25519"[m etc.;
-               │ with only [38;2;80;250;123mformat[m, the key is mounted from the default location for git ops
-   [38;2;80;250;123monly[m        │ string tag. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal
-               │ runs
+   [38;2;80;250;123mname[m        │ required. Step name shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mdescription[m │ optional. Step description
+   [38;2;80;250;123mdocker[m      │ optional. Docker image used by the step.
+   [38;2;80;250;123mnetwork[m     │ optional. Network visibility. [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m.
+   [38;2;80;250;123mrun_as[m      │ optional. User id inside the container. [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m.
+   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ optional. Custom ownership for outputs. Default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m.
+   [38;2;80;250;123menvs[m        │ optional. Environment variables. Values may reference [38;2;80;250;123m${VAR}[m from files: [38;2;80;250;123m.env[m,
+               │ [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
+   [38;2;80;250;123mvolumes[m     │ optional. List of [38;2;80;250;123m{source, destination, mode}[m. Host paths mounted in the
+               │ container. [38;2;80;250;123mmode:[m shall be [38;2;80;250;123mrw[m or [38;2;80;250;123mro[m.
+   [38;2;80;250;123mdevices[m     │ optional. List of devices exposed to the container; e.g. [38;2;80;250;123m/dev/dri/[m
+   [38;2;80;250;123mprivileged[m  │ optional. Privileged mode; default [38;2;80;250;123mfalse[m.
+   [38;2;80;250;123mssh[m         │ optional. Inject the host [38;2;80;250;123m~/.ssh[m into the container for SSH-based operations.
+               │ See [38;2;255;121;198mSSH access[1][m.
+   [38;2;80;250;123monly[m        │ optional. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal runs
+   [38;2;80;250;123mif[m          │ optional. Runtime guard; when false the step prints [38;2;80;250;123mSKIP (if condition not met)[m
+               │ and the pipeline continues
+
+  [38;2;255;121;198m[1]: SSH access[m [38;2;139;233;253;4m#ssh-access[m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSSH access ([m[38;2;80;250;123;1mssh:[m[38;2;189;147;249;1m)[m
+
+  The [38;2;80;250;123mssh[m field injects the host [38;2;80;250;123m~/.ssh[m directory into the container so operations
+  inside the step can authenticate over SSH (e.g. the [38;2;80;250;123mfetch[m plugin with [38;2;80;250;123mssh://[m URLs,
+  or [38;2;80;250;123mbash[m steps that push through SSH).
+
+   Key       │ Description
+  ───────────┼────────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mcopy_from[m │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it, [38;2;80;250;123mGIT_SSH_COMMAND[m uses the
+             │ injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F /.microCI_ssh/config[m), so Host aliases, users
+             │ and IPs resolve exactly as on the host.
+   [38;2;80;250;123mcopy_to[m   │ Optional. Copies the injected files to this container directory (e.g. [38;2;80;250;123m/root/.ssh[m).
+             │ Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must be the SSH directory of
+             │ the user running the command inside the container.
+   [38;2;80;250;123mformat[m    │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m. Default [38;2;80;250;123mid_rsa[m
+             │ (e.g. [38;2;80;250;123mid_ed25519[m).
+
+  Notes:
+
+  • The host needs a [38;2;80;250;123m~/.ssh/config[m file (microCI checks it at startup); it is where Host
+  aliases like [38;2;80;250;123mHost gitolite[m (with [38;2;80;250;123mUser[m/[38;2;80;250;123mHostName[m/[38;2;80;250;123mIdentityFile[m) are defined.
+  • To fetch [38;2;80;250;123mssh://gitolite/...[m style URLs, [38;2;80;250;123mcopy_from[m alone is enough: the alias is
+  resolved from the injected [38;2;80;250;123m~/.ssh/config[m through [38;2;80;250;123mGIT_SSH_COMMAND[m, independently of
+  the user running [38;2;80;250;123mgit[m inside the container.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mConditional steps ([m[38;2;80;250;123;1mif[m[38;2;189;147;249;1m)[m
+
+  The [38;2;80;250;123mif:[m property evaluates at runtime: when the condition is false the step is
+  recorded as [38;2;255;184;108;1mskipped[m (same JSON status as [38;2;80;250;123mplugin.name: skip[m) and the pipeline
+  continues with the next step. [38;2;80;250;123mplugin.name: skip[m disables a step statically;
+  [38;2;80;250;123mif:[m guards it conditionally.
+
+  [38;2;80;250;123mif:[m accepts two styles:
+
+  1. [38;2;255;184;108;1mContext expressions[m — when the value contains [38;2;80;250;123menv.[m, [38;2;80;250;123mgit.[m, [38;2;80;250;123m==[m, [38;2;80;250;123m!=[m,
+  [38;2;80;250;123m&&[m, [38;2;80;250;123m||[m or starts with [38;2;80;250;123m![m, microCI translates it into a shell test:
+    • [38;2;80;250;123menv.NAME[m reads the environment variable [38;2;80;250;123mNAME[m
+    • [38;2;80;250;123mgit.branch[m, [38;2;80;250;123mgit.commitSha[m, [38;2;80;250;123mgit.origin[m, [38;2;80;250;123mgit.commitMsg[m
+    • [38;2;80;250;123m'single'[m / [38;2;80;250;123m"double"[m quoted literals, [38;2;80;250;123m==[m, [38;2;80;250;123m!=[m, [38;2;80;250;123m&&[m, [38;2;80;250;123m||[m, leading [38;2;80;250;123m![m
+    • parentheses are not supported; unbalanced quotes are rejected
+  2. [38;2;255;184;108;1mRaw shell[m — anything else is passed verbatim, so you write the full
+  shell condition yourself.
+
+    [38;5;212msteps[0m:
+      [38;5;61m# 1. Only in a specific branch[0m
+      - [38;5;212mname[0m: [38;5;228m"Publish docs on main only"[0m
+        [38;5;212mif[0m: git.branch == 'main'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: mkdocs-material
+
+      [38;5;61m# 2. Env var defined and matching an expected value[0m
+      - [38;5;212mname[0m: [38;5;228m"Deploy to production"[0m
+        [38;5;212mif[0m: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: git-deploy
+
+      [38;5;61m# 3. Nightly/scheduled runs (the CI system sets the variable)[0m
+      - [38;5;212mname[0m: [38;5;228m"Nightly full build"[0m
+        [38;5;212mif[0m: env.NIGHTLY == 'true'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: golang
+
+      [38;5;61m# 4. Never publish a '[skip ci]' commit[0m
+      - [38;5;212mname[0m: [38;5;228m"Announce release"[0m
+        [38;5;212mif[0m: git.commitMsg != '[skip ci] announce'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 5. Only on a specific hostname (dedicated build agent)[0m
+      - [38;5;212mname[0m: [38;5;228m"Flash device"[0m
+        [38;5;212mif[0m: [38;5;228m'[ "$(hostname)" = "build-agent-01" ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 6. Only if a file exists[0m
+      - [38;5;212mname[0m: [38;5;228m"Package artifacts"[0m
+        [38;5;212mif[0m: [38;5;228m'[ -f dist/release.tar.zst ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
 

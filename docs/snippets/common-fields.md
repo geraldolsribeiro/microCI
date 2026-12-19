@@ -21,7 +21,7 @@ steps:                          # required; a list of steps
 
 | Field         | Description                                                                                                           |
 | ------------- | ----------------------------------------------------------------                                                      |
-| `name`        | required. Step name shown by `microCI -l`, used in logs                                                               |
+| `name`        | **required**. Step name shown by `microCI -l`, used in logs                                                           |
 | `description` | optional. Step description                                                                                            |
 | `docker`      | optional. Docker image used by the step.                                                                              |
 | `network`     | optional. Network visibility. `none` \| `bridge` \| `host`; default `none`.                                           |
@@ -31,9 +31,29 @@ steps:                          # required; a list of steps
 | `volumes`     | optional. List of `{source, destination, mode}`. Host paths mounted in the container. `mode:` shall be `rw` or `ro`.  |
 | `devices`     | optional. List of devices exposed to the container; e.g. `/dev/dri/`                                                  |
 | `privileged`  | optional. Privileged mode; default `false`.                                                                           |
-| `ssh`         | optional. Inject SSH key to container. `{copy_from, copy_to, format}`.                                                |
+| `ssh`         | optional. Inject the host `~/.ssh` into the container for SSH-based operations. See [SSH access](#ssh-access).        |
 | `only`        | optional. Step runs ONLY via `microCI -O <tag>`; otherwise skipped in normal runs                                     |
 | `if`          | optional. Runtime guard; when false the step prints `SKIP (if condition not met)` and the pipeline continues          |
+
+#### SSH access (`ssh:`)
+
+The `ssh` field injects the host `~/.ssh` directory into the container so operations
+inside the step can authenticate over SSH (e.g. the `fetch` plugin with `ssh://` URLs,
+or `bash` steps that push through SSH).
+
+| Key         | Description                                                                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `copy_from` | Host directory to inject (usually `${HOME}/.ssh`). With it, `GIT_SSH_COMMAND` uses the injected `config` and `known_hosts` (`-F /.microCI_ssh/config`), so Host aliases, users and IPs resolve exactly as on the host. |
+| `copy_to`   | Optional. Copies the injected files to this container directory (e.g. `/root/.ssh`). Use it when a tool ignores `GIT_SSH_COMMAND`; the path must be the SSH directory of the user running the command inside the container. |
+| `format`    | Private key file name inside `copy_from`, used by `GIT_SSH_COMMAND`. Default `id_rsa` (e.g. `id_ed25519`).                                                                                                                   |
+
+Notes:
+
+* The host needs a `~/.ssh/config` file (microCI checks it at startup); it is where Host
+  aliases like `Host gitolite` (with `User`/`HostName`/`IdentityFile`) are defined.
+* To fetch `ssh://gitolite/...` style URLs, `copy_from` alone is enough: the alias is
+  resolved from the injected `~/.ssh/config` through `GIT_SSH_COMMAND`, independently of
+  the user running `git` inside the container.
 
 #### Conditional steps (`if`)
 
@@ -58,32 +78,38 @@ steps:
   # 1. Only in a specific branch
   - name: "Publish docs on main only"
     if: git.branch == 'main'
-    plugin: {name: mkdocs-material}
+    plugin:
+      name: mkdocs-material
 
   # 2. Env var defined and matching an expected value
   - name: "Deploy to production"
     if: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
-    plugin: {name: git-deploy}
+    plugin:
+      name: git-deploy
 
   # 3. Nightly/scheduled runs (the CI system sets the variable)
   - name: "Nightly full build"
     if: env.NIGHTLY == 'true'
-    plugin: {name: golang}
+    plugin:
+      name: golang
 
   # 4. Never publish a '[skip ci]' commit
   - name: "Announce release"
     if: git.commitMsg != '[skip ci] announce'
-    plugin: {name: bash}
+    plugin:
+      name: bash
 
   # 5. Only on a specific hostname (dedicated build agent)
   - name: "Flash device"
     if: '[ "$(hostname)" = "build-agent-01" ]'
-    plugin: {name: bash}
+    plugin:
+      name: bash
 
   # 6. Only if a file exists
   - name: "Package artifacts"
     if: '[ -f dist/release.tar.zst ]'
-    plugin: {name: bash}
+    plugin:
+      name: bash
 ```
 
 #### Workspace
