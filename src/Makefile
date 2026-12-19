@@ -102,7 +102,10 @@ CXXFLAGS+= -std=c++20
 # Git build info baked into the binary: an exact tag match (v<version>) marks a
 # release build; anything else (e.g. v0.58.0-14-g4f72b06 or <hash>) is a dev
 # build and gets an extra line in the banner. Empty outside a git checkout.
-MICROCI_GIT_INFO=$(shell git describe --tags --always --dirty 2>/dev/null)
+# safe.directory='*': CI builds inside a container where the workspace is
+# owned by a different uid than the build user; without it git refuses with
+# "dubious ownership" and the build info would silently bake as empty.
+MICROCI_GIT_INFO=$(shell git -c safe.directory='*' describe --tags --always --dirty 2>/dev/null)
 CXXFLAGS+= -DmicroCI_build_info=\"$(MICROCI_GIT_INFO)\"
 
 # ==============================================================================
