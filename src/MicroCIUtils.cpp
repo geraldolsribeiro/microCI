@@ -32,6 +32,12 @@
 #include <stdexcept>
 #include <string>
 
+// Baked in by src/Makefile (-DMICROCI_BUILD_INFO="..."); the empty fallback
+// covers builds done outside that flow (e.g. from a source tarball).
+#ifndef MICROCI_BUILD_INFO
+#define MICROCI_BUILD_INFO ""
+#endif
+
 namespace microci {
 
 using std::string;
@@ -40,14 +46,10 @@ using std::string;
 //
 // ----------------------------------------------------------------------
 auto buildInfoLabel() -> std::string {
-  // Release builds (exact v<version> tag) show the clean version only; dev
-  // builds get the git describe (e.g. v0.58.0-14-g4f72b06).
-#ifdef microCI_build_info
-  const std::string buildInfo{microCI_build_info};
-  const std::string releaseTag{std::string("v") + microCI_version};
-  if (!buildInfo.empty() && buildInfo != releaseTag) { return std::format("build: {}", buildInfo); }
-#endif
-  return {};
+  // Shown as "build: <info>" below the banner; empty when the build info is
+  // unavailable (e.g. built outside a git checkout).
+  const std::string buildInfo{MICROCI_BUILD_INFO};
+  return buildInfo.empty() ? std::string{} : std::format("build: {}", buildInfo);
 }
 
 auto banner() -> std::string {

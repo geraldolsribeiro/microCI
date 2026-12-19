@@ -11,13 +11,12 @@ tagged release. Latest changes on top.
 
 ### Added
 
-- The banner now shows a `build:` line with the git describe (`vX.Y.Z-N-g<hash>`) for
-  non-tagged dev builds, both in `microCI --help` and in the pipeline welcome box
-  printed by generated scripts; release builds from an exact `v*` tag keep the
-  clean version only.
-
-### Added
-
+- The banner now shows a `build:` line with the git describe output
+  (`git describe --tags --always`), both in `microCI --help` and below the
+  pipeline welcome box that generated scripts print (the tagline stays inside
+  the box). The line is shown whenever build info is available, i.e. when
+  building from a git checkout: dev builds show `vX.Y.Z-N-g<hash>`, release
+  builds from an exact `v*` tag show the clean tag.
 - The `fetch` plugin now supports Git servers reachable over SSH that do not
   implement `git-upload-archive`, such as gitolite: `git_archive` accepts
   URLs like `ssh://gitolite/intmain/GrDateTime` where the host is a Host

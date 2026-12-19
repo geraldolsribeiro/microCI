@@ -99,14 +99,13 @@ CXXFLAGS+= -D_REENTRANT
 CXXFLAGS+= -DYAML_CPP_STATIC_DEFINE
 CXXFLAGS+= -std=c++20
 
-# Git build info baked into the binary: an exact tag match (v<version>) marks a
-# release build; anything else (e.g. v0.58.0-14-g4f72b06 or <hash>) is a dev
-# build and gets an extra line in the banner. Empty outside a git checkout.
-# safe.directory='*': CI builds inside a container where the workspace is
-# owned by a different uid than the build user; without it git refuses with
-# "dubious ownership" and the build info would silently bake as empty.
-MICROCI_GIT_INFO=$(shell git -c safe.directory='*' describe --tags --always --dirty 2>/dev/null)
-CXXFLAGS+= -DmicroCI_build_info=\"$(MICROCI_GIT_INFO)\"
+# Git build info baked into the binary and shown as "build: <info>" below the
+# banner (e.g. v0.58.0-14-g4f72b06 or a short hash). Empty outside a git
+# checkout. safe.directory='*' is defensive: in some container/CI setups the
+# workspace is owned by a different uid, which would make git refuse with
+# "dubious ownership" and silently bake the info as empty.
+MICROCI_GIT_INFO=$(shell git -c safe.directory='*' describe --tags --always 2>/dev/null)
+CXXFLAGS+= -DMICROCI_BUILD_INFO=\"$(MICROCI_GIT_INFO)\"
 
 # ==============================================================================
 # Section 3: Static Library Linking (Non-macOS ARM only)
@@ -364,8 +363,6 @@ single_compilation_unit.cpp: \
 ifeq ($(IS_LINUX),1)
 $(BIN_MICROCI):: single_compilation_unit.cpp
 	$(Q)mkdir -p ../bin/
-	$(Q)echo "Build info (make shell): [$(MICROCI_GIT_INFO)]"
-	$(Q)echo "Build info (direct git):  [$$(git -c safe.directory='*' describe --tags --always --dirty 2>&1)]"
 	$(Q)$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ -o $@ $(LDLIBS)
 	$(Q)strip --strip-all $@  # Remove all debug symbols
 ifeq ($(USE_BIN_COMPRESSION),1)

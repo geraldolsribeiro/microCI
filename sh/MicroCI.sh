@@ -38,14 +38,13 @@ OS=$(uname -s)
   echo -e "{{BLUE}}┃                          ░░░▀░░░░░░░░░░░░░                         ┃{{CLEAR}}"
   echo -e "{{BLUE}}┃                          ░░░░░░░░░░░░░░░░░                         ┃{{CLEAR}}"
   echo -e "{{BLUE}}┃                           microCI {{ VERSION }}                       ┃{{CLEAR}}"
-{% if BUILD_INFO_ON %}  echo -e "{{BLUE}}┃{{ BUILD_INFO }}┃{{CLEAR}}"
-{% endif %}  echo -e "{{BLUE}}┃           Write your pipeline once. Execute it anywhere.           ┃{{CLEAR}}"
+  echo -e "{{BLUE}}┃           Write your pipeline once. Execute it anywhere.           ┃{{CLEAR}}"
   echo -e "{{BLUE}}┃                                                                    ┃{{CLEAR}}"
   echo -e "{{BLUE}}┃                                                                    ┃{{CLEAR}}"
   echo -e "{{BLUE}}┃                        https://microci.dev/                        ┃{{CLEAR}}"
   echo -e "{{BLUE}}┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛{{CLEAR}}"
-
-  echo ""
+{% if BUILD_INFO_ON %}  echo -e "{{BLUE}}{{ BUILD_INFO }}{{CLEAR}}"
+{% endif %}  echo ""
   echo ""
 } | tee{{ APPEND_LOG_TEE_FLAG }} .microCI.log
 

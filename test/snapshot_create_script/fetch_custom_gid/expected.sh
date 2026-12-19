@@ -37,13 +37,12 @@ OS=$(uname -s)
   echo -e "[0;34m┃                          ░░░▀░░░░░░░░░░░░░                         ┃[0m"
   echo -e "[0;34m┃                          ░░░░░░░░░░░░░░░░░                         ┃[0m"
   echo -e "[0;34m┃                           microCI v9.99.9                          ┃[0m"
-  echo -e "[0;34m┃                  build: TEST                  ┃[0m"
   echo -e "[0;34m┃           Write your pipeline once. Execute it anywhere.           ┃[0m"
   echo -e "[0;34m┃                                                                    ┃[0m"
   echo -e "[0;34m┃                                                                    ┃[0m"
   echo -e "[0;34m┃                        https://microci.dev/                        ┃[0m"
   echo -e "[0;34m┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛[0m"
-
+  echo -e "[0;34mbuild: TEST[0m"
   echo ""
   echo ""
 } | tee .microCI.log
