@@ -267,14 +267,17 @@ void FetchPluginStepParser::parseGitArchive(const YAML::Node &item, json &data) 
     // git-upload-archive, so `git archive --remote=` fails against them.
     // Shallow-fetch the repository and archive locally instead: this only
     // requires the universal git-upload-pack operation.
+    // The subshell EXIT trap removes the temp directory even when the fetch
+    // fails midway, so no .microCI_fetch_tmp remnants are left behind, while
+    // the subshell exit status still propagates to the caller's && chain.
     mMicroCI->Script() << inja::render(
         R"( \
            && rm -rf {{ WORKSPACE }}/.microCI_fetch_tmp \
-           && git init -q {{ WORKSPACE }}/.microCI_fetch_tmp \
-           && git -C {{ WORKSPACE }}/.microCI_fetch_tmp fetch -q --depth=1 {{ GIT_REMOTE }} {{ GIT_TAG }} \
-           && git -C {{ WORKSPACE }}/.microCI_fetch_tmp archive --format=tar FETCH_HEAD {{ FILES }} \
-             | tar -C {{ TARGET }}{{ STRIP_COMPONENTS }} -vxf - 2>&1 \
-           && rm -rf {{ WORKSPACE }}/.microCI_fetch_tmp)",
+           && ( trap 'rm -rf {{ WORKSPACE }}/.microCI_fetch_tmp' EXIT; \
+                git init -q {{ WORKSPACE }}/.microCI_fetch_tmp \
+             && git -C {{ WORKSPACE }}/.microCI_fetch_tmp fetch -q --depth=1 {{ GIT_REMOTE }} {{ GIT_TAG }} \
+             && git -C {{ WORKSPACE }}/.microCI_fetch_tmp archive --format=tar FETCH_HEAD {{ FILES }} \
+                | tar -C {{ TARGET }}{{ STRIP_COMPONENTS }} -vxf - 2>&1 ))",
         data);
   }
 }
