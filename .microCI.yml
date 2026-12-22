@@ -216,9 +216,9 @@ steps:
         set -eu
         git config --system --add safe.directory /microci_workspace
         nix build --no-update-lock-file --out-link /tmp/microci-result .
-        rm -rf /microci_workspace/result
-        cp -aL /tmp/microci-result /microci_workspace/result
-        /microci_workspace/result/bin/microCI --version
+        rm -rf /microci_workspace/nix
+        cp -aL /tmp/microci-result /microci_workspace/nix
+        /microci_workspace/nix/bin/microCI --version
 
   - name: "Build docker image for microci_cpp_compiler"
     description: "Build docker image for microci_cpp_compiler"
