@@ -200,6 +200,20 @@ steps:
         make -C src USE_BIN_COMPRESSION=1
         chown $(id -u):$(id -g) -Rv bin/microCI
 
+  - name: "Build microCI with Nix"
+    description: "Build and smoke-test the Nix package in the official Nix container"
+    docker: "nixos/nix:2.28.3"
+    run_as: root
+    network: bridge
+    plugin:
+      name: bash
+      bash: |
+        set -euxo pipefail
+        export NIX_CONFIG="experimental-features = nix-command flakes"
+        trap 'rm -f result' EXIT
+        nix build .
+        ./result/bin/microCI --version
+
   - name: "Build docker image for microci_cpp_compiler"
     description: "Build docker image for microci_cpp_compiler"
     plugin:
