@@ -205,14 +205,18 @@ steps:
     docker: "nixos/nix:2.28.3"
     run_as: root
     network: bridge
+    envs:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: "safe.directory"
+      GIT_CONFIG_VALUE_0: "/microci_workspace"
     plugin:
       name: bash
       sh: |
         set -eu
-        export NIX_CONFIG="experimental-features = nix-command flakes"
         git config --system --add safe.directory /microci_workspace
         trap 'rm -f result' EXIT
-        nix build .
+        nix build --no-update-lock-file .
         ./result/bin/microCI --version
 
   - name: "Build docker image for microci_cpp_compiler"
