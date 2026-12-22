@@ -19,6 +19,25 @@ build:
 test:
 	$(MAKE) -C test
 
+# Nix workflow:
+#   make nix-build  - build the flake and run the packaged binary
+#   make nix-check  - evaluate the flake
+#   make nix-test   - build from source and run the test suite in nix develop
+#   make nix-dev    - open the Nix development shell
+.PHONY: nix-build nix-check nix-test nix-dev
+nix-build:
+	nix build .
+	./result/bin/microCI --version
+
+nix-check:
+	nix flake check
+
+nix-test:
+	nix develop -c bash -c 'make -C src clean all USE_BIN_COMPRESSION=0 && bin/microCI --version && make -C test'
+
+nix-dev:
+	nix develop
+
 microci.equivs:
 	equivs-control $@
 
