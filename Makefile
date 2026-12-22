@@ -33,7 +33,7 @@ nix-check:
 	nix flake check
 
 nix-test:
-	nix develop -c bash -c 'make -C src clean all USE_BIN_COMPRESSION=0 && bin/microCI --version && make -C test'
+	nix develop -c bash -c 'make -C src clean all USE_BIN_COMPRESSION=0 USE_STATIC_LINKING=0 && bin/microCI --version && make -C test'
 
 nix-dev:
 	nix develop

@@ -210,6 +210,7 @@ steps:
       sh: |
         set -eu
         export NIX_CONFIG="experimental-features = nix-command flakes"
+        git config --system --add safe.directory /microci_workspace
         trap 'rm -f result' EXIT
         nix build .
         ./result/bin/microCI --version

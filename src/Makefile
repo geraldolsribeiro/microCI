@@ -86,6 +86,11 @@ ifneq (,$(filter MINGW% MSYS_NT% CYGWIN_NT%,$(UNAME_S)))
     IS_WINDOWS = 1
 endif
 
+# Linux builds are statically linked by default for portable release binaries.
+# Nix supplies dynamic libraries in the build environment, so Nix packaging can
+# opt out with USE_STATIC_LINKING=0.
+USE_STATIC_LINKING ?= 1
+
 # ==============================================================================
 # Section 2: Compiler Flags (CXXFLAGS)
 # ==============================================================================
@@ -112,6 +117,7 @@ CXXFLAGS+= -DMICROCI_BUILD_INFO=\"$(MICROCI_GIT_INFO)\"
 # ==============================================================================
 
 ifeq ($(IS_LINUX),1)
+ifeq ($(USE_STATIC_LINKING),1)
 CXXFLAGS+= -static
 
 # C++ virtual method table instrumented with garbage collection information for the linker.
@@ -131,6 +137,7 @@ CXXFLAGS+= -Wl,--gc-sections
 # Strip debug info to minimize binary size (for dead-code builds)
 CXXFLAGS+= -s
 
+endif
 endif
 
 # ==============================================================================

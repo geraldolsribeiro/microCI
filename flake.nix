@@ -21,11 +21,16 @@
         in {
           default = pkgs.stdenv.mkDerivation {
             pname = "microci";
-            version = "0.59.1";
+            version = let
+              versionText = builtins.replaceStrings [ "\n" ] [ " " ]
+                (builtins.readFile ./include/MicroCI.hpp);
+            in builtins.elemAt
+              (builtins.match ''.*microCI_version "([0-9.]+)".*'' versionText)
+              0;
             src = ./.;
 
             nativeBuildInputs = with pkgs; [
-              make
+              gnumake
               makeWrapper
               xxd
               yq-go
@@ -49,7 +54,7 @@
 
             buildPhase = ''
               runHook preBuild
-              make -C src all USE_BIN_COMPRESSION=0
+              make -C src all USE_BIN_COMPRESSION=0 USE_STATIC_LINKING=0
               runHook postBuild
             '';
 
@@ -88,7 +93,7 @@
               cppcheck
               flawfinder
               gdb
-              make
+              gnumake
               xxd
               yq-go
               jq
