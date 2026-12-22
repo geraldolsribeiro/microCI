@@ -77,6 +77,12 @@
               description = "Generate portable, auditable CI bash scripts from YAML";
               homepage = "https://microci.dev";
               license = licenses.mit;
+              maintainers = [
+                {
+                  github = "geraldolsribeiro";
+                  name = "Geraldo Luis da Silva Ribeiro";
+                }
+              ];
               mainProgram = "microCI";
               platforms = platforms.linux;
             };
