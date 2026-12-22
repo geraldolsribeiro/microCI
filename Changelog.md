@@ -7,7 +7,18 @@ and versions follow [Semantic Versioning](https://semver.org/).
 Each section lists the changes committed between the previous tag and the
 tagged release. Latest changes on top.
 
-## [Unreleased]
+## [v0.60.0] - 2026-12-22
+
+### Added
+
+- Nix flake packaging for x86_64-linux and aarch64-linux, including a Nix
+  development shell and wrapped runtime tools.
+- A Nix build step in the project microCI pipeline.
+
+### Changed
+
+- Linux builds can opt out of static linking with `USE_STATIC_LINKING=0`, which
+  is used by the Nix package because nixpkgs supplies dynamic libraries.
 
 ## [v0.59.1] - 2026-12-20
 
@@ -961,7 +972,7 @@ tagged release. Latest changes on top.
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.59.1...HEAD
+[v0.60.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.60.0
 [v0.59.1]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.1
 [v0.59.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.0
 [v0.58.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.58.0
