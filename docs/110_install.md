@@ -29,6 +29,43 @@ To run only specific steps, use `-O/--only` for a single named step or `-N/--num
 curl -fsSL https://microci.dev/install.sh | bash
 ```
 
+## Install with Nix
+
+microCI is also available as a Nix flake for `x86_64-linux` and
+`aarch64-linux`. Install the Nix package manager, then enable flakes if your
+installation does not already enable them:
+
+```bash
+nix --extra-experimental-features 'nix-command flakes' \
+  profile install github:geraldolsribeiro/microCI/v0.60.0
+```
+
+Run a specific release without installing it permanently:
+
+```bash
+nix run github:geraldolsribeiro/microCI/v0.60.0 -- --version
+```
+
+For a checkout, build and test the package with:
+
+```bash
+make nix-build
+make nix-check
+make nix-test
+```
+
+### Publishing a Nix release
+
+For maintainers, publishing a Nix release requires:
+
+1. Bump `microCI_version` in `include/MicroCI.hpp` and add the release notes to
+   `Changelog.md`.
+2. Update the locked Nixpkgs input with `nix flake lock`.
+3. Verify the package with `nix build --no-update-lock-file .` and run
+   `make nix-check` and `make nix-test`.
+4. Merge the change, create and push a `vX.Y.Z` Git tag, and publish the GitHub
+   release. Users can then install that immutable tag with the commands above.
+
 ## Install Docker Engine
 
 Docker is a core requirement for microCI. It provides isolated execution environments for all pipeline steps, ensuring consistency and reproducibility across different machines and operating systems.

@@ -28,6 +28,7 @@ microci_*.dsc
 .microCI.log
 microci_*.tar.xz
 microci-*.x86_64.rpm
+nix/
 *.mp4
 *.old
 .pi/plans/archive
