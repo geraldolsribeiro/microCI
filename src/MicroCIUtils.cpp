@@ -47,16 +47,16 @@ auto banner() -> std::string {
                            ░░░█▀▀░▀▀▀░▀▀▀░░░
                            ░░░▀░░░░░░░░░░░░░
                            ░░░░░░░░░░░░░░░░░
-                             microCI {}
+                           {} microCI {}
 
 )",
-                     microCI_version);
+                     brazil_flag, microCI_version);
 }
 
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
-auto version() -> std::string { return fmt::format("v{}", microCI_version); }
+auto version() -> std::string { return fmt::format("v{} {}", microCI_version, brazil_flag); }
 
 // ----------------------------------------------------------------------
 //

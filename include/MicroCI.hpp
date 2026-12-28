@@ -47,6 +47,7 @@ namespace microci {
 using nlohmann::json;
 
 #define microCI_version "0.50.0"
+#define brazil_flag "\xF0\x9F\x87\xA7\xF0\x9F\x87\xB7"
 
 // ----------------------------------------------------------------------
 //
