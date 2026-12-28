@@ -27,7 +27,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-VERSION=0.3.1
+VERSION=0.4.0
 IMAGE_NAME=microci_intmain
 PLATFORMS=linux/amd64,linux/arm64
 
@@ -51,6 +51,10 @@ build-local: update
 .PHONY: test
 test: build
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) g++ --version
+	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) node --version
+	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) npm --version
+	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) tsc --version
+	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) esbuild --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) grep "ci-user" /etc/passwd
 
 .PHONY: publish

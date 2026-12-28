@@ -28,17 +28,23 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+# The official Node image is multi-architecture. Keeping Node in a separate
+# stage gives amd64 and arm64 the matching upstream binaries and bundled npm.
+FROM node:latest AS node
+
 FROM debian:stable-slim
 
 LABEL org.opencontainers.image.authors="Geraldo Luis da Silva Ribeiro <geraldolsribeiro@gmail.com>"
 
-# ADD https://github.com/sclevine/yj/releases/download/v5.1.0/yj-linux-amd64 /bin/yj
-# ADD https://github.com/sclevine/yj/releases/latest/download/yj-linux-amd64 /bin/yj
-# RUN chmod 755 /bin/yj
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/bin/npm /usr/local/bin/npm
+COPY --from=node /usr/local/bin/npx /usr/local/bin/npx
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
-
-# RUN --mount=type=cache,target=/var/cache/apt \
-#     --mount=type=cache,target=/var/lib/apt/lists \
+# COPY follows the npm/npx symlinks, so recreate them after copying the files.
+RUN rm -f /usr/local/bin/npm /usr/local/bin/npx \
+  && ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+  && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 RUN \
   apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -117,8 +123,6 @@ RUN \
   libzmq3-dev \
   lintian \
   make \
-  nodejs \
-  npm \
   openssh-client \
   optipng \
   plantuml \
@@ -158,6 +162,8 @@ RUN npm install -g \
   snockets-cli \
   svgo \
   terser \
+  typescript \
+  esbuild \
   vue-cli \
   web-push \
   yarn
