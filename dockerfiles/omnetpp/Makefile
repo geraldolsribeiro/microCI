@@ -50,7 +50,7 @@ update:
 
 .PHONY: build
 build: update
-	docker buildx build --platform $(PLATFORMS) --load --progress=plain --tag intmain/$(IMAGE_NAME):$(VERSION) --file Dockerfile .
+	docker buildx build --platform linux/amd64 --load --progress=plain --tag intmain/$(IMAGE_NAME):$(VERSION) --file Dockerfile .
 	docker tag                          intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 .PHONY: test
@@ -68,8 +68,8 @@ bash:
 		intmain/$(IMAGE_NAME):latest bash -l
 
 .PHONY: publish
-publish:: build
+publish:: update
 	docker login
-	docker push intmain/$(IMAGE_NAME):$(VERSION)
+	docker buildx build --platform $(PLATFORMS) --push --progress=plain --tag intmain/$(IMAGE_NAME):$(VERSION) -t intmain/$(IMAGE_NAME):latest --file Dockerfile .
 
 include ../UpdateReadme.mk

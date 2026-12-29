@@ -43,7 +43,7 @@ update:
 
 .PHONY: build
 build:
-	DOCKER_BUILDKIT=0 docker buildx build --platform $(PLATFORMS) --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
+	DOCKER_BUILDKIT=0 docker buildx build --platform linux/amd64 --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
 	docker tag intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 .PHONY: bash
@@ -63,10 +63,9 @@ test:
 		ghdl -a --std=08 all08.vhdl
 
 .PHONY: publish
-publish:: build
+publish::
 	docker login
-	docker push intmain/$(IMAGE_NAME):$(VERSION)
-	docker push intmain/$(IMAGE_NAME):latest
+	DOCKER_BUILDKIT=0 docker buildx build --platform $(PLATFORMS) --push -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
 
 .PHONY: download_test
 download_test: all08.vhdl ams08.vhdl

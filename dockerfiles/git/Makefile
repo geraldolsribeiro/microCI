@@ -43,7 +43,7 @@ update:
 
 .PHONY: build
 build:
-	DOCKER_BUILDKIT=0 docker buildx build --platform $(PLATFORMS) --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
+	DOCKER_BUILDKIT=0 docker buildx build --platform linux/amd64 --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
 	docker tag intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 bash:
@@ -56,9 +56,8 @@ test:
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) git clone https://github.com/geraldolsribeiro/microCI.git /tmp/microCI
 
 .PHONY: publish
-publish:: build
+publish::
 	docker login
-	docker push intmain/$(IMAGE_NAME):$(VERSION)
-	docker push intmain/$(IMAGE_NAME):latest
+	DOCKER_BUILDKIT=0 docker buildx build --platform $(PLATFORMS) --push -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
 
 include ../UpdateReadme.mk

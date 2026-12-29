@@ -43,7 +43,7 @@ update:
 
 .PHONY: build
 build: update
-	docker buildx build --platform $(PLATFORMS) --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
+	docker buildx build --platform linux/amd64 --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
 	docker tag intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 .PHONY: test
@@ -55,9 +55,8 @@ test:
 	docker run --rm --volume $(shell pwd):/microci_workspace intmain/$(IMAGE_NAME):latest { cd myproj; cabin run; }
 
 .PHONY: publish
-publish:: build
+publish:: update
 	docker login
-	docker push intmain/$(IMAGE_NAME):$(VERSION)
-	docker push intmain/$(IMAGE_NAME):latest
+	docker buildx build --platform $(PLATFORMS) --push -t intmain/$(IMAGE_NAME):latest -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
 
 include ../UpdateReadme.mk
