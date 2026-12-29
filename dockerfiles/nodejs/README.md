@@ -32,24 +32,19 @@ steps:
 
 ### npm packages
 - @mryhryki/markdown-preview
-- coffeescript
-- coffeescript-concat
 - codeceptjs
 - compass-sass-mixins
 - css-combine
-- htmllint
-- htmllint-cli
+- html-validate
 - http-server
 - js-beautify
 - js2coffee
-- jshint
 - sass
 - sass-migrator
 - svgo
 - terser
 - vue-cli
 - web-push
-- yarn
 
 ### Ruby gems
 - cucumber

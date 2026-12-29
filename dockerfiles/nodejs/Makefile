@@ -27,7 +27,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-VERSION=0.1.1
+VERSION=0.1.2
 IMAGE_NAME=microci_nodejs
 PLATFORMS=linux/amd64,linux/arm64
 
@@ -59,6 +59,7 @@ test: build-local
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) tsc --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) esbuild --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) eslint --version
+	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) html-validate --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) grep "ci-user" /etc/passwd
 
 .PHONY: publish

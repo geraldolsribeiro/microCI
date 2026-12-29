@@ -52,11 +52,11 @@ RUN rm -f /usr/local/bin/npm /usr/local/bin/npx \
   && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 RUN npm install -g \
+  html-validate \
   svgo \
   typescript \
   esbuild \
   eslint \
-  yarn \
   react \
   react-dom \
   vue \
