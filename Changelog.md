@@ -9,6 +9,12 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+## [v0.61.0] - 2026-12-29
+
+### Added
+
+- Added the compiled `nodejs` plugin with the `intmain/microci_nodejs:latest` image, npm/npx command support, and TypeScript, React and Vue.js tooling.
+
 ## [v0.60.0] - 2026-12-22
 
 ### Added
@@ -974,7 +980,8 @@ tagged release. Latest changes on top.
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.60.0...HEAD
+[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.61.0...HEAD
+[v0.61.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.61.0
 [v0.60.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.60.0
 [v0.59.1]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.1
 [v0.59.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.0

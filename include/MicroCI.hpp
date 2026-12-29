@@ -47,7 +47,7 @@ namespace microci {
 
 using nlohmann::json;
 
-#define microCI_version "0.60.0"
+#define microCI_version "0.61.0"
 
 // ----------------------------------------------------------------------
 //

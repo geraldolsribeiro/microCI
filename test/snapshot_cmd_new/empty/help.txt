@@ -18,6 +18,7 @@ Use one of the following options:
     microCI --new mermaid              microCI --help mermaid
     microCI --new minio                microCI --help minio
     microCI --new mkdocs_material      microCI --help mkdocs_material
+    microCI --new nodejs               microCI --help nodejs
     microCI --new pandoc               microCI --help pandoc
     microCI --new pikchr               microCI --help pikchr
     microCI --new plantuml             microCI --help plantuml

@@ -55,7 +55,13 @@ RUN npm install -g \
   svgo \
   typescript \
   esbuild \
-  yarn
+  yarn \
+  react \
+  react-dom \
+  vue \
+  @vue/server-renderer \
+  @types/react \
+  @types/react-dom
 
 RUN useradd -m -s /bin/bash ci-user
 

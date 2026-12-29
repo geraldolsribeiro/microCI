@@ -34,6 +34,7 @@ microCI --help default_docker_images
 | `flawfinder`     | `intmain/microci_flawfinder:latest`                   |
 | `git_publish`    | `bitnamilegacy/git:latest`                            |
 | `golang`         | `golang:latest`                                       |
+| `nodejs`         | `intmain/microci_nodejs:latest`                      |
 | `jfrog`          | `releases-docker.jfrog.io/jfrog/jfrog-cli-full-v2-jf` |
 | `mermaid`        | `intmain/microci_mermaid:latest`                      |
 | `minio`          | `minio/mc:latest`                                     |
