@@ -10,40 +10,70 @@ on:
       - '.github/workflows/docker-image.yml'
   workflow_dispatch:
 
+# Each image is built natively on the runner matching its target platform
+# (ubuntu-latest for linux/amd64, ubuntu-24.04-arm for linux/arm64) and the
+# per-platform images are combined into a multi-arch manifest afterwards.
+# Building arm64 under QEMU emulation on an amd64 runner is unreliable
+# (e.g. node/npm crash with SIGILL / exit code 132), so no QEMU is used here.
+
 jobs:
   discover:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
+      manifest_matrix: ${{ steps.set-matrix.outputs.manifest_matrix }}
     steps:
       - uses: actions/checkout@v4
       - id: set-matrix
         run: |
-          matrix=$(python3 - <<'PY'
-          import json, pathlib, re
-          items = []
+          python3 - <<'PY'
+          import json, os, pathlib, re
+
+          RUNNERS = {
+              'linux/amd64': 'ubuntu-latest',
+              'linux/arm64': 'ubuntu-24.04-arm',
+          }
+
+          build_items = []
+          manifest_items = []
           for mf in sorted(pathlib.Path('dockerfiles').glob('*/Makefile')):
               text = mf.read_text()
               version = re.search(r'^VERSION\s*[:?+]?=\s*(.+)$', text, re.M)
               image_name = re.search(r'^IMAGE_NAME\s*[:?+]?=\s*(.+)$', text, re.M)
               platforms = re.search(r'^PLATFORMS\s*[:?+]?=\s*(.+)$', text, re.M)
               dockerfile = mf.parent / 'Dockerfile'
-              if dockerfile.exists() and version and image_name and platforms:
-                  items.append({
+              if not (dockerfile.exists() and version and image_name and platforms):
+                  continue
+              version = version.group(1).strip()
+              image_name = image_name.group(1).strip()
+              plat_list = [p.strip() for p in platforms.group(1).split(',') if p.strip()]
+              suffixes = []
+              for plat in plat_list:
+                  arch = plat.rsplit('/', 1)[-1]
+                  suffixes.append(arch)
+                  build_items.append({
                       'context': str(mf.parent),
-                      'version': version.group(1).strip(),
-                      'image_name': image_name.group(1).strip(),
-                      'platforms': platforms.group(1).strip(),
+                      'version': version,
+                      'image_name': image_name,
+                      'platform': plat,
+                      'arch': arch,
+                      'runner': RUNNERS.get(plat, 'ubuntu-latest'),
                   })
-          print(json.dumps({'include': items}))
+              manifest_items.append({
+                  'image_name': image_name,
+                  'version': version,
+                  'src_tags': ' '.join(f'{version}-{arch}' for arch in suffixes),
+              })
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write(f"matrix={json.dumps({'include': build_items})}\n")
+              fh.write(f"manifest_matrix={json.dumps({'include': manifest_items})}\n")
           PY
-          )
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   build-and-push:
     needs: discover
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -58,34 +88,53 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Set image name
-        id: image
-        run: |
-          echo "image_name=intmain/${{ matrix.image_name }}" >> "$GITHUB_OUTPUT"
-          echo "version=${{ matrix.version }}" >> "$GITHUB_OUTPUT"
-
       - name: Extract Docker metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ steps.image.outputs.image_name }}
+          images: intmain/${{ matrix.image_name }}
           tags: |
-            type=raw,value=${{ steps.image.outputs.version }}
-            type=raw,value=latest
-
-      - name: Set up QEMU
-        if: contains(matrix.platforms, 'arm64')
-        uses: docker/setup-qemu-action@v3
+            type=raw,value=${{ matrix.version }}-${{ matrix.arch }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build and push
+      - name: Build and push (${{ matrix.platform }})
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.context }}/Dockerfile
-          platforms: ${{ matrix.platforms }}
+          platforms: ${{ matrix.platform }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+  create-manifest:
+    needs: [discover, build-and-push]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.discover.outputs.manifest_matrix) }}
+
+    steps:
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create multi-arch manifest (${{ matrix.image_name }}:${{ matrix.version }})
+        run: |
+          src=""
+          for tag in ${{ matrix.src_tags }}; do
+            src="$src intmain/${{ matrix.image_name }}:$tag"
+          done
+          docker buildx imagetools create \
+            -t intmain/${{ matrix.image_name }}:${{ matrix.version }} \
+            -t intmain/${{ matrix.image_name }}:latest \
+            $src
+          docker buildx imagetools inspect intmain/${{ matrix.image_name }}:${{ matrix.version }}
