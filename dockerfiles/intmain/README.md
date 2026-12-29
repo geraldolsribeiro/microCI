@@ -32,11 +32,13 @@ steps:
 
 ### npm packages
 - @mryhryki/markdown-preview
+- codeceptjs
 - coffeescript
 - coffeescript-concat
-- codeceptjs
 - compass-sass-mixins
 - css-combine
+- esbuild
+- eslint
 - htmllint
 - htmllint-cli
 - http-server
@@ -45,8 +47,10 @@ steps:
 - jshint
 - sass
 - sass-migrator
+- snockets-cli
 - svgo
 - terser
+- typescript
 - vue-cli
 - web-push
 - yarn

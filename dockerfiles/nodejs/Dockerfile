@@ -55,6 +55,7 @@ RUN npm install -g \
   svgo \
   typescript \
   esbuild \
+  eslint \
   yarn \
   react \
   react-dom \

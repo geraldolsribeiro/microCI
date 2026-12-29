@@ -37,7 +37,10 @@ all: publish
 
 .PHONY: update
 update:
-	docker pull --platform linux/amd64 $(shell awk '/^FROM/ { print $$2; exit }' Dockerfile)
+	@for image in $$(awk '/^FROM/ { print $$2 }' Dockerfile); do \
+		echo "Pulling $$image ..."; \
+		docker pull --platform linux/amd64 $$image; \
+	done
 	# There is no arm64 pandoc image, using amd64 for all
 
 .PHONY: build

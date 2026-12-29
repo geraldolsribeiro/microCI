@@ -36,6 +36,12 @@ FROM debian:stable-slim
 
 LABEL org.opencontainers.image.authors="Geraldo Luis da Silva Ribeiro <geraldolsribeiro@gmail.com>"
 
+# The Node executable is dynamically linked against libatomic.so.1.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    ca-certificates libatomic1 \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/bin/npm /usr/local/bin/npm
 COPY --from=node /usr/local/bin/npx /usr/local/bin/npx
@@ -47,7 +53,8 @@ RUN rm -f /usr/local/bin/npm /usr/local/bin/npx \
   && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 RUN \
-  apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+  apt-get update \
+  && apt-get install -y --no-install-recommends \
   ack \
   apt-utils \
   bash \
@@ -164,6 +171,7 @@ RUN npm install -g \
   terser \
   typescript \
   esbuild \
+  eslint \
   vue-cli \
   web-push \
   yarn
