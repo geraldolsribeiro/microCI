@@ -9,6 +9,10 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+### Added
+
+- Added the `--ignore-cache` option to force updating Docker images, bypassing the pull cache.
+
 ## [v0.61.0] - 2026-12-29
 
 ### Added
