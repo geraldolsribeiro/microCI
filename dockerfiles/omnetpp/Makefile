@@ -43,7 +43,10 @@ all: build publish
 
 .PHONY: update
 update:
-	docker pull $(shell awk '/^FROM/ { print $$2; exit }' Dockerfile)
+	@for image in $$(awk '/^FROM/ { print $$2 }' Dockerfile); do \
+		echo "Pulling $$image ..."; \
+		docker pull $$image; \
+	done
 
 .PHONY: build
 build: update

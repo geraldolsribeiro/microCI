@@ -27,7 +27,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-VERSION=0.1.0
+VERSION=0.1.1
 IMAGE_NAME=microci_nodejs
 PLATFORMS=linux/amd64,linux/arm64
 
@@ -36,7 +36,10 @@ all: publish
 
 .PHONY: update
 update:
-	docker pull $(shell awk '/^FROM/ { print $$2; exit }' Dockerfile)
+	@for image in $$(awk '/^FROM/ { print $$2 }' Dockerfile); do \
+		echo "Pulling $$image ..."; \
+		docker pull $$image; \
+	done
 
 .PHONY: build
 build: update
@@ -55,6 +58,7 @@ test: build-local
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) npm --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) tsc --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) esbuild --version
+	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) eslint --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) grep "ci-user" /etc/passwd
 
 .PHONY: publish
