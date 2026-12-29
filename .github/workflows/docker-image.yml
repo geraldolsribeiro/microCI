@@ -28,6 +28,7 @@ jobs:
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
       manifest_matrix: ${{ steps.set-matrix.outputs.manifest_matrix }}
+      has_images: ${{ steps.set-matrix.outputs.has_images }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,10 +105,12 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
               fh.write(f"matrix={json.dumps({'include': build_items})}\n")
               fh.write(f"manifest_matrix={json.dumps({'include': manifest_items})}\n")
+              fh.write(f"has_images={str(bool(manifest_items)).lower()}\n")
           PY
 
   build-and-push:
     needs: discover
+    if: needs.discover.outputs.has_images == 'true'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     strategy:
@@ -148,6 +151,7 @@ jobs:
 
   create-manifest:
     needs: [discover, build-and-push]
+    if: needs.discover.outputs.has_images == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
