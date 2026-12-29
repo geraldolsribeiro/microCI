@@ -101,6 +101,7 @@ class MicroCI {
   void SetOnlyStepNumber(const std::set<std::size_t> &onlyStepNumbers);
   void SetOnlyStepHash(const std::string &fileName, const std::string &hh);
   void SetAppendLog(const bool appendLog);
+  void SetIgnoreDockerImageCache(const bool ignoreDockerImageCache);
   void AddDockerImage(const std::string &image);
 
   [[nodiscard]] auto DefaultDataTemplate() const -> json;
@@ -129,8 +130,9 @@ class MicroCI {
   std::string mDefaultDockerImage;
   std::string mDefaultWorkspace;
   std::stringstream mScript;
-  bool mIsValid   = true;
-  bool mAppendLog = false;
+  bool mIsValid                = true;
+  bool mAppendLog              = false;
+  bool mIgnoreDockerImageCache = false;
 
   std::map<std::string, std::shared_ptr<microci::PluginStepParser>> mPluginParserMap;
 };

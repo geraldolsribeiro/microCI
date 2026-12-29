@@ -316,6 +316,10 @@ void MicroCI::SetOnlyStepHash(const std::string &fileName, const std::string &hh
 // ----------------------------------------------------------------------
 void MicroCI::SetAppendLog(const bool appendLog) { mAppendLog = appendLog; }
 
+void MicroCI::SetIgnoreDockerImageCache(const bool ignoreDockerImageCache) {
+  mIgnoreDockerImageCache = ignoreDockerImageCache;
+}
+
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
@@ -494,10 +498,15 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
 
       if (mDockerImages.size()) {
         for (const auto &dockerImage : mDockerImages) {
-          mScript << std::format("  if microCI_should_pull_docker_image '{}'; then\n", dockerImage);
-          mScript << std::format("    echo 'Updating {} docker image...'\n", dockerImage);
-          mScript << std::format("    docker pull {} --quiet\n", dockerImage);
-          mScript << "  fi\n";
+          if (mIgnoreDockerImageCache) {
+            mScript << std::format("echo 'Updating {} docker image...'\n", dockerImage);
+            mScript << std::format("docker pull {} --quiet\n", dockerImage);
+          } else {
+            mScript << std::format("  if microCI_should_pull_docker_image '{}'; then\n", dockerImage);
+            mScript << std::format("    echo 'Updating {} docker image...'\n", dockerImage);
+            mScript << std::format("    docker pull {} --quiet\n", dockerImage);
+            mScript << "  fi\n";
+          }
         }
       }
 

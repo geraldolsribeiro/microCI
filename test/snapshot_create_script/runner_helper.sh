@@ -16,14 +16,17 @@ set -euo pipefail
 #
 # It generates a script from a fixture, normalizes unstable parts, formats the
 # output with shfmt, and compares it with the stored golden file.
-if [[ $# -ne 3 ]]; then
-  echo "Usage: $0 <name> <input.yml> <expected.sh>" >&2
+# Usage: $0 <name> <input.yml> <expected.sh> [extra microCI args...]
+if [[ $# -lt 3 ]]; then
+  echo "Usage: $0 <name> <input.yml> <expected.sh> [extra microCI args...]" >&2
   exit 2
 fi
 
 name="$1"
 input_rel="$2"
 expected_rel="$3"
+shift 3
+extra_args=("$@")
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$script_dir/../.."
@@ -34,7 +37,11 @@ workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
 
 cp "$input_rel" "$workdir/input.yml"
-../bin/microCI -i "$workdir/input.yml" >"$workdir/out.sh"
+if [[ ${#extra_args[@]} -gt 0 ]]; then
+  ../bin/microCI "${extra_args[@]}" -i "$workdir/input.yml" >"$workdir/out.sh"
+else
+  ../bin/microCI -i "$workdir/input.yml" >"$workdir/out.sh"
+fi
 
 # Adaptation #1:
 # The microCI version was replaced by v9.99.9

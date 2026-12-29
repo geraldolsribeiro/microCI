@@ -183,6 +183,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "h", "help",
       "H", "home",
       "i", "input",
+      "ignore-cache",
       "l", "list",
       "n", "new",
       "N", "number",
@@ -209,6 +210,7 @@ Options:
   -T,--test-config         Configuration test
   -A,--activity-diagram    Generate activity diagram
   -a,--append-log          Append log
+  --ignore-cache           Force update of docker images, bypassing the pull cache
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps
@@ -1144,6 +1146,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     MicroCI uCI{};
 
     uCI.SetAppendLog(cmdl[{"-a", "--append-log"}]);
+    uCI.SetIgnoreDockerImageCache(cmdl[{"--ignore-cache"}]);
 
     // clang-format off
     uCI.RegisterPlugin("skip",            std::make_shared<SkipPluginStepParser>(&uCI));

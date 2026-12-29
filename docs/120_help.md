@@ -13,7 +13,7 @@ microCI --help
                            ░░░█▀▀░▀▀▀░▀▀▀░░░
                            ░░░▀░░░░░░░░░░░░░
                            ░░░░░░░░░░░░░░░░░
-                             microCI 0.59.1
+                             microCI 0.61.0
 
 Options:
   -h,--help                Print this help
@@ -22,6 +22,7 @@ Options:
   -T,--test-config         Configuration test
   -A,--activity-diagram    Generate activity diagram
   -a,--append-log          Append log
+  --ignore-cache           Force update of docker images, bypassing the pull cache
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps
@@ -51,6 +52,7 @@ Options:
   -n,--new git_deploy      Create a production deploy step
   -n,--new git_publish     Create a publish step
   -n,--new golang          Create a Golang build step
+  -n,--new nodejs          Create a Node.js build step
   -n,--new jfrog           Create a upload/download artifact step
   -n,--new mermaid         Create a diagram generation step
   -n,--new minio           Create a upload/download artifact step

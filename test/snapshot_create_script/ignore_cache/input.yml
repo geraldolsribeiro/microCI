@@ -1,0 +1,7 @@
+steps:
+  - name: "Node.js commands"
+    plugin:
+      name: nodejs
+      bash: |
+        npm --version
+        npx tsc --version
