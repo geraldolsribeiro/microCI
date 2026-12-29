@@ -36,7 +36,7 @@ all: publish
 
 .PHONY: build
 build:
-	docker buildx build --platform $(PLATFORMS) --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
+	docker buildx build --platform linux/amd64 --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
 	docker tag intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 .PHONY: test
@@ -73,9 +73,8 @@ test:
 
 
 .PHONY: publish
-publish:: build test
+publish::
 	docker login
-	docker push intmain/$(IMAGE_NAME):$(VERSION)
-	docker push intmain/$(IMAGE_NAME):latest
+	docker buildx build --platform $(PLATFORMS) --push -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
 
 include ../UpdateReadme.mk

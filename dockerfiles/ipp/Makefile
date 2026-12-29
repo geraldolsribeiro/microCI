@@ -43,14 +43,15 @@ update:
 
 .PHONY: build
 build: update
-	docker buildx build --platform $(PLATFORMS) --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
+	docker buildx build --platform linux/amd64 --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
 
 .PHONY: test
 test:
 	echo "Fixme"
 
 .PHONY: publish
-publish:: build
-	echo "Fixme"
+publish:: update
+	docker login
+	docker buildx build --platform $(PLATFORMS) --push -t intmain/$(IMAGE_NAME):latest -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile .
 
 # include ../UpdateReadme.mk

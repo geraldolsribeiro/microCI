@@ -46,7 +46,7 @@ update:
 
 .PHONY: build
 build:
-	docker buildx build --platform $(PLATFORMS) --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
+	docker buildx build --platform linux/amd64 --load -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
 	docker tag intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 .PHONY: bash
@@ -62,9 +62,8 @@ test:
 		docker run --rm intmain/$(IMAGE_NAME):$(VERSION) clang-tidy-html || echo OK
 
 .PHONY: publish
-publish:: build
+publish::
 	docker login
-	docker push intmain/$(IMAGE_NAME):$(VERSION)
-	docker push intmain/$(IMAGE_NAME):latest
+	docker buildx build --platform $(PLATFORMS) --push -t intmain/$(IMAGE_NAME):$(VERSION) -f Dockerfile --network=host .
 
 include ../UpdateReadme.mk
