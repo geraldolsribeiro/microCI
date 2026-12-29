@@ -1,0 +1,29 @@
+#   # nodejs plugin
+#
+#   Defaults: docker image intmain/microci_nodejs:latest, network none.
+#   Preinstalled tools: node, npm, npx, TypeScript, esbuild, React and Vue.js.
+#   The plugin accepts bash or sh command lines, including npm and npx commands.
+#   Tip: set network: bridge for npm install or other commands that download packages.
+#
+steps:
+  - name: "Install Node.js dependencies"
+    description: "Install project dependencies"
+    network: bridge
+    plugin:
+      name: nodejs
+      bash: |
+        npm install
+
+  - name: "Run TypeScript checks"
+    description: "Type-check the project"
+    plugin:
+      name: nodejs
+      bash: |
+        npx tsc --noEmit
+
+  - name: "Build Node.js application"
+    description: "Build with npm"
+    plugin:
+      name: nodejs
+      bash: |
+        npm run build

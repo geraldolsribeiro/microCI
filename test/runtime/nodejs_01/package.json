@@ -1,0 +1,14 @@
+{
+  "name": "microci-nodejs-runtime-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@vue/server-renderer": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vue": "latest"
+  }
+}

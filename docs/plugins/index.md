@@ -37,5 +37,6 @@ documents its configuration fields, default values and examples.
 | [template](258_plugin_template.md) | Render output files from Tera templates — e.g., configs. |
 | [poppler](259_plugin_poppler.md)   | Convert PDF pages to images — e.g., page previews. |
 | [golang](260_plugin_golang.md)     | Go pipelines: build, test, vet and format code. |
+| [nodejs](262_plugin_nodejs.md)     | Node.js pipelines with npm, npx, TypeScript, React and Vue.js. |
 | [default docker images](261_plugin_default_docker_images.md) | Reference: default container image per plugin. |
 | [unsafe](299_plugin_unsafe.md)     | Run shell commands directly on the host — no container. |

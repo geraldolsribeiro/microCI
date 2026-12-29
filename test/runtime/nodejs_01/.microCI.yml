@@ -1,0 +1,22 @@
+steps:
+  - name: "Install React and Vue dependencies"
+    description: "Install the packages used by the example applications"
+    network: bridge
+    plugin:
+      name: nodejs
+      bash: |
+        npm install --no-package-lock --no-audit --no-fund
+
+  - name: "Check TypeScript"
+    description: "Verify the TypeScript toolchain is available"
+    plugin:
+      name: nodejs
+      bash: |
+        npx tsc --version > typescript.txt
+
+  - name: "Render React and Vue applications"
+    description: "Render a small application with each framework"
+    plugin:
+      name: nodejs
+      bash: |
+        node render.mjs > output.txt

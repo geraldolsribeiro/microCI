@@ -1,0 +1,190 @@
+
+[95;1m[0m[95;1m[0m  [95;1m# [0m[95;1m🟢 Node.js[0m[95;1m development[0m
+
+[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mOverview[0m
+
+  The [91;1mmicroCI[0m [92mnodejs[0m plugin runs Node.js command lines inside the
+[92m[0m[92m[0m  [92mintmain/microci_nodejs:latest[0m Docker image. It behaves like the [92mbash[0m
+  plugin while providing a Node.js toolchain for [92mnpm[0m, [92mnpx[0m, TypeScript, React
+  and Vue.js workflows.
+
+[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mFeatures[0m
+
+  • [91;1mNode.js commands[0m — run [92mnpm[0m, [92mnpx[0m, [92mnode[0m and other shell commands.
+  • [91;1mTypeScript[0m — the image includes the TypeScript compiler and [92mnpx tsc[0m.
+  • [91;1mReact and Vue.js[0m — the image includes React, React DOM, Vue and Vue SSR packages.
+  • [91;1mCustom package workflows[0m — use [92mnetwork: bridge[0m for [92mnpm install[0m, publishing or other downloads.
+
+[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mSetup and[0m[95;1m configuration[0m
+
+  Configure a step in [92m.microCI.yml[0m:
+
+[1m[0m  [1mField[0m           │[1mDescription[0m
+  ────────────────┼───────────────────────────────────────────────────────────────────────────────────
+[92m[0m  [92mname[0m            │string; required. Step name.
+[92m[0m  [92mbash[0m            │string; conditional. Shell commands inside the container. Alternative: [92msh[0m.
+[92m[0m  [92mdocker[0m          │string; optional. Defaults to [92mintmain/microci_nodejs:latest[0m.
+[92m[0m  [92mnetwork[0m         │string; optional. Defaults to [92mnone[0m; use [92mbridge[0m for package downloads.
+[92m[0m  [92mvolumes[0m         │list; optional. Host paths to mount into the container.
+[92m[0m  [92menvs[0m            │map; optional. Override predefined environment variables.
+[92m[0m  [92mrun_as[0m          │string; optional. User to run the container as.
+
+  The plugin predefines [92mHOME=/tmp[0m, [92mnpm_config_cache=/tmp/.npm[0m and
+[92m[0m[92m[0m  [92mNODE_PATH=/usr/local/lib/node_modules[0m; these values can be overridden with
+[92m[0m[92m[0m  [92menvs[0m.
+
+[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mExample[0m
+
+[38;5;212m[0m    [38;5;212msteps[0m:
+      - [38;5;212mname[0m: [38;5;228m"Install dependencies"[0m
+        [38;5;212mnetwork[0m: bridge
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: nodejs
+          [38;5;212mbash[0m: |[38;5;228m                                                                                     [0m
+[0m    [38;5;228m        npm install[0m
+
+      - [38;5;212mname[0m: [38;5;228m"Build and type-check"[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: nodejs
+          [38;5;212mbash[0m: |[38;5;228m                                                                                     [0m
+[0m    [38;5;228m        npx tsc --noEmit                                                                          [0m
+[0m    [38;5;228m        npm run build[0m
+
+[95;1m[0m[95;1m[0m  [95;1m## [0m[95;1mNotes[0m
+
+  • Commands run in [92m/microci_workspace[0m through [92m/bin/bash[0m or [92m/bin/sh[0m.
+  • Each non-comment line is chained with [92m&&[0m, like the [92mbash[0m plugin.
+  • The default network is [92mnone[0m; enable [92mbridge[0m only for steps that need network access.
+
+[95;1m[0m[95;1m[0m  [95;1m### [0m[95;1m⚙️ Common[0m[95;1m configuration[0m
+
+  All microCI steps share the same set of common fields. These are [91;1mnot plugin-specific[0m: they apply
+  to every plugin and are documented once in the shared snippet so each plugin page stays focused on
+  its own parameters.
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[95;1mStructure[0m
+
+[38;5;117m[0m    [38;5;117m---[0m
+[38;5;212m[0m    [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
+[38;5;212m[0m    [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+[38;5;212m[0m    [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
+      - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
+        [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
+        [38;5;212mplugin[0m:                     [38;5;61m# required[0m
+          [38;5;212mname[0m: <plugin>            [38;5;61m# required; exact plugin id string[0m
+          [38;5;61m# ... plugin-specific fields (read the plugin page!)[0m
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[95;1mStep-level common[0m[95;1m fields[0m
+
+[1m[0m  [1mField[0m      │[1mDescription[0m
+  ───────────┼────────────────────────────────────────────────────────────────────────────────────────
+[92m[0m  [92mname[0m       │[91;1mrequired[0m. Step name shown by [92mmicroCI -l[0m, used in logs
+[92m[0m  [92mdescription[0m│optional. Step description
+[92m[0m  [92mdocker[0m     │optional. Docker image used by the step.
+[92m[0m  [92mnetwork[0m    │optional. Network visibility. [92mnone[0m | [92mbridge[0m | [92mhost[0m; default [92mnone[0m.
+[92m[0m  [92mrun_as[0m     │optional. User id inside the container. [92mroot[0m | [92muser[0m; default [92muser[0m.
+[92m[0m  [92muid[0m / [92mgid[0m  │optional. Custom ownership for outputs. Default host [92m$(id -u)[0m / [92m$(id -g)[0m.
+[92m[0m  [92menvs[0m       │optional. Environment variables. Values may reference [92m${VAR}[0m from files: [92m.env[0m, [92m.env.yml[0m…[92m[0m
+[92m[0m  [92mvolumes[0m    │optional. List of [92m{source, destination, mode}[0m. Host paths mounted in the container. [92mmod…[0m[92m[0m[92m[0m
+[92m[0m  [92mdevices[0m    │optional. List of devices exposed to the container; e.g. [92m/dev/dri/[0m
+[92m[0m  [92mprivileged[0m │optional. Privileged mode; default [92mfalse[0m.
+[92m[0m  [92mssh[0m        │optional. Inject the host [92m~/.ssh[0m into the container for SSH-based operations. See [95mSSH a…[0m
+[92m[0m  [92monly[0m       │optional. Step runs ONLY via [92mmicroCI -O <tag>[0m; otherwise skipped in normal runs
+[92m[0m  [92mif[0m         │optional. Runtime guard; when false the step prints [92mSKIP (if condition not met)[0m and the…
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[95;1mSSH access ([0m[92;1mssh:[0m[95;1m)[0m
+
+  The [92mssh[0m field injects the host [92m~/.ssh[0m directory into the container so operations
+  inside the step can authenticate over SSH (e.g. the [92mfetch[0m plugin with [92mssh://[0m URLs,
+  or [92mbash[0m steps that push through SSH).
+
+[1m[0m  [1mKey[0m     │[1mDescription[0m
+  ────────┼───────────────────────────────────────────────────────────────────────────────────────────
+[92m[0m  [92mcopy_fr…[0m│Host directory to inject (usually [92m${HOME}/.ssh[0m). With it, [92mGIT_SSH_COMMAND[0m uses the injecte…[92m[0m[92m[0m[92m[0m
+[92m[0m  [92mcopy_to[0m │Optional. Copies the injected files to this container directory (e.g. [92m/root/.ssh[0m). Use it …[92m[0m
+[92m[0m  [92mformat[0m  │Private key file name inside [92mcopy_from[0m, used by [92mGIT_SSH_COMMAND[0m. Default [92mid_rsa[0m (e.g. [92mid_e…[0m
+
+  Notes:
+
+  • The host needs a [92m~/.ssh/config[0m file (microCI checks it at startup); it is where Host
+  aliases like [92mHost gitolite[0m (with [92mUser[0m/[92mHostName[0m/[92mIdentityFile[0m) are defined.
+  • To fetch [92mssh://gitolite/...[0m style URLs, [92mcopy_from[0m alone is enough: the alias is
+  resolved from the injected [92m~/.ssh/config[0m through [92mGIT_SSH_COMMAND[0m, independently of
+  the user running [92mgit[0m inside the container.
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[95;1mConditional steps ([0m[92;1mif[0m[95;1m)[0m
+
+  The [92mif:[0m property evaluates at runtime: when the condition is false the step is
+  recorded as [91;1mskipped[0m (same JSON status as [92mplugin.name: skip[0m) and the pipeline
+  continues with the next step. [92mplugin.name: skip[0m disables a step statically;
+[92m[0m[92m[0m  [92mif:[0m guards it conditionally.
+
+[92m[0m[92m[0m  [92mif:[0m accepts two styles:
+
+  1. [91;1mContext expressions[0m — when the value contains [92menv.[0m, [92mgit.[0m, [92m==[0m, [92m!=[0m,
+[92m[0m[92m[0m  [92m&&[0m, [92m||[0m or starts with [92m![0m, microCI translates it into a shell test:
+    • [92menv.NAME[0m reads the environment variable [92mNAME[0m
+    • [92mgit.branch[0m, [92mgit.commitSha[0m, [92mgit.origin[0m, [92mgit.commitMsg[0m
+    • [92m'single'[0m / [92m"double"[0m quoted literals, [92m==[0m, [92m!=[0m, [92m&&[0m, [92m||[0m, leading [92m![0m
+    • parentheses are not supported; unbalanced quotes are rejected
+  2. [91;1mRaw shell[0m — anything else is passed verbatim, so you write the full
+  shell condition yourself.
+
+[38;5;212m[0m    [38;5;212msteps[0m:
+      [38;5;61m# 1. Only in a specific branch[0m
+      - [38;5;212mname[0m: [38;5;228m"Publish docs on main only"[0m
+        [38;5;212mif[0m: git.branch == 'main'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: mkdocs-material
+
+      [38;5;61m# 2. Env var defined and matching an expected value[0m
+      - [38;5;212mname[0m: [38;5;228m"Deploy to production"[0m
+        [38;5;212mif[0m: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: git-deploy
+
+      [38;5;61m# 3. Nightly/scheduled runs (the CI system sets the variable)[0m
+      - [38;5;212mname[0m: [38;5;228m"Nightly full build"[0m
+        [38;5;212mif[0m: env.NIGHTLY == 'true'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: golang
+
+      [38;5;61m# 4. Never publish a '[skip ci]' commit[0m
+      - [38;5;212mname[0m: [38;5;228m"Announce release"[0m
+        [38;5;212mif[0m: git.commitMsg != '[skip ci] announce'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 5. Only on a specific hostname (dedicated build agent)[0m
+      - [38;5;212mname[0m: [38;5;228m"Flash device"[0m
+        [38;5;212mif[0m: [38;5;228m'[ "$(hostname)" = "build-agent-01" ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 6. Only if a file exists[0m
+      - [38;5;212mname[0m: [38;5;228m"Package artifacts"[0m
+        [38;5;212mif[0m: [38;5;228m'[ -f dist/release.tar.zst ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[95;1mWorkspace[0m
+
+  The workspace inside the container is [92m/microci_workspace[0m (the repo root is mounted there).
+  The generated script is plain Bash: [92mmicroCI | bash[0m.
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[95;1mSecrets and environment[0m[95;1m files[0m
+
+  Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in [92m.microCI.yml[0m.
+  They live in environment files, referenced as [92m"${VAR}"[0m:
+
+[1m[0m  [1mFile[0m                                                    │[1mFormat[0m
+  ────────────────────────────────────────────────────────┼───────────────────────────────────────────
+[92m[0m  [92m$HOME/.microCI.env[0m                                      │[92mVAR=VALUE[0m
+[92m[0m  [92m.env[0m (project root)                                     │[92mVAR=VALUE[0m
+[92m[0m  [92m.env.yml[0m (project root)                                 │[92mVAR: VALUE[0m
+
+[95;1m[0m[95;1m[0m  [95;1m#### [0m[92;1munsafe[0m[95;1m plugin[0m[95;1m exception[0m
+
+  The [92munsafe[0m plugin runs commands directly on the host and [91;1mrejects[0m these step fields:
+[92m[0m[92m[0m  [92mdocker[0m, [92mnetwork[0m, [92mvolumes[0m, [92mrun_as[0m, [92mdevices[0m, [92mssh[0m.
+
