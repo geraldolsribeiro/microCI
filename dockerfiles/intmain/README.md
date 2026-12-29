@@ -33,18 +33,14 @@ steps:
 ### npm packages
 - @mryhryki/markdown-preview
 - codeceptjs
-- coffeescript
-- coffeescript-concat
 - compass-sass-mixins
 - css-combine
 - esbuild
 - eslint
-- htmllint
-- htmllint-cli
+- html-validate
 - http-server
 - js-beautify
 - js2coffee
-- jshint
 - sass
 - sass-migrator
 - snockets-cli
@@ -53,7 +49,6 @@ steps:
 - typescript
 - vue-cli
 - web-push
-- yarn
 
 ### Ruby gems
 - cucumber

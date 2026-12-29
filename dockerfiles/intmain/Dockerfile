@@ -154,16 +154,12 @@ RUN \
 RUN npm install -g \
   @mryhryki/markdown-preview \
   codeceptjs \
-  coffeescript \
-  coffeescript-concat \
   compass-sass-mixins \
   css-combine \
-  htmllint \
-  htmllint-cli \
+  html-validate \
   http-server \
   js2coffee \
   js-beautify \
-  jshint \
   sass \
   sass-migrator \
   snockets-cli \
@@ -173,8 +169,7 @@ RUN npm install -g \
   esbuild \
   eslint \
   vue-cli \
-  web-push \
-  yarn
+  web-push
 
 RUN gem install \
   cucumber \
