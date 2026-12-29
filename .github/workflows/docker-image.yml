@@ -10,6 +10,12 @@ on:
       - '.github/workflows/docker-image.yml'
   workflow_dispatch:
 
+# A newer commit on the same ref immediately cancels any running/pending
+# run of this workflow (avoids piling up multi-platform build runs).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 # Each image is built natively on the runner matching its target platform
 # (ubuntu-latest for linux/amd64, ubuntu-24.04-arm for linux/arm64) and the
 # per-platform images are combined into a multi-arch manifest afterwards.
