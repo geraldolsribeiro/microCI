@@ -49,7 +49,8 @@ build-local: update
 	docker tag intmain/$(IMAGE_NAME):$(VERSION) intmain/$(IMAGE_NAME):latest
 
 .PHONY: test
-test: build
+# Tests run against a locally loaded image; --load cannot import a multi-platform image.
+test: build-local
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) g++ --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) node --version
 	docker run --rm intmain/$(IMAGE_NAME):$(VERSION) npm --version
