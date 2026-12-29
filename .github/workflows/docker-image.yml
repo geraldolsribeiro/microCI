@@ -5,9 +5,8 @@ on:
   push:
     branches:
       - master
-    paths:
-      - 'dockerfiles/**'
-      - '.github/workflows/docker-image.yml'
+    tags:
+      - '*'
   workflow_dispatch:
 
 # A newer commit on the same ref immediately cancels any running/pending
@@ -31,10 +30,34 @@ jobs:
       manifest_matrix: ${{ steps.set-matrix.outputs.manifest_matrix }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - id: set-matrix
+        env:
+          FULL_REBUILD: ${{ github.event_name == 'workflow_dispatch' || github.ref_type == 'tag' }}
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, re
+          import json, os, pathlib, re, subprocess
+
+          sha = os.environ['GITHUB_SHA']
+          before = os.environ.get('GITHUB_EVENT_BEFORE', '')
+          full_rebuild = os.environ.get('FULL_REBUILD') == 'true'
+
+          # A tag always publishes the complete image set. Also detect tags
+          # that already point at a branch commit, and rebuild everything when
+          # the workflow itself changed.
+          if subprocess.check_output(['git', 'tag', '--points-at', sha], text=True).strip():
+              full_rebuild = True
+          if before and not before.startswith('0' * 40):
+              changed = set(subprocess.check_output(
+                  ['git', 'diff', '--name-only', before, sha], text=True
+              ).splitlines())
+              if '.github/workflows/docker-image.yml' in changed:
+                  full_rebuild = True
+          else:
+              changed = set()
+              full_rebuild = True
 
           RUNNERS = {
               'linux/amd64': 'ubuntu-latest',
@@ -50,6 +73,11 @@ jobs:
               platforms = re.search(r'^PLATFORMS\s*[:?+]?=\s*(.+)$', text, re.M)
               dockerfile = mf.parent / 'Dockerfile'
               if not (dockerfile.exists() and version and image_name and platforms):
+                  continue
+              context = str(mf.parent)
+              if not full_rebuild and not {
+                  f'{context}/Dockerfile', f'{context}/Makefile'
+              } & changed:
                   continue
               version = version.group(1).strip()
               image_name = image_name.group(1).strip()
@@ -72,6 +100,7 @@ jobs:
                   'src_tags': ' '.join(f'{version}-{arch}' for arch in suffixes),
               })
 
+          print(f"Selected {len(manifest_items)} image(s); full rebuild: {full_rebuild}")
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
               fh.write(f"matrix={json.dumps({'include': build_items})}\n")
               fh.write(f"manifest_matrix={json.dumps({'include': manifest_items})}\n")
