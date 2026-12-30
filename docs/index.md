@@ -95,6 +95,7 @@ The result: one pipeline definition, one source of truth, one script, everywhere
 
 Curious how it works under the hood? See [What microCI does?](101_what_microci_does.md).
 Prefer editing your pipeline visually? Start the [embedded editor](122_embedded_editor.md) with `microCI --editor`.
+Running pipelines on a server or learning embedded software? See [related projects](https://microci.dev/170_related_projects/).
 
 ## Support the project
 

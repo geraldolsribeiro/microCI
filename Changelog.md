@@ -23,6 +23,10 @@ tagged release. Latest changes on top.
   Linux distribution, and the missing `known_hosts` message shows the
   `ssh-keyscan` recipe (#162, #163).
 
+### Documentation
+
+- Added a related projects page linking microci-runner and microci-book (#111, #113).
+
 ## [v0.61.0] - 2026-12-29
 
 ### Added
