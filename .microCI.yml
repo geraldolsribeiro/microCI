@@ -1,5 +1,11 @@
 ---
 steps:
+  - name: Render sent presentation
+    plugin:
+      name: sent
+      source: sent/microci.sent # Input .sent file, relative to the repo root
+      output: sent/microci.pdf  # Output PDF. Remove this line for interactive mode
+
   - name: "Extract plugin documentation"
     description: "Extract documentation from source code to a markdown file"
     if: false # This step never executes
@@ -231,4 +237,3 @@ steps:
       is_latest: true
       push: true
 
-# vim: spell spelllang=pt,en nowrap
