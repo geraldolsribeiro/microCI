@@ -47,6 +47,18 @@ The generated script can be executed directly. No hidden platform. No vendor loc
 
 </div>
 
+## Install
+
+microCI is a single static binary. At runtime it only needs `bash` and `docker`
+(`jq` and `yq` only when your pipeline inspects JSON/YAML data):
+
+```bash
+curl -fsSL https://microci.dev/install.sh | bash
+```
+
+Full guide — platforms, Nix, Docker Engine, update and remove:
+<https://microci.dev/110_install/>.
+
 ## Why microCI exists?
 
 Traditional CI systems lock your workflow to a vendor:
