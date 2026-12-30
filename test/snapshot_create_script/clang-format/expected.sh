@@ -442,6 +442,8 @@ function step_format_c___code_with_clang_format() {
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
         "intmain/microci_cpp_compiler:latest" \
         /bin/bash -c "cd /microci_workspace \
+        && { [ -f '/microci_workspace/.clang-format' ] || [ -f '/microci_workspace/_clang-format' ] \
+             || echo 'clang-format: no config file found in the workspace, using default style.'; }  \
         && echo 'clang-format src/*.cpp' \
         && cat <(compgen -G 'src/*.cpp') \
           | xargs -I {} clang-format -i {} 2>&1 || echo 'clang-format error'  \

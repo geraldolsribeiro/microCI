@@ -60,7 +60,9 @@ void ClangFormatPluginStepParser::Parse(const YAML::Node &step) {
   beginFunction(data, envs);
   prepareRunDocker(data, envs, volumes);
   mMicroCI->Script() << inja::render(R"( \
-        /bin/bash -c "cd {{ WORKSPACE }})",
+        /bin/bash -c "cd {{ WORKSPACE }} \
+        && { [ -f '{{ WORKSPACE }}/.clang-format' ] || [ -f '{{ WORKSPACE }}/_clang-format' ] \
+             || echo 'clang-format: no config file found in the workspace, using default style.'; } )",
                                      data);
   for (const auto &src : sourceList) {
     mMicroCI->Script() << std::format(R"( \

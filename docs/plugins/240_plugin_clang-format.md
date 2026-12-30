@@ -49,5 +49,8 @@ steps:
 ## Notes
 
 * Files are rewritten in place; failures are printed as `clang-format error`.
+* The generated step checks the workspace for a `.clang-format` (or `_clang-format`)
+  config file first; when none is found it prints a warning and formatting falls
+  back to the clang-format default style.
 
 --8<-- "docs/snippets/common-fields.md"
