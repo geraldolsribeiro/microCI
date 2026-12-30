@@ -28,6 +28,9 @@ tagged release. Latest changes on top.
 - Step stdout and stderr are now both captured in `.microCI.log`, so stderr
   noise such as SSH server banners during `git fetch` no longer pollutes the
   step status line on the terminal (#104).
+- The `docmd` plugin now prints the name of the file being generated before
+  each conversion, so doc-extraction progress is visible in the step output
+  and in `.microCI.log` (#166).
 
 ### Documentation
 
