@@ -19,7 +19,7 @@ steps:
       destination_dir: _book
       output: my_book.html
       input:
-        - book/index.adoc
+        - external/include/book/index.adoc
 
   - name: "Generate PDF from Asciidoc"
     description: "Description of this step"
@@ -29,5 +29,5 @@ steps:
       destination_dir: _book
       output: my_book.pdf
       input:
-        - book/index.adoc
+        - external/include/book/index.adoc
 #}}}

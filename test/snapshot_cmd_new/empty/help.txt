@@ -23,6 +23,7 @@ Use one of the following options:
     microCI --new pikchr               microCI --help pikchr
     microCI --new plantuml             microCI --help plantuml
     microCI --new raspberry_pico       microCI --help raspberry_pico
+    microCI --new sent                 microCI --help sent
     microCI --new skip                 microCI --help skip
     microCI --new template             microCI --help template
     microCI --new unsafe               microCI --help unsafe
