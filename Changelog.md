@@ -12,6 +12,16 @@ tagged release. Latest changes on top.
 ### Added
 
 - Added the `--ignore-cache` option to force updating Docker images, bypassing the pull cache.
+- Added install instructions to the cover page, pointing to the full install
+  guide (#135).
+- Added a note that the first Docker image pull may take a few minutes, in the
+  generated script and in the default docker images documentation (#164).
+
+### Changed
+
+- Improved preflight hints: the docker-missing message now matches the detected
+  Linux distribution, and the missing `known_hosts` message shows the
+  `ssh-keyscan` recipe (#162, #163).
 
 ## [v0.61.0] - 2026-12-29
 
