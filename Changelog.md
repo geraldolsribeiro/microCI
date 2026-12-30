@@ -25,6 +25,9 @@ tagged release. Latest changes on top.
 - The `clang-format` plugin now checks the workspace for a `.clang-format`
   config file and warns when none is found, before formatting with the default
   style (#17).
+- Step stdout and stderr are now both captured in `.microCI.log`, so stderr
+  noise such as SSH server banners during `git fetch` no longer pollutes the
+  step status line on the terminal (#104).
 
 ### Documentation
 
