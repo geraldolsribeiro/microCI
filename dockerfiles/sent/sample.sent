@@ -1,0 +1,10 @@
+microCI :: sent
+===============
+
+A tiny sample presentation rendered by the sent plugin.
+
+Slides are groups of consecutive non-blank lines.
+
+# Lines starting with a hash are comments.
+
+Run "make test" in dockerfiles/sent to render this to sample.pdf.

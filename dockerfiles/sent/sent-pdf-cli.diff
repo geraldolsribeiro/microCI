@@ -1,0 +1,104 @@
+diff --git a/sent.c b/sent.c
+index 12436c5..95139ea 100644
+--- a/sent.c
++++ b/sent.c
+@@ -104,6 +104,7 @@ static void reload(const Arg *arg);
+ static void load(FILE *fp);
+ static void advance(const Arg *arg);
+ static void pdf();
++static void pdf_write(const char *outfile);
+ static void quit(const Arg *arg);
+ static void resize(int width, int height);
+ static void run(void);
+@@ -124,6 +125,7 @@ static void configure(XEvent *);
+ 
+ /* Globals */
+ static const char *fname = NULL;
++static char *pdf_out = NULL;
+ static Slide *slides = NULL;
+ static int idx = 0;
+ static int slidecount = 0;
+@@ -511,36 +513,42 @@ void toggle_cursor(const Arg *arg)
+ void
+ pdf()
+ {
+-	const Arg next = { .i = 1 };
+-	Arg first;
+-	cairo_surface_t *cs;
+-
+ 	if (!fname)
+ 		fname = "slides";
+ 
+ 	char filename[strlen(fname) + 5];
+ 	sprintf(filename, "%s.pdf", fname);
+-	cairo_surface_t *pdf = cairo_pdf_surface_create(filename, xw.w, xw.h);
++	pdf_write(filename);
++}
+ 
++void
++pdf_write(const char *outfile)
++{
++	cairo_surface_t *pdf = cairo_pdf_surface_create(outfile, xw.w, xw.h);
+ 	cairo_t *cr = cairo_create(pdf);
+-
+-	first.i = -idx;
+-	advance(&first);
+-
+-	cs = cairo_xlib_surface_create(xw.dpy, xw.win, xw.vis, xw.w, xw.h);
+-	cairo_set_source_surface(cr, cs, 0.0, 0.0);
+ 	for (int i = 0; i < slidecount; ++i) {
++		if (idx != i) {
++			Arg a = { .i = (int)(i - idx) };
++			advance(&a);
++		} else {
++			xdraw();
++		}
++		XSync(xw.dpy, False);
++		/* A fresh xlib surface per slide forces cairo to re-read the
++		 * window: cairo caches xlib surfaces and mark_dirty() trips an
++		 * assertion on newer cairo. */
++		cairo_surface_t *cs =
++		    cairo_xlib_surface_create(xw.dpy, xw.win, xw.vis, xw.w, xw.h);
++		cairo_set_source_surface(cr, cs, 0.0, 0.0);
+ 		cairo_paint(cr);
+ 		cairo_show_page(cr);
+-		cairo_surface_flush(cs);
+-		advance(&next);
+-		cairo_surface_mark_dirty(cs);
++		cairo_surface_destroy(cs);
+ 	}
+-	cairo_surface_destroy(cs);
+-
+ 	cairo_destroy(cr);
+ 	cairo_surface_destroy(pdf);
+-	first.i = -(slidecount-1);
++
++	/* Return to the first slide. */
++	Arg first = { .i = -idx };
+ 	advance(&first);
+ }
+ 
+@@ -755,6 +763,9 @@ main(int argc, char *argv[])
+ 	case 'v':
+ 		fprintf(stderr, "sent-"VERSION"\n");
+ 		return 0;
++	case 'o':
++		pdf_out = EARGF(usage());
++		break;
+ 	default:
+ 		usage();
+ 	} ARGEND
+@@ -767,6 +778,13 @@ main(int argc, char *argv[])
+ 	fclose(fp);
+ 
+ 	xinit();
++
++	if (pdf_out) {
++		pdf_write(pdf_out);
++		cleanup(0);
++		return 0;
++	}
++
+ 	run();
+ 
+ 	cleanup(0);
