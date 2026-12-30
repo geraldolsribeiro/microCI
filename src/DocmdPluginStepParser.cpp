@@ -82,6 +82,11 @@ void DocmdPluginStepParser::Parse(const YAML::Node &step) {
 
   beginFunction(data, envs);
 
+  // The docmd entrypoint does not log anything, so run it through a shell and
+  // announce the target file before each execution, to keep .microCI.log
+  // informative (#166).
+  data["DOCKER_ENTRYPOINT"] = "/bin/sh";
+
   if (step["plugin"]["items"] && step["plugin"]["items"].IsSequence()) {
     for (const auto &item : step["plugin"]["items"]) {
       if (item.IsSequence()) {
@@ -90,7 +95,9 @@ void DocmdPluginStepParser::Parse(const YAML::Node &step) {
         data["DOCMD_OUTPUT"] = item[2].as<std::string>();
 
         prepareRunDocker(data, envs, volumes);
-        mMicroCI->Script() << inja::render(R"( {{ DOCMD_LANG }} {{ DOCMD_INPUT }} {{ DOCMD_OUTPUT }})", data);
+        mMicroCI->Script() << inja::render(
+            R"( -c "echo 'docmd: generating {{ DOCMD_OUTPUT }}' && intmain_docmd {{ DOCMD_LANG }} {{ DOCMD_INPUT }} {{ DOCMD_OUTPUT }}")",
+            data);
       }
     }
   }

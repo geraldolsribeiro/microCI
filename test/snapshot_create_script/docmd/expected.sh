@@ -435,6 +435,7 @@ function step_extract_documentation() {
       echo "Step: Extract documentation"
       # shellcheck disable=SC2140,SC2046
       docker run \
+        --entrypoint=/bin/sh \
         --interactive \
         --attach stdout \
         --attach stderr \
@@ -447,13 +448,14 @@ function step_extract_documentation() {
         --env DOCMD_SHOW_SOURCE="false" \
         --env DOCMD_TOC="false" \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "intmain/microci_docmd:0.3" yaml new/bash.yml docs/plugin_bash.md
+        "intmain/microci_docmd:0.3" -c "echo 'docmd: generating docs/plugin_bash.md' && intmain_docmd yaml new/bash.yml docs/plugin_bash.md"
       echo ""
       echo ""
       echo ""
       echo "Step: Extract documentation"
       # shellcheck disable=SC2140,SC2046
       docker run \
+        --entrypoint=/bin/sh \
         --interactive \
         --attach stdout \
         --attach stderr \
@@ -466,13 +468,14 @@ function step_extract_documentation() {
         --env DOCMD_SHOW_SOURCE="false" \
         --env DOCMD_TOC="false" \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "intmain/microci_docmd:0.3" yaml new/skip.yml docs/plugin_skip.md
+        "intmain/microci_docmd:0.3" -c "echo 'docmd: generating docs/plugin_skip.md' && intmain_docmd yaml new/skip.yml docs/plugin_skip.md"
       echo ""
       echo ""
       echo ""
       echo "Step: Extract documentation"
       # shellcheck disable=SC2140,SC2046
       docker run \
+        --entrypoint=/bin/sh \
         --interactive \
         --attach stdout \
         --attach stderr \
@@ -485,7 +488,7 @@ function step_extract_documentation() {
         --env DOCMD_SHOW_SOURCE="false" \
         --env DOCMD_TOC="false" \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "intmain/microci_docmd:0.3" c++ input_filename.cpp output_filename_cpp.md
+        "intmain/microci_docmd:0.3" -c "echo 'docmd: generating output_filename_cpp.md' && intmain_docmd c++ input_filename.cpp output_filename_cpp.md"
     )
 
     status=$?
