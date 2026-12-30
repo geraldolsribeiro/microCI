@@ -227,6 +227,8 @@ function step_{{ FUNCTION_NAME }}() {
 //
 // ----------------------------------------------------------------------
 void PluginStepParser::endFunction(const json &data) {
+  // Step stdout and stderr go to .microCI.log (2>&1), so noise such as SSH
+  // server banners from git fetch does not pollute the step status line.
   mMicroCI->Script() << inja::render(R"(
     )
 
@@ -234,7 +236,7 @@ void PluginStepParser::endFunction(const json &data) {
     MICROCI_STEP_DURATION=$SECONDS
     echo "Status: ${status}"
     echo "Duration: ${MICROCI_STEP_DURATION}"
-  } >> .microCI.log
+  } >> .microCI.log 2>&1
 
   # Notification at the terminal
   if [ "${MICROCI_STEP_SKIP}" = "yes" ]

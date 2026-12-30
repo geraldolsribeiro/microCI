@@ -1,0 +1,8 @@
+steps:
+  - name: "Test bash stderr capture 05"
+    docker: "debian:stable-slim"
+    plugin:
+      name: bash
+      bash: |
+        echo 'MICROCI_STDOUT_MARKER_05'
+        echo 'MICROCI_STDERR_MARKER_05' >&2

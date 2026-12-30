@@ -460,7 +460,7 @@ function step_format_c___code_with_clang_format() {
     MICROCI_STEP_DURATION=$SECONDS
     echo "Status: ${status}"
     echo "Duration: ${MICROCI_STEP_DURATION}"
-  } >> .microCI.log
+  } >> .microCI.log 2>&1
 
   # Notification at the terminal
   if [ "${MICROCI_STEP_SKIP}" = "yes" ]; then
