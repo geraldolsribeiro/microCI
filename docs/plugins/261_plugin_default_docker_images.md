@@ -42,6 +42,7 @@ microCI --help default_docker_images
 | `pikchr`         | `intmain/microci_pikchr:latest`                       |
 | `plantuml`       | `intmain/microci_plantuml:latest`                     |
 | `raspberry_pico` | `intmain/microci_raspberry_pico`                      |
+| `sent`           | `intmain/microci_sent:latest`                         |
 | `template`       | `chevdor/tera:latest`                                 |
 | `vhdl-format`    | `intmain/microci_ghdl:latest`                         |
 

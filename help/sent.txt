@@ -1,0 +1,203 @@
+
+  [38;2;189;147;249;1m# [m[38;2;189;147;249;1m📚 sent[m[38;2;189;147;249;1m plugin[m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mOverview[m
+
+  The [38;2;255;184;108;1mmicroCI[m [38;2;80;250;123msent[m plugin renders presentations from
+  [38;2;255;121;198;4msent[m source files ([38;2;80;250;123m.sent[m), the minimal
+  plain-text presentation tool. Use it when slides should be generated as part of
+  the same reproducible pipeline as the rest of the project.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mFeatures[m
+
+  • [38;2;255;184;108;1mPDF export[m — with [38;2;80;250;123moutput[m, the presentation is rendered headlessly
+  (under Xvfb) to a PDF file; no display required.
+  • [38;2;255;184;108;1mInteractive mode[m — without [38;2;80;250;123moutput[m, sent runs fullscreen in the
+  foreground, forwarding the host X11 session ([38;2;80;250;123mDISPLAY[m, [38;2;80;250;123m/tmp/.X11-unix[m
+  and [38;2;80;250;123mXAUTHORITY[m). It also works on Wayland sessions through XWayland.
+  • [38;2;255;184;108;1mReproducible font[m — the default font is JetBrainsMono Nerd Font Mono,
+  baked into the Docker image.
+  • [38;2;255;184;108;1mImage slides[m — the image ships the farbfeld toolset ([38;2;80;250;123m2ff[m, [38;2;80;250;123mpng2ff[m,
+  [38;2;80;250;123mff2png[m, [38;2;80;250;123mff2jpg[m, [38;2;80;250;123mjpg2ff[m), so [38;2;80;250;123m@[m image slides work out of the box.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mSetup and[m[38;2;189;147;249;1m configuration[m
+
+  Add a pipeline step in [38;2;80;250;123m.microCI.yml[m and configure the [38;2;80;250;123msent[m plugin under [38;2;80;250;123mplugin[m.
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
+
+   [38;2;80;250;123mname[m   │ string; required. Must be [38;2;80;250;123msent[m.
+   [38;2;80;250;123msource[m │ string; required. Input [38;2;80;250;123m.sent[m file, relative to the repository root. Alias: [38;2;80;250;123minput[m.
+   [38;2;80;250;123moutput[m │ string; optional. Output PDF path. When omitted, sent runs interactively (X11
+          │ forwarding).
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1mConfiguration[m[38;2;189;147;249;1m notes[m
+
+  • [38;2;80;250;123msource[m takes a single file; a list is rejected with an error.
+  • Interactive mode requires the [38;2;80;250;123mDISPLAY[m environment variable; without it the
+  step fails fast with a clear message.
+  • If X11 cookie authentication fails inside the container, allow local
+  connections once on the host ([38;2;80;250;123mxhost +local:[m) or use XWayland.
+  • Default image is [38;2;80;250;123mintmain/microci_sent:latest[m.
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mExample[m
+
+    [38;5;212msteps[0m:
+      - [38;5;212mname[0m: [38;5;228m"Render sent presentation"[0m
+        [38;5;212mdescription[0m: [38;5;228m"Render a .sent presentation to PDF"[0m
+        [38;5;212mdocker[0m: [38;5;228m"intmain/microci_sent:latest"[0m  [38;5;61m# default image for this plugin[0m
+        [38;5;212mnetwork[0m: none                          [38;5;61m# default network for this plugin[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: [38;5;228m"sent"[0m
+          [38;5;212msource[0m: [38;5;228m"sent/microci.sent"[0m          [38;5;61m# input .sent file[0m
+          [38;5;212moutput[0m: [38;5;228m"sent/microci.pdf"[0m           [38;5;61m# remove this line for interactive mode[0m
+
+  [38;2;189;147;249;1m## [m[38;2;189;147;249;1mNotes[m
+
+  • In interactive mode: arrow keys/space/[38;2;80;250;123mn[m/[38;2;80;250;123ml[m advance, [38;2;80;250;123mk[m/[38;2;80;250;123mp[m go back,
+  [38;2;80;250;123mr[m reloads, [38;2;80;250;123mg[m saves a PDF, [38;2;80;250;123mx[m toggles the cursor, [38;2;80;250;123mq[m/[38;2;80;250;123mEsc[m quits.
+  • The headless PDF is rendered at 1920x1080 (one PDF page per slide).
+
+  [38;2;189;147;249;1m### [m[38;2;189;147;249;1m⚙️ Common[m[38;2;189;147;249;1m configuration[m
+
+  All microCI steps share the same set of common fields. These are [38;2;255;184;108;1mnot plugin-specific[m: they apply
+  to every plugin and are documented once in the shared snippet so each plugin page stays focused
+  on its own parameters.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStructure[m
+
+    [38;5;117m---[0m
+    [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
+    [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+    [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
+      - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
+        [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
+        [38;5;212mplugin[0m:                     [38;5;61m# required[0m
+          [38;5;212mname[0m: <plugin>            [38;5;61m# required; exact plugin id string[0m
+          [38;5;61m# ... plugin-specific fields (read the plugin page!)[0m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mStep-level common[m[38;2;189;147;249;1m fields[m
+
+   Field       │ Description
+  ─────────────┼──────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mname[m        │ [38;2;255;184;108;1mrequired[m. Step name shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mdescription[m │ optional. Step description
+   [38;2;80;250;123mdocker[m      │ optional. Docker image used by the step.
+   [38;2;80;250;123mnetwork[m     │ optional. Network visibility. [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m.
+   [38;2;80;250;123mrun_as[m      │ optional. User id inside the container. [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m.
+   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ optional. Custom ownership for outputs. Default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m.
+   [38;2;80;250;123menvs[m        │ optional. Environment variables. Values may reference [38;2;80;250;123m${VAR}[m from files: [38;2;80;250;123m.env[m,
+               │ [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
+   [38;2;80;250;123mvolumes[m     │ optional. List of [38;2;80;250;123m{source, destination, mode}[m. Host paths mounted in the
+               │ container. [38;2;80;250;123mmode:[m shall be [38;2;80;250;123mrw[m or [38;2;80;250;123mro[m.
+   [38;2;80;250;123mdevices[m     │ optional. List of devices exposed to the container; e.g. [38;2;80;250;123m/dev/dri/[m
+   [38;2;80;250;123mprivileged[m  │ optional. Privileged mode; default [38;2;80;250;123mfalse[m.
+   [38;2;80;250;123mssh[m         │ optional. Inject the host [38;2;80;250;123m~/.ssh[m into the container for SSH-based operations.
+               │ See [38;2;255;121;198;4mSSH access[1][m.
+   [38;2;80;250;123monly[m        │ optional. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal runs
+   [38;2;80;250;123mif[m          │ optional. Runtime guard; when false the step prints [38;2;80;250;123mSKIP (if condition not met)[m
+               │ and the pipeline continues
+
+  [38;2;255;121;198m[1]: SSH access[m [38;2;139;233;253;4m#ssh-access[m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSSH access ([m[38;2;80;250;123;1mssh:[m[38;2;189;147;249;1m)[m
+
+  The [38;2;80;250;123mssh[m field injects the host [38;2;80;250;123m~/.ssh[m directory into the container so operations
+  inside the step can authenticate over SSH (e.g. the [38;2;80;250;123mfetch[m plugin with [38;2;80;250;123mssh://[m URLs,
+  or [38;2;80;250;123mbash[m steps that push through SSH).
+
+   Key       │ Description
+  ───────────┼────────────────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mcopy_from[m │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it, [38;2;80;250;123mGIT_SSH_COMMAND[m uses the
+             │ injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F /.microCI_ssh/config[m), so Host aliases, users
+             │ and IPs resolve exactly as on the host.
+   [38;2;80;250;123mcopy_to[m   │ Optional. Copies the injected files to this container directory (e.g. [38;2;80;250;123m/root/.ssh[m).
+             │ Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must be the SSH directory of
+             │ the user running the command inside the container.
+   [38;2;80;250;123mformat[m    │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m. Default [38;2;80;250;123mid_rsa[m
+             │ (e.g. [38;2;80;250;123mid_ed25519[m).
+
+  Notes:
+
+  • The host needs a [38;2;80;250;123m~/.ssh/config[m file (microCI checks it at startup); it is where Host
+  aliases like [38;2;80;250;123mHost gitolite[m (with [38;2;80;250;123mUser[m/[38;2;80;250;123mHostName[m/[38;2;80;250;123mIdentityFile[m) are defined.
+  • To fetch [38;2;80;250;123mssh://gitolite/...[m style URLs, [38;2;80;250;123mcopy_from[m alone is enough: the alias is
+  resolved from the injected [38;2;80;250;123m~/.ssh/config[m through [38;2;80;250;123mGIT_SSH_COMMAND[m, independently of
+  the user running [38;2;80;250;123mgit[m inside the container.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mConditional steps ([m[38;2;80;250;123;1mif[m[38;2;189;147;249;1m)[m
+
+  The [38;2;80;250;123mif:[m property evaluates at runtime: when the condition is false the step is
+  recorded as [38;2;255;184;108;1mskipped[m (same JSON status as [38;2;80;250;123mplugin.name: skip[m) and the pipeline
+  continues with the next step. [38;2;80;250;123mplugin.name: skip[m disables a step statically;
+  [38;2;80;250;123mif:[m guards it conditionally.
+
+  [38;2;80;250;123mif:[m accepts two styles:
+
+  1. [38;2;255;184;108;1mContext expressions[m — when the value contains [38;2;80;250;123menv.[m, [38;2;80;250;123mgit.[m, [38;2;80;250;123m==[m, [38;2;80;250;123m!=[m,
+  [38;2;80;250;123m&&[m, [38;2;80;250;123m||[m or starts with [38;2;80;250;123m![m, microCI translates it into a shell test:
+    • [38;2;80;250;123menv.NAME[m reads the environment variable [38;2;80;250;123mNAME[m
+    • [38;2;80;250;123mgit.branch[m, [38;2;80;250;123mgit.commitSha[m, [38;2;80;250;123mgit.origin[m, [38;2;80;250;123mgit.commitMsg[m
+    • [38;2;80;250;123m'single'[m / [38;2;80;250;123m"double"[m quoted literals, [38;2;80;250;123m==[m, [38;2;80;250;123m!=[m, [38;2;80;250;123m&&[m, [38;2;80;250;123m||[m, leading [38;2;80;250;123m![m
+    • parentheses are not supported; unbalanced quotes are rejected
+  2. [38;2;255;184;108;1mRaw shell[m — anything else is passed verbatim, so you write the full
+  shell condition yourself.
+
+    [38;5;212msteps[0m:
+      [38;5;61m# 1. Only in a specific branch[0m
+      - [38;5;212mname[0m: [38;5;228m"Publish docs on main only"[0m
+        [38;5;212mif[0m: git.branch == 'main'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: mkdocs-material
+
+      [38;5;61m# 2. Env var defined and matching an expected value[0m
+      - [38;5;212mname[0m: [38;5;228m"Deploy to production"[0m
+        [38;5;212mif[0m: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: git-deploy
+
+      [38;5;61m# 3. Nightly/scheduled runs (the CI system sets the variable)[0m
+      - [38;5;212mname[0m: [38;5;228m"Nightly full build"[0m
+        [38;5;212mif[0m: env.NIGHTLY == 'true'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: golang
+
+      [38;5;61m# 4. Never publish a '[skip ci]' commit[0m
+      - [38;5;212mname[0m: [38;5;228m"Announce release"[0m
+        [38;5;212mif[0m: git.commitMsg != '[skip ci] announce'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 5. Only on a specific hostname (dedicated build agent)[0m
+      - [38;5;212mname[0m: [38;5;228m"Flash device"[0m
+        [38;5;212mif[0m: [38;5;228m'[ "$(hostname)" = "build-agent-01" ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 6. Only if a file exists[0m
+      - [38;5;212mname[0m: [38;5;228m"Package artifacts"[0m
+        [38;5;212mif[0m: [38;5;228m'[ -f dist/release.tar.zst ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
+
+  The workspace inside the container is [38;2;80;250;123m/microci_workspace[m (the repo root is mounted there).
+  The generated script is plain Bash: [38;2;80;250;123mmicroCI | bash[m.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSecrets and environment[m[38;2;189;147;249;1m files[m
+
+  Secrets (tokens, credentials for minio/jfrog/git) are never hardcoded in [38;2;80;250;123m.microCI.yml[m.
+  They live in environment files, referenced as [38;2;80;250;123m"${VAR}"[m:
+
+   File                                           │ Format
+  ────────────────────────────────────────────────┼───────────────────────────────────────────────
+   [38;2;80;250;123m$HOME/.microCI.env[m                             │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env[m (project root)                            │ [38;2;80;250;123mVAR=VALUE[m
+   [38;2;80;250;123m.env.yml[m (project root)                        │ [38;2;80;250;123mVAR: VALUE[m
+
+  [38;2;189;147;249;1m#### [m[38;2;80;250;123;1munsafe[m[38;2;189;147;249;1m plugin[m[38;2;189;147;249;1m exception[m
+
+  The [38;2;80;250;123munsafe[m plugin runs commands directly on the host and [38;2;255;184;108;1mrejects[m these step fields:
+  [38;2;80;250;123mdocker[m, [38;2;80;250;123mnetwork[m, [38;2;80;250;123mvolumes[m, [38;2;80;250;123mrun_as[m, [38;2;80;250;123mdevices[m, [38;2;80;250;123mssh[m.
+

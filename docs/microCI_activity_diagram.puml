@@ -4,6 +4,10 @@
 @startuml
 start
 partition "Main pipeline" {
+:Extract plugin documentation; <<procedure>>
+floating note left: docmd
+floating note right: Extract documentation from source code to a markdown file
+
 :C++ check with cppcheck; <<procedure>>
 floating note left: cppcheck
 floating note right: No description available
@@ -48,9 +52,17 @@ floating note right: Apply coding standards
 floating note left: fetch
 floating note right: Download project dependencies
 
+:Fetch microci-editor web UI; <<input>>
+floating note left: fetch
+floating note right: Download the embedded web editor UI.
+
 :Build microCI static version; <<procedure>>
 floating note left: bash
 floating note right: No description available
+
+:Build microCI with Nix; <<procedure>>
+floating note left: bash
+floating note right: Build and smoke-test the Nix package in the official Nix container
 
 :Build docker image for microci_cpp_compiler; <<procedure>>
 floating note left: docker_build

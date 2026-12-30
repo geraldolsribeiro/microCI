@@ -19,13 +19,23 @@ all: \
 # colors are kept. Real glow resets are preserved, so no style leaks.
 GLOW_STYLE=$(CURDIR)/glow-dracula.json
 
+# help/*.txt are rendered with glow's truecolor + Unicode-table output.
+# Older glow releases emit different markup (256-colour / ASCII tables),
+# which would silently rewrite every help file on regeneration, so refuse
+# to run with an outdated glow.
+GLOW_MIN_VERSION := 3.1
+
 # Expand MkDocs snippet markers `--8<-- "docs/snippets/x.md"` with the
 # referenced file content (paths are repo-root relative, so the leading
 # docs/ is stripped) before rendering with glow.
 ../help/%.txt: plugins/???_plugin_%.md
 	@echo "Creating $@..."
+	@v=$$(glow --version 2>/dev/null | awk '{print $$3}'); \
+	if [ -z "$$v" ]; then echo "ERROR: glow not found in PATH (required to render help/*.txt)" >&2; exit 1; fi; \
+	if ! printf '%s\n%s\n' "$(GLOW_MIN_VERSION)" "$$v" | sort -V -c 2>/dev/null; then echo "ERROR: glow >= $(GLOW_MIN_VERSION) required to render help/*.txt (found $$v); install a newer glow from https://github.com/charmbracelet/glow/releases" >&2; exit 1; fi
 	@awk 'match($$0, /^--8<-- "([^"]+)"$$/, m) { path = m[1]; sub(/^docs\//, "", path); found = 0; while ((getline line < path) > 0) { print line; found = 1 }; close(path); if (!found) printf("snippet not found: %s\n", path) > "/dev/stderr"; next } { print }' $< | \
 	  CLICOLOR_FORCE=1 glow --width 100 --style $(GLOW_STYLE) | \
+	  perl -pe 's/\x1b\]8;[^\x1b\x07]*\x07//g' | \
 	  sed 's/[[:space:]]*$$//' > $@
 
 ../bin/microCI:
