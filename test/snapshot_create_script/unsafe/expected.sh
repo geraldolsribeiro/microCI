@@ -88,10 +88,56 @@ command -v curl &> /dev/null ||
 command -v docker &> /dev/null ||
   {
     echo -e "[0;31mThe utility docker was not found in the system[0m"
-    echo "See page 'Install Docker Engine on Ubuntu' at"
-    echo "https://docs.docker.com/engine/install/ubuntu/"
-    echo "See page 'Install Docker Desktop on Mac' at"
-    echo "https://docs.docker.com/desktop/setup/install/mac-install/"
+    if [ "$OS" = "Darwin" ]; then
+      echo "See page 'Install Docker Desktop on Mac' at"
+      echo "https://docs.docker.com/desktop/setup/install/mac-install/"
+    else
+      distro_ids=$(. /etc/os-release 2> /dev/null && echo "${ID:-} ${ID_LIKE:-}")
+      distro_url=""
+      for distro in $distro_ids; do
+        case "$distro" in
+          ubuntu)
+            distro_url="https://docs.docker.com/engine/install/ubuntu/"
+            break
+            ;;
+          debian)
+            distro_url="https://docs.docker.com/engine/install/debian/"
+            break
+            ;;
+          fedora)
+            distro_url="https://docs.docker.com/engine/install/fedora/"
+            break
+            ;;
+          rhel | centos)
+            distro_url="https://docs.docker.com/engine/install/rhel/"
+            break
+            ;;
+          rocky | rockylinux)
+            distro_url="https://docs.docker.com/engine/install/rockylinux/"
+            break
+            ;;
+          almalinux)
+            distro_url="https://docs.docker.com/engine/install/almalinux/"
+            break
+            ;;
+          ol | oracle)
+            distro_url="https://docs.docker.com/engine/install/oraclelinux/"
+            break
+            ;;
+          raspbian)
+            distro_url="https://docs.docker.com/engine/install/raspberry-pi-os/"
+            break
+            ;;
+        esac
+      done
+      if [ -n "$distro_url" ]; then
+        echo "See page 'Install Docker Engine on $distro' at"
+        echo "$distro_url"
+      else
+        echo "See page 'Install Docker Engine' for your distribution at"
+        echo "https://docs.docker.com/engine/install/"
+      fi
+    fi
     exit 1
   }
 
@@ -146,9 +192,11 @@ fi
 if [ ! -f ~/.ssh/known_hosts ]; then
   echo -e "[0;31mPlease set up SSH before using microCI[0m"
   echo "The ~/.ssh/known_hosts file was not found"
-  echo "Add your SSH public key to your git server, and"
-  echo "clone one of your projects using the SSH protocol"
-  echo "git clone git@your.git.server:/some/project.git /tmp"
+  echo "Populate it with the host keys of the git servers used by your pipeline,"
+  echo "for example:"
+  echo "[0;32mssh-keyscan github.com >> ~/.ssh/known_hosts[0m"
+  echo "[0;32mchmod 644 ~/.ssh/known_hosts[0m"
+  echo "Replace github.com with the hostname of your own git server"
   exit 1
 fi
 

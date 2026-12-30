@@ -13,6 +13,17 @@ microCI relies on a small set of standard tools:
 
 These tools are necessary because microCI generates Bash and expects a minimal runtime layer to execute portable steps consistently across machines.
 
+Pipelines that fetch or publish code over SSH also need an SSH key pair
+(`ssh-keygen`) and a populated `~/.ssh/known_hosts` file. The microCI preflight
+checks both and tells you how to fix them; to add a host key manually:
+
+```bash
+ssh-keyscan github.com >> ~/.ssh/known_hosts
+chmod 644 ~/.ssh/known_hosts
+```
+
+Replace `github.com` with the hostname of your own git server.
+
 At runtime, the simplicity stays the same: `microCI | bash`.
 
 To run only specific steps, use `-O/--only` for a single named step or `-N/--number` with one or more comma-separated step numbers, such as `microCI --number 2,3,5`.
@@ -87,6 +98,19 @@ For detailed installation instructions tailored to your operating system, visit 
 * **Linux**: [Install Docker Engine on Linux](https://docs.docker.com/engine/install/)
 * **macOS**: [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
 * **Windows**: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+
+Per-distribution Docker Engine instructions:
+
+* [Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+* [Debian](https://docs.docker.com/engine/install/debian/)
+* [Fedora](https://docs.docker.com/engine/install/fedora/)
+* [RHEL](https://docs.docker.com/engine/install/rhel/)
+* [CentOS](https://docs.docker.com/engine/install/centos/)
+* [Rocky Linux](https://docs.docker.com/engine/install/rockylinux/)
+* [AlmaLinux](https://docs.docker.com/engine/install/almalinux/)
+* [Oracle Linux](https://docs.docker.com/engine/install/oraclelinux/)
+* [Raspberry Pi OS](https://docs.docker.com/engine/install/raspberry-pi-os/)
+* [Binaries](https://docs.docker.com/engine/install/binaries/)
 
 ### Post-Installation Configuration (Linux)
 
