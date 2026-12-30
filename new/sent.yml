@@ -1,0 +1,15 @@
+#   # sent plugin
+#   
+#   Renders .sent presentations (suckless.org/sent) inside the
+#   intmain/microci_sent Docker image.
+#   With `output`, the PDF is rendered headlessly (Xvfb).
+#   Without `output`, sent runs interactively in fullscreen, forwarding the
+#   host X11 session (DISPLAY, /tmp/.X11-unix and XAUTHORITY); it also works
+#   on Wayland sessions through XWayland.
+#   Defaults: docker image intmain/microci_sent:latest, network none.
+steps:
+  - name: Render sent presentation
+    plugin:
+      name: sent
+      source: sent/microci.sent # Input .sent file, relative to the repo root
+      output: sent/microci.pdf  # Output PDF. Remove this line for interactive mode

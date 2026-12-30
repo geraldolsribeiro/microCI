@@ -1,0 +1,291 @@
+microCI
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                                                    ┃
+┃                          ░░░░░░░░░░░░░░░░░                         ┃
+┃                          ░░░░░░░█▀▀░▀█▀░░░                         ┃
+┃                          ░░░█░█░█░░░░█░░░░                         ┃
+┃                          ░░░█▀▀░▀▀▀░▀▀▀░░░                         ┃
+┃                          ░░░▀░░░░░░░░░░░░░                         ┃
+┃                          ░░░░░░░░░░░░░░░░░                         ┃
+┃                           microCI v0.51.1                          ┃
+┃           Write your pipeline once. Execute it anywhere.           ┃
+┃                                                                    ┃
+┃                                                                    ┃
+┃                        https://microci.dev/                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+❯ mkdir -p project
+❯ cd project
+\# Start a git repo
+❯ git init
+\
+❯ microCI --help
+Options:
+  -h,--help                Print this help
+  -V,--version             Print the microCI version
+  -T,--test-config         Configuration test
+  -A,--activity-diagram    Generate activity diagram
+  -a,--append-log          Append log
+  -O,--only name           Execute only a single step
+  -l,--list                List steps
+  -N,--number N[,N...]     Execute one or more numbered steps
+  -x,--hash hh             Execute the hh step
+  -U,--update-db           Update observability database
+
+❯ microCI --help
+[...]
+  -u,--update              Update microCI to stable stream
+  -D,--update-dev          Update microCI to development stream
+  -X,--uninstall           Uninstall
+  -i,--input file.yml      Load the configuration from file.yml
+  -H,--home alt_home_dir   Alternative home directory
+  -c,--config gitlab_ci    Create a .gitlab-ci.yml example config
+  -n,--new skip            Create a placeholder step
+  -n,--new bash            Create a command line step
+  -n,--new cpp             Create a C++ command line build step
+  -n,--new docmd           Create a documentation step
+  -n,--new asciidoc        Create a documentation step
+  -n,--new mkdocs_material Create a documentation step
+  -n,--new doxygen         Create a documentation step
+  -n,--new pandoc          Create a document conversion step
+
+❯ microCI --help
+[...]
+  -n,--new git_publish     Create a publish step
+  -n,--new git_deploy      Create a production deploy step
+  -n,--new plantuml        Create a diagram generation step
+  -n,--new pikchr          Create a diagram generation step
+  -n,--new mermaid         Create a diagram generation step
+  -n,--new clang-format    Create a code format step
+  -n,--new vhdl-format     Create a code format step
+  -n,--new beamer          Create a PDF presentation step
+  -n,--new fetch           Create a download external artfact step
+  -n,--new minio           Create a upload/download artifact step
+  -n,--new jfrog           Create a upload/download artifact step
+  -n,--new cppcheck        Create a C++ SAST step
+  -n,--new clang-tidy      Create a C++ SAST step
+  -n,--new flawfinder      Create a C++ SAST step
+  -n,--new docker_build    Create a local docker build step
+  -n,--new template        Create a template step
+  -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new unsafe          Create a command line step in host
+
+❯ microCI --help
+[...]
+Fetch external options
+  -e,--external argh
+    C++ Argh! A minimalist argument handler
+    https://github.com/adishavit/argh
+\
+  -e,--external doctest
+    The fastest feature-rich C++11/14/17/20/23 single-header testing framework
+    https://github.com/doctest/doctest
+\
+  -e,--external fmt
+    A modern formatting library
+    https://github.com/fmtlib/fmt
+
+❯ microCI --help
+[...]
+  -e,--external jwt-cpp
+    A header only library for creating and validating json web tokens in c++
+    https://github.com/Thalhammer/jwt-cpp
+\
+  -e,--external lyra
+    A simple to use, composable, command line parser for C++ 11 and beyond
+    https://github.com/bfgroup/Lyra
+\
+  -e,--external nlohmann_json
+    JSON for Modern C++
+    https://github.com/nlohmann/json
+\
+  -e,--external spdlog
+    Fast C++ logging library.
+    https://github.com/gabime/spdlog
+
+\# Starting with an empty project...
+❯ ls -al
+total 56
+drwxrwxr-x  3 geraldo geraldo  4096 Oct 14 08:47 .
+drwxrwxr-x 43 geraldo geraldo  4096 Oct 14 07:56 ..
+drwxrwxr-x  7 geraldo geraldo  4096 Oct 14 08:00 .git
+\
+\# Let's create a folder for dependency injection
+❯ mkdir -p external
+\
+❯ microCI --external doctest
+steps:
+  - name: "Fetch doctest header-only library"
+    description: "Retrieve build dependencies from external sources."
+    plugin:
+      name: "fetch"
+      target: external/include
+      items:
+        - git_archive: https://github.com/doctest/doctest.git
+          files:
+            - doctest/doctest.h
+\
+echo "┌────────────────────────────────────────────────────────┐"
+echo "│                         DEBUG                          │"
+echo "├────────────────────────────────────────────────────────┤"
+echo "│ The file '.microCI.yml' was edited from the template   │"
+echo "└────────────────────────────────────────────────────────┘"
+
+❯ microCI --external nlohmann_json
+steps:
+  - name: "Fetch nlohmann json header-only library"
+    description: "Retrieve build dependencies from external sources."
+    plugin:
+      name: "fetch"
+      target: external/include
+      items:
+        - git_archive: https://github.com/nlohmann/json.git
+          strip-components: 1
+          files:
+            - single_include/nlohmann
+\
+echo "┌────────────────────────────────────────────────────────┐"
+echo "│                         DEBUG                          │"
+echo "├────────────────────────────────────────────────────────┤"
+echo "│ The file '.microCI.yml' was edited from the template   │"
+echo "└────────────────────────────────────────────────────────┘"
+
+❯ ls -al
+total 60
+drwxrwxr-x  4 geraldo geraldo  4096 Oct 14 08:54 .
+drwxrwxr-x 43 geraldo geraldo  4096 Oct 14 07:56 ..
+drwxrwxr-x  2 geraldo geraldo  4096 Oct 14 08:50 external
+drwxrwxr-x  7 geraldo geraldo  4096 Oct 14 08:00 .git
+-rw-rw-r--  1 geraldo geraldo   712 Oct 14 08:54 .microCI.yml  <-- CI Pipeline
+\
+❯ microCI --list
+ 1 7039 Fetch doctest header-only library
+ 2 a395 Fetch nlohmann json header-only library
+
+❯ cat .microCI.yml
+steps:
+  - name: "Fetch doctest header-only library"
+    description: "Retrieve build dependencies from external sources."
+    plugin:
+      name: "fetch"
+      target: external/include
+      items:
+        - git_archive: https://github.com/doctest/doctest.git
+          files:
+            - doctest/doctest.h
+\
+\
+\# --- PLEASE MERGE THE CONTENT BELOW TO YOUR RECIPE ---
+  - name: "Fetch nlohmann json header-only library"
+    description: "Retrieve build dependencies from external sources."
+    plugin:
+      name: "fetch"
+      target: external/include
+      items:
+        - git_archive: https://github.com/nlohmann/json.git
+          strip-components: 1
+          files:
+            - single_include/nlohmann
+
+❯ git add .microCI.yml
+❯ git commit -m "Initial pipeline"
+[main (root-commit) 3585816] Initial pipeline
+ 1 file changed, 24 insertions(+)
+ create mode 100644 .microCI.yml
+\
+❯ microCI --list
+ 1 7039 Fetch doctest header-only library
+ 2 a395 Fetch nlohmann json header-only library
+\
+❯ microCI | bash
+\
+\
+\
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                                                    ┃
+┃                          ░░░░░░░░░░░░░░░░░                         ┃
+┃                          ░░░░░░░█▀▀░▀█▀░░░                         ┃
+┃                          ░░░█░█░█░░░░█░░░░                         ┃
+┃                          ░░░█▀▀░▀▀▀░▀▀▀░░░                         ┃
+┃                          ░░░▀░░░░░░░░░░░░░                         ┃
+┃                          ░░░░░░░░░░░░░░░░░                         ┃
+┃                           microCI v0.51.1                          ┃
+┃           Write your pipeline once. Execute it anywhere.           ┃
+┃                                                                    ┃
+┃                                                                    ┃
+┃                        https://microci.dev/                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+\
+\
+1 Fetch doctest header-only library.........................: OK
+2 Fetch nlohmann json header-only library...................: OK
+
+❯ tree external/
+external/
+└── include
+    ├── doctest
+    │   └── doctest.h
+    └── nlohmann
+        ├── json_fwd.hpp
+        └── json.hpp
+\
+4 directories, 3 files
+\
+❯ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .microCI.dbg
+        .microCI.log
+        Makefile
+        external/
+\
+❯ echo ".microCI.dbg" >> .gitignore
+❯ echo ".microCI.log" >> .gitignore
+❯ echo "external/include" >> .gitignore
+
+❯ microCI | bash # What happens here?
+\
+❯ microCI | cat -n | more
+1    #!/bin/bash
+2    # ----------------------------------------------------------------------
+3    # DON'T EDIT THIS FILE!
+4    # ----------------------------------------------------------------------
+5    # This bash script was generated by microCI v0.51.1
+6    # based on the configuration files:
+7    # - .microCI.yml   Pipeline steps
+8    # - ~/.microCI.env Global environment variables, secrets, and other non-versioned information
+9    # - .env           Project environment variables, secrets, and other non-versioned information
+[...]
+357  # ----------------------------------------------------------------------
+358  # Retrieve build dependencies from external sources.
+359  # ----------------------------------------------------------------------
+360  function step_fetch_doctest_header_only_library() {
+361    local SECONDS=0
+362    local MICROCI_STEP_NAME="Fetch doctest header-only library"
+363    local MICROCI_STEP_DESCRIPTION="Retrieve build dependencies from external sources."
+[...]
+397        echo "Step: Fetch doctest header-only library"
+398        # shellcheck disable=SC2140,SC2046
+399        docker run \
+400          --interactive \
+401          --attach stdout \
+402          --attach stderr \
+403          --rm \
+404          --name microci_fetch_doctest_header_only_library_$(head -c 8 /proc/sys/kernel/random/uuid) \
+405          --network host \
+406          --workdir /microci_workspace \
+407          --env CI_SERVER_HOST="gitlab-sdr.katim.com" \
+[...]
+420          --volume "${MICROCI_PWD}":"/microci_workspace":rw \
+421          "bitnamilegacy/git:latest" \
+422          /bin/bash -c "cd /microci_workspace \
+423             && mkdir -p external/include \
+424             && curl -s -fSL -R -J --clobber https://github.com/doctest/doctest/archive/master.tar.gz \
+425               | tar -C external/include --strip-components=1 -vzxf - 'doctest-master/doctest/doctest.h' 2>&1 \
+426             ; echo 'chown item target' \
+427             ; chown $(id -u):$(id -g) -Rv external/include \
+428             ; echo 'chown default target' \
+429             ; chown $(id -u):$(id -g) -Rv external/include"
+[...]

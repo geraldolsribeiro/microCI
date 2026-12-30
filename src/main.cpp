@@ -84,6 +84,7 @@
 #include "PlantumlPluginStepParser.hpp"
 #include "PluginStepParser.hpp"
 #include "RaspberryPicoPluginStepParser.hpp"
+#include "SentPluginStepParser.hpp"
 #include "TemplatePluginStepParser.hpp"
 #include "UnsafePluginStepParser.hpp"
 #include "VHDLFormatPluginStepParser.hpp"
@@ -122,6 +123,7 @@
 #include "new/plantuml.hpp"
 #include "new/poppler.hpp"
 #include "new/raspberry_pico.hpp"
+#include "new/sent.hpp"
 #include "new/skip.hpp"
 #include "new/template.hpp"
 #include "new/unsafe.hpp"
@@ -160,6 +162,7 @@
 #include "help/plantuml.hpp"
 #include "help/poppler.hpp"
 #include "help/raspberry_pico.hpp"
+#include "help/sent.hpp"
 #include "help/skip.hpp"
 #include "help/template.hpp"
 #include "help/vhdl-format.hpp"
@@ -249,6 +252,7 @@ Options:
   -n,--new pikchr          Create a diagram generation step
   -n,--new plantuml        Create a diagram generation step
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new sent            Create a presentation step
   -n,--new skip            Create a placeholder step
   -n,--new template        Create a template step
   -n,--new unsafe          Create a command line step in host
@@ -1177,6 +1181,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     uCI.RegisterPlugin("asciidoc",        std::make_shared<AsciidocPluginStepParser>(&uCI));
     uCI.RegisterPlugin("template",        std::make_shared<TemplatePluginStepParser>(&uCI));
     uCI.RegisterPlugin("raspberry_pico",  std::make_shared<RaspberryPicoPluginStepParser>(&uCI));
+    uCI.RegisterPlugin("sent",            std::make_shared<SentPluginStepParser>(&uCI));
     uCI.RegisterPlugin("unsafe",          std::make_shared<UnsafePluginStepParser>(&uCI));
     // clang-format on
 
@@ -1218,6 +1223,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     MICROCI_HELP(plantuml);
     MICROCI_HELP(poppler);
     MICROCI_HELP(raspberry_pico);
+    MICROCI_HELP(sent);
     MICROCI_HELP(skip);
     MICROCI_HELP(template);
     MICROCI_HELP(vhdl_format);
@@ -1360,6 +1366,7 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
       MICROCI_TPL(true,  "pandoc",          ".microCI.yml",  yml, pandoc);
       MICROCI_TPL(true,  "template",        ".microCI.yml",  yml, template);
       MICROCI_TPL(true,  "raspberry_pico",  ".microCI.yml",  yml, raspberry_pico);
+      MICROCI_TPL(true,  "sent",            ".microCI.yml",  yml, sent);
       MICROCI_TPL(true,  "poppler",         ".microCI.yml",  yml, poppler);
       MICROCI_TPL(true,  "unsafe",          ".microCI.yml",  yml, unsafe);
       // clang-format on
