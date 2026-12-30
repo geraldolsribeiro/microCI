@@ -22,6 +22,9 @@ tagged release. Latest changes on top.
 - Improved preflight hints: the docker-missing message now matches the detected
   Linux distribution, and the missing `known_hosts` message shows the
   `ssh-keyscan` recipe (#162, #163).
+- The `clang-format` plugin now checks the workspace for a `.clang-format`
+  config file and warns when none is found, before formatting with the default
+  style (#17).
 
 ### Documentation
 
