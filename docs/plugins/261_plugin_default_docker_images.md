@@ -19,6 +19,11 @@ This reference is also available directly from the terminal:
 microCI --help default_docker_images
 ```
 
+> **Note:** the generated script pulls every image the pipeline uses before
+> running the steps. The **first** pull of an image can take a few minutes,
+> depending on the image size and the network speed; subsequent runs reuse the
+> locally cached image (see `MICROCI_DOCKER_PULL_CACHE_HOURS`).
+
 ## Plugins with a compiled default image
 
 | Plugin           | Default image                                         |

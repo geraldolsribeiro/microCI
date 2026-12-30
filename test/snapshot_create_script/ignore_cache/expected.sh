@@ -477,6 +477,7 @@ function step_node_js_commands() {
 
   ((++MICROCI_STEP_NUMBER))
 }
+echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
 echo 'Updating debian:stable-slim docker image...'
 docker pull debian:stable-slim --quiet
 echo 'Updating intmain/microci_nodejs:latest docker image...'

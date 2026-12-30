@@ -18,6 +18,11 @@
 
     microCI --help default_docker_images
 
+    [38;2;255;184;108;1;3mNote:[m[38;2;241;250;140;3m the generated script pulls every image the pipeline uses[m[38;2;241;250;140;3m before[m[38;2;241;250;140;3m                      [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m
+    [3;38;2;241;250;140m[m[38;2;241;250;140;3mrunning the steps. The [m[38;2;255;184;108;1;3mfirst[m[38;2;241;250;140;3m pull of an image can take a few[m[38;2;241;250;140;3m minutes,[m[38;2;241;250;140;3m                      [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m
+    [3;38;2;241;250;140m[m[38;2;241;250;140;3mdepending on the image size and the network speed; subsequent runs reuse[m[38;2;241;250;140;3m the[m[38;2;241;250;140;3m               [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m
+    [3;38;2;241;250;140m[m[38;2;241;250;140;3mlocally cached image (see [m[38;2;80;250;123;3mMICROCI_DOCKER_PULL_CACHE_HOURS[m[38;2;241;250;140;3m).[m[38;2;241;250;140;3m                                [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m[38;2;241;250;140;3m [m
+
   [38;2;189;147;249;1m## [m[38;2;189;147;249;1mPlugins with a compiled default[m[38;2;189;147;249;1m image[m
 
    Plugin                                   │ Default image

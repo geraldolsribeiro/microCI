@@ -601,6 +601,7 @@ function step_launch_local_documentation_server_127_0_0_1_8000__ctrl_c_to_stop_(
 
   ((++MICROCI_STEP_NUMBER))
 }
+echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
 if microCI_should_pull_docker_image 'bitnamilegacy/git:latest'; then
   echo 'Updating bitnamilegacy/git:latest docker image...'
   docker pull bitnamilegacy/git:latest --quiet

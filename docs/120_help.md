@@ -61,6 +61,7 @@ Options:
   -n,--new pikchr          Create a diagram generation step
   -n,--new plantuml        Create a diagram generation step
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new sent            Create a presentation step
   -n,--new skip            Create a placeholder step
   -n,--new template        Create a template step
   -n,--new unsafe          Create a command line step in host

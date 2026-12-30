@@ -505,6 +505,7 @@ function step_generate_files() {
 
   ((++MICROCI_STEP_NUMBER))
 }
+echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
 if microCI_should_pull_docker_image 'chevdor/tera:latest'; then
   echo 'Updating chevdor/tera:latest docker image...'
   docker pull chevdor/tera:latest --quiet
