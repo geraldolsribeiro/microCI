@@ -41,7 +41,15 @@ void PandocPluginStepParser::Parse(const YAML::Node &step) {
   auto output   = std::string{"output.pdf"};
   auto basePath = std::string{"."};
   std::list<std::string> inputList;
-  std::list<std::string> optionList = {"--pdf-engine=xelatex"};
+  std::list<std::string> optionList;
+
+  // The PDF engine defaults to xelatex (pdflatex is not designed for
+  // unicode); the 'pdf_engine' plugin key replaces it (#1).
+  if (step["plugin"]["pdf_engine"]) {
+    optionList.push_back("--pdf-engine=" + step["plugin"]["pdf_engine"].as<std::string>());
+  } else {
+    optionList.push_back("--pdf-engine=xelatex");
+  }
 
   if (step["plugin"]["output"]) {
     output = step["plugin"]["output"].as<std::string>();
