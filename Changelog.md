@@ -55,6 +55,8 @@ tagged release. Latest changes on top.
   `bitnamilegacy/git:latest`. The new image is built from `dockerfiles/git`
   in this repository and bundles bash, git, curl, tar, gzip, zip, unzip and
   ssh (#61).
+- Split over-long `echo` lines in the generated script (the first-pull note and
+  the ED25519 preflight hints) into multiple shorter commands.
 
 ### Fixed
 
