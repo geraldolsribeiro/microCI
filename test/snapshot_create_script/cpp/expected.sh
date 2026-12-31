@@ -421,6 +421,7 @@ function step_build_static_version_of_microci() {
   local title=${title:0:60}
 
   echo -ne "[0;36m${title}[0m: "
+  local GCC_COLORS="always"
 
   {
     (
@@ -440,6 +441,7 @@ function step_build_static_version_of_microci() {
         --name microci_build_static_version_of_microci_$(head -c 8 /proc/sys/kernel/random/uuid) \
         --network none \
         --workdir /microci_workspace \
+        --env GCC_COLORS="always" \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
         "intmain/microci_cpp_compiler:latest" \
         /bin/bash -c "cd /microci_workspace \

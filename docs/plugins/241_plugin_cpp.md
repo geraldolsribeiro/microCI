@@ -28,6 +28,9 @@ Add a pipeline step in `.microCI.yml` and configure the `cpp` plugin under `plug
 * Blank lines and lines starting with `#` are ignored in the command script.
 * All commands run inside `/microci_workspace`.
 * Default image is `intmain/microci_cpp_compiler:latest`.
+* `GCC_COLORS=always` is injected automatically so compiler diagnostics keep
+  their colors in piped CI logs; set `GCC_COLORS` in the step `envs` to
+  override it.
 
 ## Example
 

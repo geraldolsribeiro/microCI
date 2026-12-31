@@ -29,6 +29,7 @@
 
 #include "CppPluginStepParser.hpp"
 
+#include <algorithm>
 #include <fstream>
 
 namespace microci {
@@ -47,6 +48,14 @@ void CppPluginStepParser::Parse(const YAML::Node &step) {
   data                     = parseNetwork(step, data, "none");
   data                     = parseDevices(step, data);
   tie(data, volumes, envs) = parseSsh(step, data, volumes, envs);
+
+  // g++ only emits colored diagnostics when it detects a TTY; inside docker
+  // the output is piped, so force colors unless the user already set
+  // GCC_COLORS in the step or global environment (#80).
+  if (std::none_of(envs.begin(), envs.end(),
+                   [](const auto &env) { return env.name == "GCC_COLORS"; })) {
+    envs.insert(EnvironmentVariable{"GCC_COLORS", "always"});
+  }
 
   if (step["plugin"]["bash"]) {
     cmdsStr = step["plugin"]["bash"].as<std::string>();
