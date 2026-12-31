@@ -19,6 +19,8 @@ tagged release. Latest changes on top.
 - Added the `--log-level` option and the `MICROCI_LOG_LEVEL` environment
   variable to control console output verbosity; debug and info boxes are now
   hidden at the default `info` level (#107).
+- Added the `--latest` flag, which prints the latest microCI release tag
+  fetched from the GitHub releases API (#58).
 
 ### Changed
 
