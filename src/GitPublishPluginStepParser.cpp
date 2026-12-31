@@ -64,7 +64,7 @@ void GitPublishPluginStepParser::Parse(const YAML::Node &step) {
   data["PLUGIN_COPY_FROM"] = pluginCopyFrom;
   data["GIT_BRANCH"]       = gitBranch;
   data["STEP_NAME"]        = stepName(step);
-  data["DOCKER_IMAGE"]     = stepDockerImage(step, "bitnamilegacy/git:latest");
+  data["DOCKER_IMAGE"]     = stepDockerImage(step, "intmain/microci_git:latest");
   data["FUNCTION_NAME"]    = sanitizeName(stepName(step));
   data["STEP_DESCRIPTION"] = stepDescription(step, "Publish files to a git repository");
 

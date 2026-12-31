@@ -1,6 +1,6 @@
 #   # fetch plugin
 #   
-#   Defaults: docker image bitnamilegacy/git:latest, network host, run_as root.
+#   Defaults: docker image intmain/microci_git:latest, network host, run_as root.
 #   Tip: you can remove the optional fields, the default values will be applied
 #   
 steps:

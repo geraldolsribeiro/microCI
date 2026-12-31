@@ -1,0 +1,10 @@
+.microCI.yml
+matrix_out
+fixture.tar.gz
+fixture.git
+seed_work
+url_fixture.txt
+run_*.log
+found_*.txt
+.microCI_fetch_tmp
+out.sh

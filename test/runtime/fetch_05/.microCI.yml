@@ -1,0 +1,13 @@
+steps:
+  - name: "Extract files from a local tarball"
+    description: "Exercise the offline fetch variant; no network access required."
+    plugin:
+      name: "fetch"
+      target: external # Default location for fetched files; can be overridden by items/target
+      items:
+        - git_archive: offline-fixture # Unused when offline is set; kept to make the item type explicit
+          offline: fixture.tar.gz # Local tarball extracted with tar only (no curl, no git)
+          strip-components: "1" # String form: strips the leading sub/ level
+          files: # List of files to extract into the target directory
+            - sub/file1.txt # Final file will be external/file1.txt
+            - sub/file2.txt # Final file will be external/file2.txt

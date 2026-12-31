@@ -35,9 +35,9 @@ microCI --help default_docker_images
 | `cpp`            | `intmain/microci_cpp_compiler:latest`                 |
 | `cppcheck`       | `intmain/microci_cpp_compiler:latest`                 |
 | `docmd`          | `intmain/microci_docmd:0.3`                           |
-| `fetch`          | `bitnamilegacy/git:latest`                            |
+| `fetch`          | `intmain/microci_git:latest`                                   |
 | `flawfinder`     | `intmain/microci_flawfinder:latest`                   |
-| `git_publish`    | `bitnamilegacy/git:latest`                            |
+| `git_publish`    | `intmain/microci_git:latest`                                   |
 | `golang`         | `golang:latest`                                       |
 | `nodejs`         | `intmain/microci_nodejs:latest`                      |
 | `jfrog`          | `releases-docker.jfrog.io/jfrog/jfrog-cli-full-v2-jf` |
@@ -87,5 +87,9 @@ set by the template, not by a parser.
   implicit `latest` tag.
 * The step-level `docker:` key always wins over the plugin default, except for
   `mkdocs_material`, whose image is fixed.
+* The `fetch` and `git_publish` plugins default to `intmain/microci_git:latest`.
+  Pipelines that still pin the previous default `bitnamilegacy/git:latest`
+  with the step-level `docker:` key keep working: the image is only a default,
+  and both git images run the same commands.
 
 --8<-- "docs/snippets/common-fields.md"

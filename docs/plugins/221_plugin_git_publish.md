@@ -28,7 +28,7 @@ Add a pipeline step in `.microCI.yml` and configure the `git_publish` plugin und
 ### Configuration notes
 
 * Requires `ssh` (`copy_from`, `copy_to`, `format: id_ed25519`) for SSH-based repository access.
-* The step runs with `run_as: root` and `network: host` by default; image `bitnamilegacy/git:latest`.
+* The step runs with `run_as: root` and `network: host` by default; image `intmain/microci_git:latest`.
 * Set `clean_before` to false to keep existing repository files.
 
 ## Example
@@ -37,7 +37,7 @@ Add a pipeline step in `.microCI.yml` and configure the `git_publish` plugin und
 steps:
   - name: "Publish to another Git repository"
     description: "Description of this step"
-    docker: "bitnamilegacy/git:latest"   # default image for this plugin
+    docker: "intmain/microci_git:latest"   # default image for this plugin
     network: host                          # default network for this plugin
     envs:
       DISABLE_WELCOME_MESSAGE: "true"           # default environment variable

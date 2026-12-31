@@ -444,7 +444,7 @@ function step_publish_to_another_git_repository() {
         --env GIT_SSH_COMMAND="ssh -i /.microCI_ssh/id_ed25519 -F /.microCI_ssh/config -o UserKnownHostsFile=/.microCI_ssh/known_hosts" \
         --volume "${HOME}/.ssh":"/.microCI_ssh":ro \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "bitnamilegacy/git:latest" \
+        "intmain/microci_git:latest" \
         /bin/bash -c "cd /microci_workspace \
            && git clone --branch gh-pages 'git@seuservidor.com.br:awesome_deploy.git' --depth 1 '/tmp/microci_deploy' 2>&1 \
            && git -C /tmp/microci_deploy config user.name  '$(git config --get user.name)' 2>&1 \
@@ -483,13 +483,13 @@ function step_publish_to_another_git_repository() {
   ((++MICROCI_STEP_NUMBER))
 }
 echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'bitnamilegacy/git:latest'; then
-  echo 'Updating bitnamilegacy/git:latest docker image...'
-  docker pull bitnamilegacy/git:latest --quiet
-fi
 if microCI_should_pull_docker_image 'debian:stable-slim'; then
   echo 'Updating debian:stable-slim docker image...'
   docker pull debian:stable-slim --quiet
+fi
+if microCI_should_pull_docker_image 'intmain/microci_git:latest'; then
+  echo 'Updating intmain/microci_git:latest docker image...'
+  docker pull intmain/microci_git:latest --quiet
 fi
 
 # Execute steps in the pipeline

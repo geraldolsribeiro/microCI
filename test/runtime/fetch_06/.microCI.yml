@@ -1,0 +1,14 @@
+steps:
+  - name: "Fetch files pinned to a commit hash"
+    description: "Exercise tag: with a commit hash and verify unrelated folders are skipped."
+    plugin:
+      name: "fetch"
+      target: external # Default location for fetched files; can be overridden by items/target
+      items:
+        - git_archive: https://github.com/geraldolsribeiro/microCI.git # Pinned to a commit; resolves to /archive/<sha>.tar.gz
+          tag: e92cfa2cc157b7fd14b937bd2b54b668cba290b1 # Tag, branch, commit hash, or HEAD
+          # No strip-components: the default removes one leading level
+          # (microCI-<sha>/), so files keep their in-repo paths and every
+          # other folder is skipped.
+          files: # List of files to extract into the target directory
+            - test/help.txt # Final file will be external/test/help.txt; every other folder is skipped

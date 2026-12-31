@@ -29,6 +29,7 @@
 
 #include "FetchPluginStepParser.hpp"
 
+#include <cctype>
 #include <fstream>
 
 namespace microci {
@@ -44,7 +45,7 @@ void FetchPluginStepParser::Parse(const YAML::Node &step) {
   data["STEP_NAME"]        = stepName(step);
   data["FUNCTION_NAME"]    = sanitizeName(stepName(step));
   data["STEP_DESCRIPTION"] = stepDescription(step, "Fetch external files used by the project");
-  data["DOCKER_IMAGE"]     = stepDockerImage(step, "bitnamilegacy/git:latest");
+  data["DOCKER_IMAGE"]     = stepDockerImage(step, "intmain/microci_git:latest");
 
   auto volumes             = parseVolumes(step);
   auto envs                = parseEnvs(step);
@@ -176,9 +177,17 @@ void FetchPluginStepParser::parseGithub(const YAML::Node &item, json &data) {
     gitRemote = "file://" + item["offline"].as<std::string>();
   }
 
+  // GitHub names the archive root folder <repo>-<tag>, stripping a leading
+  // "v" from the tag (v0.50.0 -> microCI-0.50.0). The file selectors below
+  // must use that normalized name, while the download URL keeps the full tag.
+  auto archiveTag = gitTag;
+  if (archiveTag.size() > 1 and archiveTag.front() == 'v' and std::isdigit(static_cast<unsigned char>(archiveTag[1]))) {
+    archiveTag.erase(0, 1);
+  }
+
   for (const auto &f : item["files"]) {
     // Single quotes to avoid expansion
-    files += std::format("'{}-{}/{}' ", repoName, gitTag, f.as<std::string>());
+    files += std::format("'{}-{}/{}' ", repoName, archiveTag, f.as<std::string>());
   }
 
   data["GIT_REMOTE"] = gitRemote;
@@ -225,9 +234,18 @@ void FetchPluginStepParser::parseGitArchive(const YAML::Node &item, json &data) 
       repoName = repoName.substr(repoName.find_last_of('/') + 1);
     }
 
+    // GitHub names the archive root folder <repo>-<tag>, stripping a leading
+    // "v" from the tag (v0.50.0 -> microCI-0.50.0). The file selectors below
+    // must use that normalized name, while the download URL keeps the full tag.
+    auto archiveTag = gitTag;
+    if (archiveTag.size() > 1 and archiveTag.front() == 'v' and
+        std::isdigit(static_cast<unsigned char>(archiveTag[1]))) {
+      archiveTag.erase(0, 1);
+    }
+
     for (const auto &f : item["files"]) {
       // Single quotes to avoid expansion
-      files += std::format("'{}-{}/{}' ", repoName, gitTag, f.as<std::string>());
+      files += std::format("'{}-{}/{}' ", repoName, archiveTag, f.as<std::string>());
     }
   } else {
     for (const auto &f : item["files"]) {

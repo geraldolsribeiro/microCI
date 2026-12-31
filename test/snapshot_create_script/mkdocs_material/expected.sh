@@ -507,7 +507,7 @@ function step_publish_documentation() {
         --env DISABLE_WELCOME_MESSAGE="true" \
         --volume "${HOME}/.ssh":"/.microCI_ssh":ro \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "bitnamilegacy/git:latest" \
+        "intmain/microci_git:latest" \
         /bin/bash -c "cd /microci_workspace \
            && mkdir -p /root/.ssh 2>&1 \
            && cp -Rv /.microCI_ssh/* /root/.ssh 2>&1 \
@@ -602,13 +602,13 @@ function step_launch_local_documentation_server_127_0_0_1_8000__ctrl_c_to_stop_(
   ((++MICROCI_STEP_NUMBER))
 }
 echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'bitnamilegacy/git:latest'; then
-  echo 'Updating bitnamilegacy/git:latest docker image...'
-  docker pull bitnamilegacy/git:latest --quiet
-fi
 if microCI_should_pull_docker_image 'debian:stable-slim'; then
   echo 'Updating debian:stable-slim docker image...'
   docker pull debian:stable-slim --quiet
+fi
+if microCI_should_pull_docker_image 'intmain/microci_git:latest'; then
+  echo 'Updating intmain/microci_git:latest docker image...'
+  docker pull intmain/microci_git:latest --quiet
 fi
 
 # Execute steps in the pipeline

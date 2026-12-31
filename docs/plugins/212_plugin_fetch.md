@@ -47,7 +47,7 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 * Use `token` for HTTPS-authenticated access to private repositories.
 * Use `offline` to support deterministic or disconnected builds.
 * Set `strip-components` when the archive contains nested directories you want to flatten.
-* Default image is `bitnamilegacy/git:latest`; network defaults to `host` and `run_as` to `root`.
+* Default image is `intmain/microci_git:latest`; network defaults to `host` and `run_as` to `root`.
 
 ## Example
 
@@ -55,7 +55,7 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 steps:
   - name: "Download external files into the project"
     description: "Retrieve build dependencies from external sources."
-    docker: "bitnamilegacy/git:latest"  # default image for this plugin
+    docker: "intmain/microci_git:latest"  # default image for this plugin
     network: host                       # default network for this plugin
     envs:
       DISABLE_WELCOME_MESSAGE: "true"   # default environment variable

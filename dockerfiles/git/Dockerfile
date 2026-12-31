@@ -33,5 +33,12 @@ LABEL org.opencontainers.image.authors="Geraldo Luis da Silva Ribeiro <geraldols
 RUN echo "2025-02-21" \
   && apk add --no-cache \
     bash \
-    git
+    ca-certificates \
+    curl \
+    git \
+    gzip \
+    openssh-client \
+    tar \
+    unzip \
+    zip
 CMD [ "/bin/echo", "microCI git image" ]

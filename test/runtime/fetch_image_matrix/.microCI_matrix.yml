@@ -1,0 +1,56 @@
+steps:
+  - name: "Fetch exercise for the image migration matrix"
+    description: "Runs every fetch variant against the docker image under test."
+    docker: "__MICROCI_TEST_IMAGE__" # Replaced by test.sh with each image of the matrix
+    plugin:
+      name: "fetch"
+      target: matrix_out
+      items:
+        # git_archive from a github.com .git URL: curl <tarball> | tar (a1)
+        - git_archive: https://github.com/geraldolsribeiro/microCI.git
+          tag: master
+          target: matrix_out/a1
+          strip-components: 1
+          files:
+            - test/help.txt
+        # github variant, default branch, several files (a2): unrelated
+        # folders must be skipped
+        - github: geraldolsribeiro/microCI
+          target: matrix_out/a2
+          strip-components: 1
+          files:
+            - test/help.txt
+            - docs/index.md
+        # github variant pinned to an explicit tag (a3)
+        - github: geraldolsribeiro/microCI
+          tag: v0.50.0
+          target: matrix_out/a3
+          strip-components: 1
+          files:
+            - test/help.txt
+        # git_archive pinned to a commit hash (a4)
+        - git_archive: https://github.com/geraldolsribeiro/microCI.git
+          tag: e92cfa2cc157b7fd14b937bd2b54b668cba290b1
+          target: matrix_out/a4
+          strip-components: 1
+          files:
+            - test/help.txt
+        # url variant against a local HTTP server (a5)
+        - url: http://127.0.0.1:47653/url_fixture.txt
+          target: matrix_out/a5
+        # offline variant: local tarball, tar only, string strip-components (a6)
+        - git_archive: offline-fixture
+          offline: fixture.tar.gz
+          target: matrix_out/a6
+          strip-components: "1"
+          files:
+            - sub/file1.txt
+            - sub/file2.txt
+        # generic remote: shallow git fetch + local git archive (a7). The
+        # fixture bare repo lives in the workspace, which the container mounts
+        # at /microci_workspace.
+        - git_archive: file:///microci_workspace/fixture.git
+          tag: master
+          target: matrix_out/a7
+          files:
+            - seed.txt

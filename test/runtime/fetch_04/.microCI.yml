@@ -1,0 +1,8 @@
+steps:
+  - name: "Download a single file over HTTP"
+    description: "Exercise the url fetch variant against a local HTTP server."
+    plugin:
+      name: "fetch"
+      target: external # Default location for fetched files; can be overridden by items/target
+      items:
+        - url: http://127.0.0.1:47653/url_fixture.txt # Single file downloaded with curl -O into the target

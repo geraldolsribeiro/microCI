@@ -444,7 +444,7 @@ function step_download_external_files_into_the_project() {
         --env GIT_SSH_COMMAND="ssh -i /.microCI_ssh/id_rsa -F /.microCI_ssh/config -o UserKnownHostsFile=/.microCI_ssh/known_hosts" \
         --volume "${HOME}/.ssh":"/.microCI_ssh":ro \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "bitnamilegacy/git:latest" \
+        "intmain/microci_git:latest" \
         /bin/bash -c "cd /microci_workspace \
            && mkdir -p /tmp/ \
            && curl -s -fSL -R -J --clobber https://github.com/geraldolsribeiro/microCI/archive/master.tar.gz \
@@ -599,7 +599,7 @@ function step_download_external_files_into_the_project() {
         --env DISABLE_WELCOME_MESSAGE="true" \
         --volume "${HOME}/.ssh":"/.microCI_ssh":ro \
         --volume "${MICROCI_PWD}":"/microci_workspace":rw \
-        "bitnamilegacy/git:latest" \
+        "intmain/microci_git:latest" \
         /bin/bash -c "cd /microci_workspace \
            && mkdir -p /home/bitnami/.ssh 2>&1 \
            && cp -Rv /.microCI_ssh/* /home/bitnami/.ssh 2>&1 \
@@ -671,13 +671,13 @@ function step_download_external_files_into_the_project() {
   ((++MICROCI_STEP_NUMBER))
 }
 echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'bitnamilegacy/git:latest'; then
-  echo 'Updating bitnamilegacy/git:latest docker image...'
-  docker pull bitnamilegacy/git:latest --quiet
-fi
 if microCI_should_pull_docker_image 'debian:stable-slim'; then
   echo 'Updating debian:stable-slim docker image...'
   docker pull debian:stable-slim --quiet
+fi
+if microCI_should_pull_docker_image 'intmain/microci_git:latest'; then
+  echo 'Updating intmain/microci_git:latest docker image...'
+  docker pull intmain/microci_git:latest --quiet
 fi
 
 # Execute steps in the pipeline
