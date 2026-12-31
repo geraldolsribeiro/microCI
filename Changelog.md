@@ -21,6 +21,8 @@ tagged release. Latest changes on top.
   hidden at the default `info` level (#107).
 - Added the `--latest` flag, which prints the latest microCI release tag
   fetched from the GitHub releases API (#58).
+- The `pandoc` plugin accepts a `pdf_engine` key to replace the default LaTeX
+  engine (`xelatex`), passed to pandoc as `--pdf-engine` (#1).
 
 ### Changed
 
