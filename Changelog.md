@@ -52,6 +52,12 @@ tagged release. Latest changes on top.
 
 - Added a related projects page linking microci-runner and microci-book (#111, #113).
 
+### Tests
+
+- Added a runtime test that runs a generated script with a PATH lacking
+  `curl`, asserting the preflight check fails early with the install hint
+  and never executes the pipeline steps (#16).
+
 ## [v0.61.0] - 2026-12-29
 
 ### Added
