@@ -28,6 +28,8 @@ At runtime, the simplicity stays the same: `microCI | bash`.
 
 To run only specific steps, use `-O/--only` for a single named step or `-N/--number` with one or more comma-separated step numbers, such as `microCI --number 2,3,5`.
 
+To temporarily skip specific plugins for a single run, use `-s/--skip-plugin` with a comma-separated list of plugin names, such as `microCI --skip-plugin cppcheck,doxygen`; the listed plugins' steps become no-ops.
+
 ## Install microCI
 
 <div align="center" markdown="1">

@@ -1,0 +1,27 @@
+#   # skip_plugin test: -s/--skip-plugin temporarily skips the listed plugins
+#
+#   # The cppcheck and doxygen steps are skipped: they become no-op steps
+#   # and their docker images are not pulled. Only the bash step runs, so the
+#   # pull list contains just the global default image (debian:stable-slim).
+#
+#{{{
+steps:
+  - name: "cppcheck step"
+    description: "Skipped by --skip-plugin"
+    plugin:
+      name: "cppcheck"
+      source:
+        - "src"
+  - name: "bash step"
+    description: "Runs normally"
+    plugin:
+      name: "bash"
+      bash: |
+        echo hello
+  - name: "doxygen step"
+    description: "Skipped by --skip-plugin"
+    plugin:
+      name: "doxygen"
+      doxyfile: ./Doxyfile
+#}}}
+# vim: spell spelllang=pt,en

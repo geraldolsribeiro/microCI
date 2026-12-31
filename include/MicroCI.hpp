@@ -102,6 +102,7 @@ class MicroCI {
   void SetOnlyStepHash(const std::string &fileName, const std::string &hh);
   void SetAppendLog(const bool appendLog);
   void SetIgnoreDockerImageCache(const bool ignoreDockerImageCache);
+  void SetSkipPlugins(const std::set<std::string> &skipPlugins);
   void AddDockerImage(const std::string &image);
 
   [[nodiscard]] auto DefaultDataTemplate() const -> json;
@@ -133,6 +134,7 @@ class MicroCI {
   bool mIsValid                = true;
   bool mAppendLog              = false;
   bool mIgnoreDockerImageCache = false;
+  std::set<std::string> mSkipPlugins;
 
   std::map<std::string, std::shared_ptr<microci::PluginStepParser>> mPluginParserMap;
 };

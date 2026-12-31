@@ -320,6 +320,10 @@ void MicroCI::SetIgnoreDockerImageCache(const bool ignoreDockerImageCache) {
   mIgnoreDockerImageCache = ignoreDockerImageCache;
 }
 
+void MicroCI::SetSkipPlugins(const std::set<std::string> &skipPlugins) {
+  mSkipPlugins = skipPlugins;
+}
+
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
@@ -485,15 +489,14 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
           stepNumber++;
           continue;
         }
-        if (step["only"]) {
+        // #79: -s/--skip-plugin temporarily skips the listed plugins: the
+        // step becomes a no-op, exactly like an 'only:' skip, and its docker
+        // image is not pulled.
+        const auto pluginName = step["plugin"]["name"].as<std::string>();
+        if (step["only"] or (!mSkipPlugins.empty() and mSkipPlugins.count(pluginName) > 0)) {
           SkipPluginStepParser skipPluginStepParser{this};
           skipPluginStepParser.Parse(step);
         } else {
-          // #79: Add option for temporarily skips execution of specific plugins
-          std::set<std::string> mTempSkip{"cppcheck", "clang-tidy", "doxygen"};
-          if (mTempSkip.count(step["plugin"]["name"].as<std::string>()) == 1) {
-            // step["plugin"]["name"] = "skip";
-          }
           parsePluginStep(step);
         }
         stepNumber++;

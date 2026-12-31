@@ -25,6 +25,7 @@ Options:
   --ignore-cache           Force update of docker images, bypassing the pull cache
   --latest                 Print the latest microCI release tag from GitHub
   --log-level LEVEL        Set log level: trace, debug, info (default), warn, error, critical or off
+  -s,--skip-plugin a,b     Temporarily skip execution of the listed plugins (comma-separated)
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps

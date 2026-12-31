@@ -194,6 +194,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "n", "new",
       "N", "number",
       "O", "only",
+      "s", "skip-plugin",
       "S", "stop",
       "T", "test-config",
       "U", "update-db",
@@ -219,6 +220,7 @@ Options:
   --ignore-cache           Force update of docker images, bypassing the pull cache
   --latest                 Print the latest microCI release tag from GitHub
   --log-level LEVEL        Set log level: trace, debug, info (default), warn, error, critical or off
+  -s,--skip-plugin a,b     Temporarily skip execution of the listed plugins (comma-separated)
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps
@@ -1242,6 +1244,30 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     uCI.RegisterPlugin("sent",            std::make_shared<SentPluginStepParser>(&uCI));
     uCI.RegisterPlugin("unsafe",          std::make_shared<UnsafePluginStepParser>(&uCI));
     // clang-format on
+
+    // #79: -s/--skip-plugin temporarily skips the listed plugins.
+    auto skipPlugin = std::string{};
+    if ((cmdl({"-s", "--skip-plugin"}) >> skipPlugin)) {
+      auto skipPlugins = std::set<std::string>{};
+      auto ss          = std::stringstream{skipPlugin};
+      auto item        = std::string{};
+      while (std::getline(ss, item, ',')) {
+        if (item.empty()) {
+          continue;
+        }
+        skipPlugins.insert(item);
+      }
+      if (skipPlugins.empty()) {
+        throw std::invalid_argument("The --skip-plugin option requires at least one plugin name");
+      }
+      const auto registeredPlugins = uCI.PluginNames();
+      for (const auto &plugin : skipPlugins) {
+        if (not registeredPlugins.count(plugin)) {
+          throw std::invalid_argument(std::format("Unknown plugin in --skip-plugin: '{}'", plugin));
+        }
+      }
+      uCI.SetSkipPlugins(skipPlugins);
+    }
 
     loadMicroCIEnvironmentVariables(uCI, envp);
     loadGitlabEnvironmentVariables(uCI, envp);

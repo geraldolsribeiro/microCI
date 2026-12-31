@@ -27,6 +27,7 @@ The `skip` plugin takes **no** additional plugin-specific fields. Any extra `plu
 * `skip` does nothing in the generated script (only an echo). The surrounding pipeline continues with the next step.
 * Use it to disable a step during debugging or to keep an expensive stage readable while it is off.
 * For runtime conditions prefer the step-level `if:` property (see the common fields snippet below); `plugin.name: skip` is only for static, always-off disabling.
+* To skip a plugin for a single run without editing the pipeline, use the `-s/--skip-plugin a,b` command-line option with a comma-separated list of plugin names, such as `microCI --skip-plugin cppcheck,doxygen`. The listed plugins' steps become no-ops and their docker images are not pulled.
 
 ## Example
 

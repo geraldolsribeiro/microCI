@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+"$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/runner_helper.sh" skip_plugin snapshot_create_script/skip_plugin/input.yml snapshot_create_script/skip_plugin/expected.sh -s cppcheck,doxygen
