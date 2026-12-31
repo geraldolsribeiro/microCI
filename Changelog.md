@@ -47,6 +47,18 @@ tagged release. Latest changes on top.
 - The `cpp` plugin injects `GCC_COLORS=always` so compiler diagnostics keep
   their colors in piped CI logs; set `GCC_COLORS` in the step `envs` to
   override it (#80).
+- The `fetch` and `git_publish` plugins now default to the
+  `intmain/microci_git:latest` image, replacing the legacy
+  `bitnamilegacy/git:latest`. The new image is built from `dockerfiles/git`
+  in this repository and bundles bash, git, curl, tar, gzip, zip, unzip and
+  ssh (#61).
+
+### Fixed
+
+- The `fetch` plugin now resolves file selectors for GitHub tags with a `v`
+  prefix correctly: GitHub names the archive root folder `<repo>-<tag>`
+  without the leading `v` (`v0.50.0` -> `microCI-0.50.0`), while the
+  download URL keeps the full tag (#61).
 
 ### Documentation
 
@@ -57,6 +69,12 @@ tagged release. Latest changes on top.
 - Added a runtime test that runs a generated script with a PATH lacking
   `curl`, asserting the preflight check fails early with the install hint
   and never executes the pipeline steps (#16).
+- Added runtime tests for every `fetch` variant: `url` against a local HTTP
+  server, `offline` tarballs with string `strip-components`, commit-hash
+  pinning with folder skipping, plus `fetch_image_matrix`, a dual-image
+  migration gate that runs all variants against both
+  `bitnamilegacy/git:latest` and `intmain/microci_git:latest` and compares
+  the resulting file lists (#61).
 
 ## [v0.61.0] - 2026-12-29
 
