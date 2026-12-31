@@ -44,7 +44,9 @@ void SkipPluginStepParser::Parse(const YAML::Node &step) {
   data["STEP_NAME"]         = stepName(step);
   data["STEP_DESCRIPTION"]  = stepDescription(step, "This step will be ignored");
   data["FUNCTION_NAME"]     = sanitizeName(stepName(step));
-  data["DOCKER_IMAGE"]      = stepDockerImage(step);
+  // #96: skipped steps never run a container, so their image is resolved
+  // (for data completeness) but is not added to the docker pull list.
+  data["DOCKER_IMAGE"] = stepDockerImage(step, "", false);
 
   beginFunction(data, envs);
   mMicroCI->Script() << "      echo 'This step do nothing!'\n";

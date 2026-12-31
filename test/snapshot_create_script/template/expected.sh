@@ -510,10 +510,6 @@ if microCI_should_pull_docker_image 'chevdor/tera:latest'; then
   echo 'Updating chevdor/tera:latest docker image...'
   docker pull chevdor/tera:latest --quiet
 fi
-if microCI_should_pull_docker_image 'debian:stable-slim'; then
-  echo 'Updating debian:stable-slim docker image...'
-  docker pull debian:stable-slim --quiet
-fi
 
 # Execute steps in the pipeline
 function main() {

@@ -502,11 +502,6 @@ reformatJson
 MICROCI_STEP_NUMBER=0
 
 # Notification by Discord is not possible
-echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'node:16'; then
-  echo 'Updating node:16 docker image...'
-  docker pull node:16 --quiet
-fi
 
 # Execute steps in the pipeline
 function main() {

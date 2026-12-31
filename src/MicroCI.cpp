@@ -478,6 +478,13 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
           throw std::invalid_argument(
               std::format("Plugin not defined at the step '{}'", step["name"].as<std::string>()));
         }
+        // #96: with --number/--hash only the selected steps run, so the
+        // others are not parsed at all: no dead code in the generated
+        // script and no docker image pulled for steps that never execute.
+        if (!mOnlyStepNumbers.empty() and mOnlyStepNumbers.count(stepNumber) == 0) {
+          stepNumber++;
+          continue;
+        }
         if (step["only"]) {
           SkipPluginStepParser skipPluginStepParser{this};
           skipPluginStepParser.Parse(step);
@@ -492,9 +499,8 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
         stepNumber++;
       }
 
-      if (!mDefaultDockerImage.empty()) {
-        mDockerImages.insert(mDefaultDockerImage);
-      }
+      // #96: the global default image is pulled only when a step actually
+      // resolves to it (stepDockerImage registers it); no unconditional pull.
 
       if (mDockerImages.size()) {
         mScript << "echo 'Note: the first image pull may take a few minutes, "

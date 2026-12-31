@@ -473,11 +473,6 @@ function step_execute_commands_on_host() {
   ((++MICROCI_STEP_NUMBER))
 }
 # 🔴🔴🔴 UNSAFE STEP END 🔴🔴🔴
-echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'debian:stable-slim'; then
-  echo 'Updating debian:stable-slim docker image...'
-  docker pull debian:stable-slim --quiet
-fi
 
 # Execute steps in the pipeline
 function main() {

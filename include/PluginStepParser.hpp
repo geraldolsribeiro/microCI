@@ -66,8 +66,11 @@ class PluginStepParser {
 
   void copySshIfAvailable(const YAML::Node &step, const json &data);
 
-  [[nodiscard]] auto stepDockerImage(const YAML::Node &step, const std::string &overrideDefaultImage = "") const
-      -> std::string;
+  // isAddToPullList: register the resolved image for the pre-run 'docker pull'
+  // section. Skipped steps (e.g. 'only:' conditions, #96) never run a
+  // container, so their image must not be pulled.
+  [[nodiscard]] auto stepDockerImage(const YAML::Node &step, const std::string &overrideDefaultImage = "",
+                                     bool isAddToPullList = true) const -> std::string;
   [[nodiscard]] auto stepDockerWorkspace(const YAML::Node &step, const std::string &workspace = "") const
       -> std::string;
 

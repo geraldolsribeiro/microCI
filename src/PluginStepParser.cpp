@@ -90,8 +90,8 @@ auto PluginStepParser::parseNetwork(const YAML::Node &step, const json &data, co
 // 2. Plugin default
 // 3. Global default
 // ----------------------------------------------------------------------
-auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string &overrideDefaultImage) const
-    -> std::string {
+auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string &overrideDefaultImage,
+                                       bool isAddToPullList) const -> std::string {
   bool isSkipPlugin = step["plugin"]["name"].as<std::string>() == "skip";
 
   // 3 - Global default
@@ -100,7 +100,7 @@ auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string
   // 2 - Plugin default
   if (!overrideDefaultImage.empty()) {
     dockerImage = overrideDefaultImage;
-    if (not isSkipPlugin) {
+    if (not isSkipPlugin and isAddToPullList) {
       mMicroCI->AddDockerImage(overrideDefaultImage);
     }
   }
@@ -110,7 +110,7 @@ auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string
     dockerImage = step["docker"].as<std::string>();
   }
 
-  if (not isSkipPlugin) {
+  if (not isSkipPlugin and isAddToPullList) {
     mMicroCI->AddDockerImage(dockerImage);
   }
   return dockerImage;

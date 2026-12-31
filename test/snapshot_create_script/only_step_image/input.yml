@@ -1,0 +1,20 @@
+steps:
+  - name: "Regular step using the global default image"
+    plugin:
+      name: bash
+      bash: |
+        echo hello
+
+  # #96 regression: 'only:' steps are skipped by the generator (they never
+  # run a container), so the image declared below must NOT be added to the
+  # docker pull list. Only the global default image of the first step should
+  # be pulled.
+  - name: "Skipped step with its own image"
+    only: "never"
+    docker: "alpine:3.19"
+    plugin:
+      name: bash
+      bash: |
+        echo never
+
+# vim: spell spelllang=pt,en

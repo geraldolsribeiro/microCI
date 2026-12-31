@@ -451,11 +451,6 @@ function step_skip() {
 
   ((++MICROCI_STEP_NUMBER))
 }
-echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'debian:stable-slim'; then
-  echo 'Updating debian:stable-slim docker image...'
-  docker pull debian:stable-slim --quiet
-fi
 
 # Execute steps in the pipeline
 function main() {

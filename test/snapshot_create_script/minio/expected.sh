@@ -482,10 +482,6 @@ function step_manage_artifacts_in_bucket() {
   ((++MICROCI_STEP_NUMBER))
 }
 echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
-if microCI_should_pull_docker_image 'debian:stable-slim'; then
-  echo 'Updating debian:stable-slim docker image...'
-  docker pull debian:stable-slim --quiet
-fi
 if microCI_should_pull_docker_image 'minio/mc:latest'; then
   echo 'Updating minio/mc:latest docker image...'
   docker pull minio/mc:latest --quiet
