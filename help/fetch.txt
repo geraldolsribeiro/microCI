@@ -36,6 +36,12 @@
    [38;2;80;250;123mname[m                     │ string, required. Must be [38;2;80;250;123mfetch[m.
    [38;2;80;250;123mtarget[m                   │ string, optional. Default destination directory for fetched files
                             │ (default [38;2;80;250;123mexternal/include[m); overridable per item.
+   [38;2;80;250;123mchown[m                    │ bool, optional. Default [38;2;80;250;123mtrue[m. When [38;2;80;250;123mfalse[m, the fetched files keep
+                            │ their original ownership (no [38;2;80;250;123mchown[m is emitted).
+   [38;2;80;250;123mchown_workspace[m          │ bool, optional. Default [38;2;80;250;123mfalse[m. When [38;2;80;250;123mtrue[m, the whole workspace path
+                            │ is chowned once instead of each target individually; targets
+                            │ outside the workspace are not covered. Only effective when [38;2;80;250;123mchown[m is
+                            │ [38;2;80;250;123mtrue[m.
    [38;2;80;250;123mitems[m                    │ array, required. List of files or archives to fetch. Each item
                             │ requires one of [38;2;80;250;123mgit_archive[m, [38;2;80;250;123murl[m or [38;2;80;250;123mgithub[m.
    [38;2;80;250;123mitems[].git_archive[m      │ string, conditional. Git repository URL to archive and extract

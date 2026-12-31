@@ -81,6 +81,12 @@ void FetchPluginStepParser::Parse(const YAML::Node &step) {
                                        data);
     copySshIfAvailable(step, data);
 
+    // chown (default true) enables the ownership change of the fetched content;
+    // chown_workspace (default false) chowns the whole workspace path instead of
+    // each target individually (#115, #56).
+    const auto chownEnabled   = step["plugin"]["chown"].as<bool>(true);
+    const auto chownWorkspace = step["plugin"]["chown_workspace"].as<bool>(false);
+
     for (const auto &item : step["plugin"]["items"]) {
       auto gitTag     = item["tag"].as<std::string>("master");
       data["GIT_TAG"] = gitTag;
@@ -99,19 +105,31 @@ void FetchPluginStepParser::Parse(const YAML::Node &step) {
         parseUrl(item, data);
       }
 
-      mMicroCI->Script() << inja::render(
-          R"( \
+      if (chownEnabled and not chownWorkspace) {
+        mMicroCI->Script() << inja::render(
+            R"( \
            ; echo 'chown item target' \
            ; chown {{UID}}:{{GID}} -Rv {{ TARGET }})",
-          data);
+            data);
+      }
 
     }  // end for item
 
-    mMicroCI->Script() << inja::render(
-        R"( \
+    if (chownEnabled) {
+      if (chownWorkspace) {
+        mMicroCI->Script() << inja::render(
+            R"( \
+           ; echo 'chown workspace' \
+           ; chown {{UID}}:{{GID}} -Rv {{ WORKSPACE }})",
+            data);
+      } else {
+        mMicroCI->Script() << inja::render(
+            R"( \
            ; echo 'chown default target' \
            ; chown {{UID}}:{{GID}} -Rv {{ DEFAULT_TARGET_FIRST }})",
-        data);
+            data);
+      }
+    }
     mMicroCI->Script() << "\"\n";
     endFunction(data);
   }

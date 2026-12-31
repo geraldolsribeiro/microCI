@@ -25,6 +25,8 @@ Add a pipeline step in `.microCI.yml` and configure the `fetch` plugin under `pl
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `name`                     | string, required. Must be `fetch`.                                                                                    |
 | `target`                   | string, optional. Default destination directory for fetched files (default `external/include`); overridable per item. |
+| `chown`                    | bool, optional. Default `true`. When `false`, the fetched files keep their original ownership (no `chown` is emitted). |
+| `chown_workspace`          | bool, optional. Default `false`. When `true`, the whole workspace path is chowned once instead of each target individually; targets outside the workspace are not covered. Only effective when `chown` is `true`. |
 | `items`                    | array, required. List of files or archives to fetch. Each item requires one of `git_archive`, `url` or `github`.      |
 | `items[].git_archive`      | string, conditional. Git repository URL to archive and extract (HTTPS, SSH `git@host:path`, or `ssh://host/path`).  |
 | `items[].url`              | string, conditional. Direct URL to a single file.                                                                     |
