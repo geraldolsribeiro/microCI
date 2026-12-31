@@ -23,6 +23,9 @@ tagged release. Latest changes on top.
   fetched from the GitHub releases API (#58).
 - The `pandoc` plugin accepts a `pdf_engine` key to replace the default LaTeX
   engine (`xelatex`), passed to pandoc as `--pdf-engine` (#1).
+- The `ssh` step field accepts `strict_host_checking: false`, which adds
+  `-o StrictHostKeyChecking=no` to `GIT_SSH_COMMAND` for ephemeral CI
+  environments where host keys change frequently (#88).
 
 ### Changed
 
