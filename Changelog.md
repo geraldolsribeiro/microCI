@@ -29,6 +29,9 @@ tagged release. Latest changes on top.
 - The `fetch` plugin accepts `chown: false` to skip the ownership change of
   fetched files, and `chown_workspace: true` to chown the whole workspace path
   instead of each target individually (#115, #56).
+- Added the `-s/--skip-plugin a,b` option to temporarily skip execution of the
+  listed plugins (comma-separated) without editing the pipeline; the listed
+  plugins' steps become no-ops and their docker images are not pulled (#79).
 
 ### Changed
 
