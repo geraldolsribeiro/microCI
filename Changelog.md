@@ -26,6 +26,9 @@ tagged release. Latest changes on top.
 - The `ssh` step field accepts `strict_host_checking: false`, which adds
   `-o StrictHostKeyChecking=no` to `GIT_SSH_COMMAND` for ephemeral CI
   environments where host keys change frequently (#88).
+- The `fetch` plugin accepts `chown: false` to skip the ownership change of
+  fetched files, and `chown_workspace: true` to chown the whole workspace path
+  instead of each target individually (#115, #56).
 
 ### Changed
 
