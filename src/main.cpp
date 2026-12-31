@@ -188,6 +188,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "H", "home",
       "i", "input",
       "ignore-cache",
+      "latest",
       "l", "list",
       "log-level",
       "n", "new",
@@ -216,6 +217,7 @@ Options:
   -A,--activity-diagram    Generate activity diagram
   -a,--append-log          Append log
   --ignore-cache           Force update of docker images, bypassing the pull cache
+  --latest                 Print the latest microCI release tag from GitHub
   --log-level LEVEL        Set log level: trace, debug, info (default), warn, error, critical or off
   -O,--only name           Execute only a single step
   -l,--list                List steps
@@ -607,6 +609,36 @@ else
   exit 1
 fi
 )";
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+// Print the tag of the latest stable release on GitHub (#58), using the same
+// API endpoint that sh/MicroCI.sh uses to locate the latest binary.
+// Returns an empty string when the release cannot be fetched.
+auto latestReleaseTag() -> std::string {
+  constexpr auto apiUrl = "https://api.github.com/repos/geraldolsribeiro/microCI/releases/latest";
+  std::string body{};
+  char buffer[4096]{};
+  auto *pipe =
+      popen(("curl -fsSL --retry 3 --connect-timeout 15 --max-time 60 " + std::string(apiUrl)).c_str(), "r");
+  if (pipe == nullptr) {
+    return {};
+  }
+  while (std::fgets(buffer, sizeof(buffer), pipe) != nullptr) {
+    body.append(buffer);
+  }
+  const auto status = pclose(pipe);
+  if (status != 0 or body.empty()) {
+    return {};
+  }
+  try {
+    const auto json = nlohmann::json::parse(body);
+    return json.value("tag_name", std::string{});
+  } catch (const nlohmann::json::exception &) {
+    return {};
+  }
 }
 
 // ----------------------------------------------------------------------
@@ -1161,6 +1193,15 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
     }
     if (cmdl[{"-V", "--version"}]) {
       std::cout << microci::version() << std::endl;
+      return 0;
+    }
+    if (cmdl["--latest"]) {
+      const auto latestTag = latestReleaseTag();
+      if (latestTag.empty()) {
+        criticalErrorConsoleBox({"Unable to fetch the latest release tag from GitHub."});
+        return 1;
+      }
+      std::cout << latestTag << std::endl;
       return 0;
     }
 
