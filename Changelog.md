@@ -36,6 +36,9 @@ tagged release. Latest changes on top.
 - The `docmd` plugin now prints the name of the file being generated before
   each conversion, so doc-extraction progress is visible in the step output
   and in `.microCI.log` (#166).
+- The `cpp` plugin injects `GCC_COLORS=always` so compiler diagnostics keep
+  their colors in piped CI logs; set `GCC_COLORS` in the step `envs` to
+  override it (#80).
 
 ### Documentation
 
