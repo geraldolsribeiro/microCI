@@ -59,6 +59,12 @@ tagged release. Latest changes on top.
   prefix correctly: GitHub names the archive root folder `<repo>-<tag>`
   without the leading `v` (`v0.50.0` -> `microCI-0.50.0`), while the
   download URL keeps the full tag (#61).
+- The generated script no longer pulls docker images that no executed step
+  uses: the global default image is pulled only when a step resolves to it,
+  steps skipped by `only:` conditions no longer register their `docker:`
+  image for the pre-run pull, and with `--number`/`--hash` the unselected
+  steps are not parsed at all, producing neither dead code nor dead pulls
+  (#96).
 
 ### Documentation
 
