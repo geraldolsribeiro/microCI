@@ -184,8 +184,10 @@ if [ ! -f ~/.ssh/id_rsa.pub -a ! -f ~/.ssh/id_ed25519.pub ]; then
   echo "The ~/.ssh/id_ed25519.pub file was not found"
   echo "Use the ssh-keygen command to set up your pair of keys"
   echo "Consider to use ED25519 SSH keys"
-  echo "The book Practical Cryptography With Go suggests that ED25519 keys are more secure and performant than RSA keys."
-  echo "OpenSSH 6.5 introduced ED25519 SSH keys in 2014, and they should be available on most operating systems."
+  echo "The book Practical Cryptography With Go suggests that"
+  echo "ED25519 keys are more secure and performant than RSA keys."
+  echo "OpenSSH 6.5 introduced ED25519 SSH keys in 2014,"
+  echo "and they should be available on most operating systems."
   exit 1
 fi
 
@@ -483,7 +485,8 @@ function step_build_golang_application() {
 
   ((++MICROCI_STEP_NUMBER))
 }
-echo 'Note: the first image pull may take a few minutes, depending on the image size and the network speed.'
+echo 'Note: the first image pull may take a few minutes,'
+echo 'depending on the image size and the network speed.'
 if microCI_should_pull_docker_image 'golang:latest'; then
   echo 'Updating golang:latest docker image...'
   docker pull golang:latest --quiet

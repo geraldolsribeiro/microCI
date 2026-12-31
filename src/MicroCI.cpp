@@ -506,8 +506,8 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
       // resolves to it (stepDockerImage registers it); no unconditional pull.
 
       if (mDockerImages.size()) {
-        mScript << "echo 'Note: the first image pull may take a few minutes, "
-                   "depending on the image size and the network speed.'" << std::endl;
+        mScript << "echo 'Note: the first image pull may take a few minutes,'" << std::endl;
+        mScript << "echo 'depending on the image size and the network speed.'" << std::endl;
         for (const auto &dockerImage : mDockerImages) {
           if (mIgnoreDockerImageCache) {
             mScript << std::format("echo 'Updating {} docker image...'\n", dockerImage);
