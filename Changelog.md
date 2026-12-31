@@ -16,6 +16,9 @@ tagged release. Latest changes on top.
   guide (#135).
 - Added a note that the first Docker image pull may take a few minutes, in the
   generated script and in the default docker images documentation (#164).
+- Added the `--log-level` option and the `MICROCI_LOG_LEVEL` environment
+  variable to control console output verbosity; debug and info boxes are now
+  hidden at the default `info` level (#107).
 
 ### Changed
 
