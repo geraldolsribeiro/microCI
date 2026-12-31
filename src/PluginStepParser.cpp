@@ -389,12 +389,20 @@ void PluginStepParser::prepareRunDocker(const json &data, const std::set<Environ
     if (step["ssh"]["copy_to"]) {
       data_["SSH_COPY_TO"] = step["ssh"]["copy_to"].as<std::string>();
     } else {
-      auto gitSshCommandEnv = EnvironmentVariable{
-          .name  = "GIT_SSH_COMMAND",
-          .value = std::format(
-              "ssh -i /.microCI_ssh/{} -F /.microCI_ssh/config -o UserKnownHostsFile=/.microCI_ssh/known_hosts",
-              sshKeyFormat)};
-      envs_.insert(gitSshCommandEnv);
+      // Disable strict host checking on request, for ephemeral CI environments
+      // where host keys change frequently (#88). Less secure: use it only when
+      // appropriate.
+      auto strictHostChecking = true;
+      if (step["ssh"]["strict_host_checking"]) {
+        strictHostChecking = step["ssh"]["strict_host_checking"].as<bool>();
+      }
+      auto gitSshCommand = std::format(
+          "ssh -i /.microCI_ssh/{} -F /.microCI_ssh/config -o UserKnownHostsFile=/.microCI_ssh/known_hosts",
+          sshKeyFormat);
+      if (!strictHostChecking) {
+        gitSshCommand += " -o StrictHostKeyChecking=no";
+      }
+      envs_.insert(EnvironmentVariable{.name = "GIT_SSH_COMMAND", .value = gitSshCommand});
     }
 
     // Temporary mounting for copy

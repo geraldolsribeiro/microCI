@@ -15,7 +15,8 @@
   paths. Useful for a small subset of a large repository.
   • [38;2;255;184;108;1mFetch from GitHub repositories[m — download source content from GitHub using a branch, tag, or
   offline archive. Useful for reproducible dependency retrieval.
-  • [38;2;255;184;108;1mPrivate repositories[m — authenticate with SSH keys or tokens when downloading protected content.
+  • [38;2;255;184;108;1mPrivate repositories[m — authenticate with SSH keys or tokens when downloading protected
+  content.
   • [38;2;255;184;108;1mSSH Git servers, including gitolite[m — fetch from any Git server reachable over SSH, such as
   [38;2;80;250;123mssh://gitolite/intmain/GrDateTime[m where [38;2;80;250;123mgitolite[m is a Host alias in [38;2;80;250;123m~/.ssh/config[m; repositories
   are shallow-fetched locally, so servers without [38;2;80;250;123mgit-upload-archive[m support work too.
@@ -98,7 +99,7 @@
             - [38;5;212murl[0m: https://raw.githubusercontent.com/adishavit/argh/master/argh.h
               [38;5;212mtarget[0m: /tmp/include
             - [38;5;212mgit_archive[0m: ssh://gitolite/intmain/Common [38;5;61m# gitolite server; host alias from ~/.[m
-  [38;5;61mssh/config[0m
+    [38;5;61mssh/config[0m
               [38;5;212mtarget[0m: ./
               [38;5;212mfiles[0m:
                 - AGENTS_COMMON.md
@@ -136,7 +137,7 @@
 
    Field       │ Description
   ─────────────┼──────────────────────────────────────────────────────────────────────────────────
-   [38;2;80;250;123mname[m        │ required. Step name shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mname[m        │ [38;2;255;184;108;1mrequired[m. Step name shown by [38;2;80;250;123mmicroCI -l[m, used in logs
    [38;2;80;250;123mdescription[m │ optional. Step description
    [38;2;80;250;123mdocker[m      │ optional. Docker image used by the step.
    [38;2;80;250;123mnetwork[m     │ optional. Network visibility. [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m.
@@ -149,7 +150,7 @@
    [38;2;80;250;123mdevices[m     │ optional. List of devices exposed to the container; e.g. [38;2;80;250;123m/dev/dri/[m
    [38;2;80;250;123mprivileged[m  │ optional. Privileged mode; default [38;2;80;250;123mfalse[m.
    [38;2;80;250;123mssh[m         │ optional. Inject the host [38;2;80;250;123m~/.ssh[m into the container for SSH-based operations.
-               │ See [38;2;255;121;198mSSH access[1][m.
+               │ See [38;2;255;121;198;4mSSH access[1][m.
    [38;2;80;250;123monly[m        │ optional. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal runs
    [38;2;80;250;123mif[m          │ optional. Runtime guard; when false the step prints [38;2;80;250;123mSKIP (if condition not met)[m
                │ and the pipeline continues
@@ -162,16 +163,21 @@
   inside the step can authenticate over SSH (e.g. the [38;2;80;250;123mfetch[m plugin with [38;2;80;250;123mssh://[m URLs,
   or [38;2;80;250;123mbash[m steps that push through SSH).
 
-   Key       │ Description
-  ───────────┼────────────────────────────────────────────────────────────────────────────────────
-   [38;2;80;250;123mcopy_from[m │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it, [38;2;80;250;123mGIT_SSH_COMMAND[m uses the
-             │ injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F /.microCI_ssh/config[m), so Host aliases, users
-             │ and IPs resolve exactly as on the host.
-   [38;2;80;250;123mcopy_to[m   │ Optional. Copies the injected files to this container directory (e.g. [38;2;80;250;123m/root/.ssh[m).
-             │ Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must be the SSH directory of
-             │ the user running the command inside the container.
-   [38;2;80;250;123mformat[m    │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m. Default [38;2;80;250;123mid_rsa[m
-             │ (e.g. [38;2;80;250;123mid_ed25519[m).
+   Key                  │ Description
+  ──────────────────────┼─────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mcopy_from[m            │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it,
+                        │ [38;2;80;250;123mGIT_SSH_COMMAND[m uses the injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F[m
+                        │ [38;2;80;250;123m/.microCI_ssh/config[m), so Host aliases, users and IPs resolve exactly
+                        │ as on the host.
+   [38;2;80;250;123mcopy_to[m              │ Optional. Copies the injected files to this container directory (e.g.
+                        │ [38;2;80;250;123m/root/.ssh[m). Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must
+                        │ be the SSH directory of the user running the command inside the
+                        │ container.
+   [38;2;80;250;123mformat[m               │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m.
+                        │ Default [38;2;80;250;123mid_rsa[m (e.g. [38;2;80;250;123mid_ed25519[m).
+   [38;2;80;250;123mstrict_host_checking[m │ Optional. Default [38;2;80;250;123mtrue[m. Set to [38;2;80;250;123mfalse[m to add [38;2;80;250;123m-o StrictHostKeyChecking=no[m
+                        │ to [38;2;80;250;123mGIT_SSH_COMMAND[m, for ephemeral CI environments where host keys
+                        │ change frequently. Less secure: use it only when appropriate.
 
   Notes:
 

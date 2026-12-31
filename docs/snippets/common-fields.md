@@ -46,6 +46,7 @@ or `bash` steps that push through SSH).
 | `copy_from` | Host directory to inject (usually `${HOME}/.ssh`). With it, `GIT_SSH_COMMAND` uses the injected `config` and `known_hosts` (`-F /.microCI_ssh/config`), so Host aliases, users and IPs resolve exactly as on the host. |
 | `copy_to`   | Optional. Copies the injected files to this container directory (e.g. `/root/.ssh`). Use it when a tool ignores `GIT_SSH_COMMAND`; the path must be the SSH directory of the user running the command inside the container. |
 | `format`    | Private key file name inside `copy_from`, used by `GIT_SSH_COMMAND`. Default `id_rsa` (e.g. `id_ed25519`).                                                                                                                   |
+| `strict_host_checking` | Optional. Default `true`. Set to `false` to add `-o StrictHostKeyChecking=no` to `GIT_SSH_COMMAND`, for ephemeral CI environments where host keys change frequently. Less secure: use it only when appropriate. |
 
 Notes:
 
