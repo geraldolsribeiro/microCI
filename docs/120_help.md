@@ -23,6 +23,7 @@ Options:
   -A,--activity-diagram    Generate activity diagram
   -a,--append-log          Append log
   --ignore-cache           Force update of docker images, bypassing the pull cache
+  --log-level LEVEL        Set log level: trace, debug, info (default), warn, error, critical or off
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps

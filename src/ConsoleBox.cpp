@@ -28,8 +28,13 @@
 // IN THE SOFTWARE.
 
 #include <algorithm>
+#include <cctype>
+#include <unordered_map>
 
 namespace {
+
+// Default log level: info hides the debug boxes and keeps the terminal quiet.
+ConsoleLogLevel g_consoleLogLevel = ConsoleLogLevel::Info;
 
 // Windows shells commonly use a legacy code page for console output.
 // Use an ASCII fallback there; it works with every Windows code page and still produces a readable box.
@@ -80,6 +85,37 @@ std::size_t display_width(const std::string &title, const std::vector<std::strin
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
+bool setConsoleLogLevel(const std::string &levelName) {
+  static const std::unordered_map<std::string, ConsoleLogLevel> levelMap = {
+      {"TRACE", ConsoleLogLevel::Trace},
+      {"DEBUG", ConsoleLogLevel::Debug},
+      {"INFO", ConsoleLogLevel::Info},
+      {"WARN", ConsoleLogLevel::Warn},
+      {"ERROR", ConsoleLogLevel::Error},
+      {"CRITICAL", ConsoleLogLevel::Critical},
+      {"OFF", ConsoleLogLevel::Off},
+  };
+
+  auto upperName = levelName;
+  std::transform(upperName.begin(), upperName.end(), upperName.begin(),
+                 [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
+
+  const auto it = levelMap.find(upperName);
+  if (it == levelMap.end()) {
+    return false;
+  }
+  g_consoleLogLevel = it->second;
+  return true;
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+bool isConsoleLogLevelEnabled(const ConsoleLogLevel messageLevel) { return messageLevel >= g_consoleLogLevel; }
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
 void drawConsoleBox(std::ostream &os, const std::string &title, const std::vector<std::string> &lines) {
   const std::size_t inner_width = display_width(title, lines) + 4;
 
@@ -125,9 +161,17 @@ void criticalErrorConsoleBox(const std::vector<std::string> &lines) {
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
-void infoConsoleBox(const std::vector<std::string> &lines) { drawConsoleBox("INFORMATION", lines); }
+void infoConsoleBox(const std::vector<std::string> &lines) {
+  if (isConsoleLogLevelEnabled(ConsoleLogLevel::Info)) {
+    drawConsoleBox("INFORMATION", lines);
+  }
+}
 
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
-void debugConsoleBox(const std::vector<std::string> &lines) { drawConsoleBox("DEBUG", lines); }
+void debugConsoleBox(const std::vector<std::string> &lines) {
+  if (isConsoleLogLevelEnabled(ConsoleLogLevel::Debug)) {
+    drawConsoleBox("DEBUG", lines);
+  }
+}

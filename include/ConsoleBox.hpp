@@ -31,8 +31,19 @@
 #define CONSOLE_BOX_HPP
 
 #include <iostream>
+#include <string>
 #include <string_view>
 #include <vector>
+
+enum class ConsoleLogLevel { Trace, Debug, Info, Warn, Error, Critical, Off };
+
+// Sets the global console log level from a level name (case-insensitive:
+// trace, debug, info, warn, error, critical, off).
+// Returns false when the name is not a recognized level.
+bool setConsoleLogLevel(const std::string &levelName);
+
+// True when a message of the given level is visible at the current log level.
+bool isConsoleLogLevelEnabled(ConsoleLogLevel messageLevel);
 
 void drawConsoleBox(std::ostream &os, const std::string &title, const std::vector<std::string> &lines);
 void drawConsoleBox(const std::string &title, const std::vector<std::string> &lines);

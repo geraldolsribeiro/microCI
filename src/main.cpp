@@ -35,6 +35,7 @@
 #include <csignal>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
@@ -188,6 +189,7 @@ auto commandLineValidOptions() -> std::set<std::string> {
       "i", "input",
       "ignore-cache",
       "l", "list",
+      "log-level",
       "n", "new",
       "N", "number",
       "O", "only",
@@ -214,6 +216,7 @@ Options:
   -A,--activity-diagram    Generate activity diagram
   -a,--append-log          Append log
   --ignore-cache           Force update of docker images, bypassing the pull cache
+  --log-level LEVEL        Set log level: trace, debug, info (default), warn, error, critical or off
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps
@@ -1124,6 +1127,20 @@ auto main([[maybe_unused]] int argc, char **argv, char **envp) -> int {
         criticalErrorConsoleBox({std::format("Invalid command line option: -{} {}", param.first, param.second)});
         return 1;
       }
+    }
+
+    // Log level: the command line takes precedence over the MICROCI_LOG_LEVEL environment variable.
+    auto logLevel = std::string{};
+    cmdl({"--log-level"}) >> logLevel;
+    if (logLevel.empty()) {
+      if (const auto *envLogLevel = std::getenv("MICROCI_LOG_LEVEL")) {
+        logLevel = envLogLevel;
+      }
+    }
+    if (!logLevel.empty() and not setConsoleLogLevel(logLevel)) {
+      criticalErrorConsoleBox({std::format("Invalid log level: '{}'", logLevel),
+                               "Valid levels: trace, debug, info, warn, error, critical, off"});
+      return 1;
     }
 
     if (cmdl[{"-u", "--update"}]) {
