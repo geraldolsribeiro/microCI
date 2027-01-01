@@ -19,8 +19,6 @@
 
   [38;2;189;147;249;1m### [m[38;2;189;147;249;1mSpecific[m[38;2;189;147;249;1m configuration[m
 
-                                                  │
-  ────────────────────────────────────────────────┼───────────────────────────────────────────────
    [38;2;80;250;123mname[m                                           │ string; required. Must be [38;2;80;250;123mskip[m.
 
   The [38;2;80;250;123mskip[m plugin takes [38;2;255;184;108;1mno[m additional plugin-specific fields. Any extra [38;2;80;250;123mplugin[m keys are ignored by
@@ -32,6 +30,12 @@
   with the next step.
   • Use it to disable a step during debugging or to keep an expensive stage readable while it is
   off.
+  • For runtime conditions prefer the step-level [38;2;80;250;123mif:[m property (see the common fields snippet
+  below); [38;2;80;250;123mplugin.name: skip[m is only for static, always-off disabling.
+  • To skip a plugin for a single run without editing the pipeline, use the [38;2;80;250;123m-s/--skip-plugin a,b[m
+  command-line option with a comma-separated list of plugin names, such as [38;2;80;250;123mmicroCI --skip-plugin[m
+  [38;2;80;250;123mcppcheck,doxygen[m. The listed plugins' steps become no-ops and their docker images are not
+  pulled.
 
   [38;2;189;147;249;1m## [m[38;2;189;147;249;1mExample[m
 
@@ -57,6 +61,9 @@
     [38;5;117m---[0m
     [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
     [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+    [38;5;212mregistry[0m:                       [38;5;61m# optional; rewrite entire docker image names[0m
+      [38;5;212mreplace[0m:
+        [38;5;212m"debian:stable-slim": [0m[38;5;228m"registry.example.com/mirror/debian:stable-slim"[0m
     [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
       - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
         [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
@@ -68,23 +75,110 @@
 
    Field       │ Description
   ─────────────┼──────────────────────────────────────────────────────────────────────────────────
-   [38;2;80;250;123mname[m        │ string; required. Shown by [38;2;80;250;123mmicroCI -l[m, used in logs
-   [38;2;80;250;123mdescription[m │ string. Free text, stored in the observability db
-   [38;2;80;250;123mdocker[m      │ string; default global [38;2;80;250;123mdocker:[m or [38;2;80;250;123mdebian:stable-slim[m. Image used for the step
-               │ container
-   [38;2;80;250;123mnetwork[m     │ [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m. [38;2;80;250;123mbridge[m/[38;2;80;250;123mhost[m when the step needs network
-               │ (fetch, apt, git push)
-   [38;2;80;250;123mrun_as[m      │ [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m in templates. User id inside the container
-   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ string; default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m. Custom ownership for outputs
-   [38;2;80;250;123menvs[m        │ map. Values may reference [38;2;80;250;123m${VAR}[m from [38;2;80;250;123m.env[m, [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
-   [38;2;80;250;123mvolumes[m     │ list of [38;2;80;250;123m{source, destination, mode}[m. [38;2;80;250;123mmode: rw[m (or ro); host paths mounted in the
-               │ container
-   [38;2;80;250;123mdevices[m     │ list of strings. E.g. [38;2;80;250;123m"/dev/dri/"[m; passed to docker
-   [38;2;80;250;123mprivileged[m  │ bool; default [38;2;80;250;123mfalse[m. Needed for picotool USB access
-   [38;2;80;250;123mssh[m         │ map [38;2;80;250;123m{copy_from, copy_to, format}[m. Inject SSH keys; [38;2;80;250;123mformat: "id_ed25519"[m etc.;
-               │ with only [38;2;80;250;123mformat[m, the key is mounted from the default location for git ops
-   [38;2;80;250;123monly[m        │ string tag. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal
-               │ runs
+   [38;2;80;250;123mname[m        │ [38;2;255;184;108;1mrequired[m. Step name shown by [38;2;80;250;123mmicroCI -l[m, used in logs
+   [38;2;80;250;123mdescription[m │ optional. Step description
+   [38;2;80;250;123mdocker[m      │ optional. Docker image used by the step.
+   [38;2;80;250;123mnetwork[m     │ optional. Network visibility. [38;2;80;250;123mnone[m | [38;2;80;250;123mbridge[m | [38;2;80;250;123mhost[m; default [38;2;80;250;123mnone[m.
+   [38;2;80;250;123mrun_as[m      │ optional. User id inside the container. [38;2;80;250;123mroot[m | [38;2;80;250;123muser[m; default [38;2;80;250;123muser[m.
+   [38;2;80;250;123muid[m / [38;2;80;250;123mgid[m   │ optional. Custom ownership for outputs. Default host [38;2;80;250;123m$(id -u)[m / [38;2;80;250;123m$(id -g)[m.
+   [38;2;80;250;123menvs[m        │ optional. Environment variables. Values may reference [38;2;80;250;123m${VAR}[m from files: [38;2;80;250;123m.env[m,
+               │ [38;2;80;250;123m.env.yml[m or [38;2;80;250;123m$HOME/.microCI.env[m
+   [38;2;80;250;123mvolumes[m     │ optional. List of [38;2;80;250;123m{source, destination, mode}[m. Host paths mounted in the
+               │ container. [38;2;80;250;123mmode:[m shall be [38;2;80;250;123mrw[m or [38;2;80;250;123mro[m.
+   [38;2;80;250;123mdevices[m     │ optional. List of devices exposed to the container; e.g. [38;2;80;250;123m/dev/dri/[m
+   [38;2;80;250;123mprivileged[m  │ optional. Privileged mode; default [38;2;80;250;123mfalse[m.
+   [38;2;80;250;123mssh[m         │ optional. Inject the host [38;2;80;250;123m~/.ssh[m into the container for SSH-based operations.
+               │ See [38;2;255;121;198;4mSSH access[1][m.
+   [38;2;80;250;123monly[m        │ optional. Step runs ONLY via [38;2;80;250;123mmicroCI -O <tag>[m; otherwise skipped in normal runs
+   [38;2;80;250;123mif[m          │ optional. Runtime guard; when false the step prints [38;2;80;250;123mSKIP (if condition not met)[m
+               │ and the pipeline continues
+
+  [38;2;255;121;198m[1]: SSH access[m [38;2;139;233;253;4m#ssh-access[m
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mSSH access ([m[38;2;80;250;123;1mssh:[m[38;2;189;147;249;1m)[m
+
+  The [38;2;80;250;123mssh[m field injects the host [38;2;80;250;123m~/.ssh[m directory into the container so operations
+  inside the step can authenticate over SSH (e.g. the [38;2;80;250;123mfetch[m plugin with [38;2;80;250;123mssh://[m URLs,
+  or [38;2;80;250;123mbash[m steps that push through SSH).
+
+   Key                  │ Description
+  ──────────────────────┼─────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mcopy_from[m            │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it,
+                        │ [38;2;80;250;123mGIT_SSH_COMMAND[m uses the injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F[m
+                        │ [38;2;80;250;123m/.microCI_ssh/config[m), so Host aliases, users and IPs resolve exactly
+                        │ as on the host.
+   [38;2;80;250;123mcopy_to[m              │ Optional. Copies the injected files to this container directory (e.g.
+                        │ [38;2;80;250;123m/root/.ssh[m). Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must
+                        │ be the SSH directory of the user running the command inside the
+                        │ container.
+   [38;2;80;250;123mformat[m               │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m.
+                        │ Default [38;2;80;250;123mid_rsa[m (e.g. [38;2;80;250;123mid_ed25519[m).
+   [38;2;80;250;123mstrict_host_checking[m │ Optional. Default [38;2;80;250;123mtrue[m. Set to [38;2;80;250;123mfalse[m to add [38;2;80;250;123m-o StrictHostKeyChecking=no[m
+                        │ to [38;2;80;250;123mGIT_SSH_COMMAND[m, for ephemeral CI environments where host keys
+                        │ change frequently. Less secure: use it only when appropriate.
+
+  Notes:
+
+  • The host needs a [38;2;80;250;123m~/.ssh/config[m file (microCI checks it at startup); it is where Host
+  aliases like [38;2;80;250;123mHost gitolite[m (with [38;2;80;250;123mUser[m/[38;2;80;250;123mHostName[m/[38;2;80;250;123mIdentityFile[m) are defined.
+  • To fetch [38;2;80;250;123mssh://gitolite/...[m style URLs, [38;2;80;250;123mcopy_from[m alone is enough: the alias is
+  resolved from the injected [38;2;80;250;123m~/.ssh/config[m through [38;2;80;250;123mGIT_SSH_COMMAND[m, independently of
+  the user running [38;2;80;250;123mgit[m inside the container.
+
+  [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mConditional steps ([m[38;2;80;250;123;1mif[m[38;2;189;147;249;1m)[m
+
+  The [38;2;80;250;123mif:[m property evaluates at runtime: when the condition is false the step is
+  recorded as [38;2;255;184;108;1mskipped[m (same JSON status as [38;2;80;250;123mplugin.name: skip[m) and the pipeline
+  continues with the next step. [38;2;80;250;123mplugin.name: skip[m disables a step statically;
+  [38;2;80;250;123mif:[m guards it conditionally.
+
+  [38;2;80;250;123mif:[m accepts two styles:
+
+  1. [38;2;255;184;108;1mContext expressions[m — when the value contains [38;2;80;250;123menv.[m, [38;2;80;250;123mgit.[m, [38;2;80;250;123m==[m, [38;2;80;250;123m!=[m,
+  [38;2;80;250;123m&&[m, [38;2;80;250;123m||[m or starts with [38;2;80;250;123m![m, microCI translates it into a shell test:
+    • [38;2;80;250;123menv.NAME[m reads the environment variable [38;2;80;250;123mNAME[m
+    • [38;2;80;250;123mgit.branch[m, [38;2;80;250;123mgit.commitSha[m, [38;2;80;250;123mgit.origin[m, [38;2;80;250;123mgit.commitMsg[m
+    • [38;2;80;250;123m'single'[m / [38;2;80;250;123m"double"[m quoted literals, [38;2;80;250;123m==[m, [38;2;80;250;123m!=[m, [38;2;80;250;123m&&[m, [38;2;80;250;123m||[m, leading [38;2;80;250;123m![m
+    • parentheses are not supported; unbalanced quotes are rejected
+  2. [38;2;255;184;108;1mRaw shell[m — anything else is passed verbatim, so you write the full
+  shell condition yourself.
+
+    [38;5;212msteps[0m:
+      [38;5;61m# 1. Only in a specific branch[0m
+      - [38;5;212mname[0m: [38;5;228m"Publish docs on main only"[0m
+        [38;5;212mif[0m: git.branch == 'main'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: mkdocs-material
+
+      [38;5;61m# 2. Env var defined and matching an expected value[0m
+      - [38;5;212mname[0m: [38;5;228m"Deploy to production"[0m
+        [38;5;212mif[0m: env.DEPLOY_TARGET == 'production' && env.DEPLOY_TOKEN != ''
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: git-deploy
+
+      [38;5;61m# 3. Nightly/scheduled runs (the CI system sets the variable)[0m
+      - [38;5;212mname[0m: [38;5;228m"Nightly full build"[0m
+        [38;5;212mif[0m: env.NIGHTLY == 'true'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: golang
+
+      [38;5;61m# 4. Never publish a '[skip ci]' commit[0m
+      - [38;5;212mname[0m: [38;5;228m"Announce release"[0m
+        [38;5;212mif[0m: git.commitMsg != '[skip ci] announce'
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 5. Only on a specific hostname (dedicated build agent)[0m
+      - [38;5;212mname[0m: [38;5;228m"Flash device"[0m
+        [38;5;212mif[0m: [38;5;228m'[ "$(hostname)" = "build-agent-01" ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
+
+      [38;5;61m# 6. Only if a file exists[0m
+      - [38;5;212mname[0m: [38;5;228m"Package artifacts"[0m
+        [38;5;212mif[0m: [38;5;228m'[ -f dist/release.tar.zst ]'[0m
+        [38;5;212mplugin[0m:
+          [38;5;212mname[0m: bash
 
   [38;2;189;147;249;1m#### [m[38;2;189;147;249;1mWorkspace[m
 

@@ -77,6 +77,9 @@
     [38;5;117m---[0m
     [38;5;212mdocker[0m: [38;5;228m"debian:stable-slim"[0m    [38;5;61m# optional global default image for all steps[0m
     [38;5;212menvs[0m:                           [38;5;61m# optional global env vars (map)[0m
+    [38;5;212mregistry[0m:                       [38;5;61m# optional; rewrite entire docker image names[0m
+      [38;5;212mreplace[0m:
+        [38;5;212m"debian:stable-slim": [0m[38;5;228m"registry.example.com/mirror/debian:stable-slim"[0m
     [38;5;212msteps[0m:                          [38;5;61m# required; a list of steps[0m
       - [38;5;212mname[0m: [38;5;228m"Step title"[0m          [38;5;61m# required; unique-ish human label[0m
         [38;5;212mdescription[0m: [38;5;228m"..."[0m          [38;5;61m# optional[0m
@@ -114,16 +117,21 @@
   inside the step can authenticate over SSH (e.g. the [38;2;80;250;123mfetch[m plugin with [38;2;80;250;123mssh://[m URLs,
   or [38;2;80;250;123mbash[m steps that push through SSH).
 
-   Key       │ Description
-  ───────────┼────────────────────────────────────────────────────────────────────────────────────
-   [38;2;80;250;123mcopy_from[m │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it, [38;2;80;250;123mGIT_SSH_COMMAND[m uses the
-             │ injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F /.microCI_ssh/config[m), so Host aliases, users
-             │ and IPs resolve exactly as on the host.
-   [38;2;80;250;123mcopy_to[m   │ Optional. Copies the injected files to this container directory (e.g. [38;2;80;250;123m/root/.ssh[m).
-             │ Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must be the SSH directory of
-             │ the user running the command inside the container.
-   [38;2;80;250;123mformat[m    │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m. Default [38;2;80;250;123mid_rsa[m
-             │ (e.g. [38;2;80;250;123mid_ed25519[m).
+   Key                  │ Description
+  ──────────────────────┼─────────────────────────────────────────────────────────────────────────
+   [38;2;80;250;123mcopy_from[m            │ Host directory to inject (usually [38;2;80;250;123m${HOME}/.ssh[m). With it,
+                        │ [38;2;80;250;123mGIT_SSH_COMMAND[m uses the injected [38;2;80;250;123mconfig[m and [38;2;80;250;123mknown_hosts[m ([38;2;80;250;123m-F[m
+                        │ [38;2;80;250;123m/.microCI_ssh/config[m), so Host aliases, users and IPs resolve exactly
+                        │ as on the host.
+   [38;2;80;250;123mcopy_to[m              │ Optional. Copies the injected files to this container directory (e.g.
+                        │ [38;2;80;250;123m/root/.ssh[m). Use it when a tool ignores [38;2;80;250;123mGIT_SSH_COMMAND[m; the path must
+                        │ be the SSH directory of the user running the command inside the
+                        │ container.
+   [38;2;80;250;123mformat[m               │ Private key file name inside [38;2;80;250;123mcopy_from[m, used by [38;2;80;250;123mGIT_SSH_COMMAND[m.
+                        │ Default [38;2;80;250;123mid_rsa[m (e.g. [38;2;80;250;123mid_ed25519[m).
+   [38;2;80;250;123mstrict_host_checking[m │ Optional. Default [38;2;80;250;123mtrue[m. Set to [38;2;80;250;123mfalse[m to add [38;2;80;250;123m-o StrictHostKeyChecking=no[m
+                        │ to [38;2;80;250;123mGIT_SSH_COMMAND[m, for ephemeral CI environments where host keys
+                        │ change frequently. Less secure: use it only when appropriate.
 
   Notes:
 
