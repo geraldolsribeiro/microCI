@@ -101,7 +101,7 @@ auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string
   if (!overrideDefaultImage.empty()) {
     dockerImage = overrideDefaultImage;
     if (not isSkipPlugin and isAddToPullList) {
-      mMicroCI->AddDockerImage(overrideDefaultImage);
+      mMicroCI->AddDockerImage(mMicroCI->ReplaceDockerImage(overrideDefaultImage));
     }
   }
 
@@ -109,6 +109,9 @@ auto PluginStepParser::stepDockerImage(const YAML::Node &step, const std::string
   if (step["docker"]) {
     dockerImage = step["docker"].as<std::string>();
   }
+
+  // Top-level registry.replace: exact replacement of the whole image name (#97)
+  dockerImage = mMicroCI->ReplaceDockerImage(dockerImage);
 
   if (not isSkipPlugin and isAddToPullList) {
     mMicroCI->AddDockerImage(dockerImage);

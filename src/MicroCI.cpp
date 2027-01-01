@@ -342,6 +342,15 @@ void MicroCI::AddDockerImage(const std::string &image) { mDockerImages.insert(im
 // ----------------------------------------------------------------------
 //
 // ----------------------------------------------------------------------
+auto MicroCI::ReplaceDockerImage(const std::string &image) const -> std::string {
+  // Top-level registry.replace: exact whole-name substitution; unmatched names pass through unchanged.
+  const auto it = mRegistryReplace.find(image);
+  return it == mRegistryReplace.end() ? image : it->second;
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
 void MicroCI::LoadEnvironmentFromYamlFile(const std::string &fileName) {
   if (std::filesystem::exists(fileName)) {
     auto dotEnv = YAML::LoadFile(fileName);
@@ -459,6 +468,13 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
   // Imagem docker global (opcional)
   if (CI["docker"].IsScalar()) {
     mDefaultDockerImage = CI["docker"].as<std::string>();
+  }
+
+  // Top-level registry.replace: exact replacement of whole docker image names (#97)
+  if (CI["registry"].IsMap() and CI["registry"]["replace"].IsMap()) {
+    for (const auto &entry : CI["registry"]["replace"]) {
+      mRegistryReplace[entry.first.as<std::string>()] = entry.second.as<std::string>();
+    }
   }
 
   if (!mOnlyStep.empty()) {

@@ -1,0 +1,44 @@
+# Regression test for #97: the top-level registry.replace: map must replace
+# whole docker image names everywhere an image is resolved -- both in the
+# generated script (docker run) and in the docker pull list -- while leaving
+# unmatched image names untouched.
+
+registry:
+  replace:
+    "debian:stable-slim": "registry.example.invalid/mirror/debian:stable-slim"
+    "intmain/microci_cpp_compiler:latest": "registry.example.invalid/mirror/cpp_compiler:latest"
+
+steps:
+  # Global default image (built-in debian:stable-slim) is replaced.
+  - name: "Global default image is replaced"
+    plugin:
+      name: bash
+      bash: |
+        echo global
+
+  # Explicit step-level image is replaced.
+  - name: "Explicit docker image is replaced"
+    docker: "debian:stable-slim"
+    plugin:
+      name: bash
+      bash: |
+        echo explicit
+
+  # Plugin default image is replaced.
+  - name: "Plugin default image is replaced"
+    plugin:
+      name: cppcheck
+      include:
+        - "include"
+      source:
+        - "src"
+
+  # Unmatched image name passes through unchanged.
+  - name: "Unmatched image is not replaced"
+    docker: "alpine:3.19"
+    plugin:
+      name: bash
+      bash: |
+        echo unmatched
+
+# vim: spell spelllang=pt,en

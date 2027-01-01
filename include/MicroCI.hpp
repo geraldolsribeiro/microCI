@@ -31,6 +31,7 @@
 #define MICRO_CI_HPP
 
 #include <format>
+#include <map>
 #include <memory>
 #include <optional>
 #include <set>
@@ -104,6 +105,7 @@ class MicroCI {
   void SetIgnoreDockerImageCache(const bool ignoreDockerImageCache);
   void SetSkipPlugins(const std::set<std::string> &skipPlugins);
   void AddDockerImage(const std::string &image);
+  [[nodiscard]] auto ReplaceDockerImage(const std::string &image) const -> std::string;
 
   [[nodiscard]] auto DefaultDataTemplate() const -> json;
   auto DefaultDockerImage() const -> const std::string &;
@@ -129,6 +131,7 @@ class MicroCI {
   std::set<std::size_t> mOnlyStepNumbers;
   std::string mCurrentStepIf;
   std::string mDefaultDockerImage;
+  std::map<std::string, std::string> mRegistryReplace;
   std::string mDefaultWorkspace;
   std::stringstream mScript;
   bool mIsValid                = true;

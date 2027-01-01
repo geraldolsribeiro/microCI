@@ -9,6 +9,9 @@ to every plugin and are documented once in the shared snippet so each plugin pag
 ---
 docker: "debian:stable-slim"    # optional global default image for all steps
 envs:                           # optional global env vars (map)
+registry:                       # optional; rewrite entire docker image names
+  replace:
+    "debian:stable-slim": "registry.example.com/mirror/debian:stable-slim"
 steps:                          # required; a list of steps
   - name: "Step title"          # required; unique-ish human label
     description: "..."          # optional
