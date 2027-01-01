@@ -75,6 +75,9 @@ tagged release. Latest changes on top.
   image for the pre-run pull, and with `--number`/`--hash` the unselected
   steps are not parsed at all, producing neither dead code nor dead pulls
   (#96).
+- A step tagged with `only:` no longer becomes a no-op when it is selected
+  explicitly with `--number`/`--hash`: the `only:` gate now applies only to
+  normal full runs, so an explicit step selection overrides it (#84).
 
 ### Documentation
 
