@@ -508,8 +508,13 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
         // #79: -s/--skip-plugin temporarily skips the listed plugins: the
         // step becomes a no-op, exactly like an 'only:' skip, and its docker
         // image is not pulled.
-        const auto pluginName = step["plugin"]["name"].as<std::string>();
-        if (step["only"] or (!mSkipPlugins.empty() and mSkipPlugins.count(pluginName) > 0)) {
+        // #84: an explicit --number/--hash selection overrides the 'only:'
+        // gate: the user asked for this specific step, so it runs even when
+        // tagged 'only:'. Reaching this point with a non-empty
+        // mOnlyStepNumbers means the step passed the selection filter above.
+        const auto pluginName       = step["plugin"]["name"].as<std::string>();
+        const bool isOnlyGateActive = step["only"] and mOnlyStepNumbers.empty();
+        if (isOnlyGateActive or (!mSkipPlugins.empty() and mSkipPlugins.count(pluginName) > 0)) {
           SkipPluginStepParser skipPluginStepParser{this};
           skipPluginStepParser.Parse(step);
         } else {

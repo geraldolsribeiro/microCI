@@ -1,0 +1,19 @@
+steps:
+  # #84 regression: a step tagged with 'only:' is skipped during a normal
+  # full run, but it MUST run when the user selects it explicitly by number
+  # (-N) or by hash (-x). The 'only:' gate applies to normal runs only, not
+  # to explicit step selection.
+  - name: "Gated step selected by number"
+    only: "release"
+    plugin:
+      name: bash
+      bash: |
+        echo gated-step-body
+
+  - name: "Plain step"
+    plugin:
+      name: bash
+      bash: |
+        echo plain-step-body
+
+# vim: spell spelllang=pt,en
