@@ -32,6 +32,11 @@ tagged release. Latest changes on top.
 - Added the `-s/--skip-plugin a,b` option to temporarily skip execution of the
   listed plugins (comma-separated) without editing the pipeline; the listed
   plugins' steps become no-ops and their docker images are not pulled (#79).
+- Added the top-level `registry.replace` map to rewrite entire docker image
+  names by exact whole-name substitution. It applies to the step-level
+  `docker:` field, per-plugin default images and the global default image, so
+  both the generated script and the `docker pull` list use the replaced names;
+  useful for proxy/mirror registries and air-gapped environments (#97).
 
 ### Changed
 
