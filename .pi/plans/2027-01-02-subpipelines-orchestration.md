@@ -2,7 +2,7 @@
 title: "Sub-pipeline orchestration via top-level `subpipelines:` key"
 status: draft
 created: "2027-01-02T15:03:13.070Z"
-updated: "2027-01-02T16:31:53.126Z"
+updated: "2027-01-02T18:13:03.376Z"
 type: feature
 ---
 
@@ -114,7 +114,7 @@ followed by `main` and the standard usage footer.
 - Note: `mkdocs` is not installed locally, so the site build could not be run; the page is
   plain Markdown + a table + a blockquote, matching the style of `114_docker_registry.md`.
 
-## Phase 5 — Verification & ship — ▶ IN PROGRESS
+## Phase 5 — Verification & ship — ✅ DONE
 - [x] `make -C src` — up to date (binary already rebuilt in Phase 1/2; `bin/microCI` current).
 - [x] `make -C test` — **all suites green, zero failures**:
       `snapshot_create_script` pass=33 fail=0 skip=1 (new `subpipelines` PASS),
@@ -126,12 +126,16 @@ followed by `main` and the standard usage footer.
       caught), so the clean result is meaningful. The full `make -C src tidy` was not run
       end-to-end because `single_compilation_unit.cpp` concatenates every source (very slow);
       the changed code is verified clean.
-- [ ] Commit on the **dedicated feature branch** `feature/subpipelines-orchestration` (never
-      master), staging only this feature's files; keep pre-existing WIP
+- [x] Committed on `feature/subpipelines-orchestration` as `2b60276` — "Add sub-pipeline
+      orchestration via top-level subpipelines key" (11 files, +1023). Pre-existing WIP
       (`include/ConsoleBox.hpp`, `src/ConsoleBox.cpp`, `.pi/plans/2026-12-29-consolidated-roadmap.md`,
-      `sh/ssh_key_scan.sh`, `src/lua.md`) **out** of the commit.
-- [ ] Push and open a PR.
-- [ ] **Ask the user for confirmation before committing.**
+      `sh/ssh_key_scan.sh`, `src/lua.md`) deliberately left **out**; the pure-timing JUnit diff
+      (`test/snapshot_cmd_external/snapshot-cmd-external-junit.xml`) was discarded. `bin/microCI`
+      is gitignored (`.gitignore:4`, never committed) so it is not part of the change.
+- [x] Pushed the branch to `origin` (upstream set) and opened **PR #183** against `master`:
+      https://github.com/geraldolsribeiro/microCI/pull/183 — verified OPEN, base `master`,
+      head `feature/subpipelines-orchestration`, single commit, exactly the 11 feature files.
+- [x] User confirmed before committing (per repo convention).
 
 ## Out of scope / notes
 - No per-entry "continue on error" (parent always fails fast).
