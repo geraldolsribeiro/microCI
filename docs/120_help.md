@@ -13,7 +13,7 @@ microCI --help
                            ░░░█▀▀░▀▀▀░▀▀▀░░░
                            ░░░▀░░░░░░░░░░░░░
                            ░░░░░░░░░░░░░░░░░
-                             microCI 0.61.0
+                             microCI 0.62.0
 
 Options:
   -h,--help                Print this help

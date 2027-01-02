@@ -7,7 +7,7 @@
                            ░░░█▀▀░▀▀▀░▀▀▀░░░
                            ░░░▀░░░░░░░░░░░░░
                            ░░░░░░░░░░░░░░░░░
-                             microCI 0.59.1
+                             microCI 0.62.0
 
 Options:
   -h,--help                Print this help
@@ -16,6 +16,10 @@ Options:
   -T,--test-config         Configuration test
   -A,--activity-diagram    Generate activity diagram
   -a,--append-log          Append log
+  --ignore-cache           Force update of docker images, bypassing the pull cache
+  --latest                 Print the latest microCI release tag from GitHub
+  --log-level LEVEL        Set log level: trace, debug, info (default), warn, error, critical or off
+  -s,--skip-plugin a,b     Temporarily skip execution of the listed plugins (comma-separated)
   -O,--only name           Execute only a single step
   -l,--list                List steps
   -N,--number N[,N...]     Execute one or more numbered steps
@@ -45,6 +49,7 @@ Options:
   -n,--new git_deploy      Create a production deploy step
   -n,--new git_publish     Create a publish step
   -n,--new golang          Create a Golang build step
+  -n,--new nodejs          Create a Node.js build step
   -n,--new jfrog           Create a upload/download artifact step
   -n,--new mermaid         Create a diagram generation step
   -n,--new minio           Create a upload/download artifact step
@@ -53,6 +58,7 @@ Options:
   -n,--new pikchr          Create a diagram generation step
   -n,--new plantuml        Create a diagram generation step
   -n,--new raspberry_pico  Create a embedded software build step - Raspberry Pico
+  -n,--new sent            Create a presentation step
   -n,--new skip            Create a placeholder step
   -n,--new template        Create a template step
   -n,--new unsafe          Create a command line step in host

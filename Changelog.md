@@ -9,8 +9,18 @@ tagged release. Latest changes on top.
 
 ## [Unreleased]
 
+## [v0.62.0] - 2027-01-03
+
 ### Added
 
+- Added sub-pipeline orchestration: a top-level `subpipelines:` key lists
+  other directories that each carry their own `.microCI.yml`; `microCI | bash`
+  generates an orchestrator script that enters each sub-directory, runs
+  `microCI <params> | bash` there (binary resolved from `PATH`), appends the
+  child `.microCI.log` to the parent log and fails the parent as soon as any
+  sub-pipeline exits non-zero. `subpipelines:` is mutually exclusive with
+  `steps:`, sub-pipeline directories are validated at generation time and
+  nesting is supported (#183).
 - Added the `--ignore-cache` option to force updating Docker images, bypassing the pull cache.
 - Added install instructions to the cover page, pointing to the full install
   guide (#135).
@@ -1066,7 +1076,8 @@ tagged release. Latest changes on top.
 
 - Initial release; static compilation.
 
-[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.61.0...HEAD
+[Unreleased]: https://github.com/geraldolsribeiro/microCI/compare/v0.62.0...HEAD
+[v0.62.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.62.0
 [v0.61.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.61.0
 [v0.60.0]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.60.0
 [v0.59.1]: https://github.com/geraldolsribeiro/microCI/releases/tag/v0.59.1
