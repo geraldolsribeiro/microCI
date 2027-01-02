@@ -1,0 +1,8 @@
+# Minimal grandchild pipeline fixture for the nested subpipelines test.
+steps:
+  - name: "Grandchild step"
+    docker: "debian:stable-slim"
+    plugin:
+      name: bash
+      bash: |
+        echo "Hello from grandchild"

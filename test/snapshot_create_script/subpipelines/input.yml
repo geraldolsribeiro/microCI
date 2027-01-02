@@ -1,0 +1,13 @@
+#   # Sub-pipelines orchestration
+#
+#   A pipeline that only orchestrates other .microCI.yml files.
+#   The 'subpipelines' key is mutually exclusive with 'steps'.
+#
+#{{{
+subpipelines:
+  - dir: child_a
+  - dir: child_b
+    params: -O only_step
+  - dir: nested
+#}}}
+# vim: spell spelllang=pt,en

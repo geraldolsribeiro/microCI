@@ -30,6 +30,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdlib>
+#include <filesystem>
 #include <format>
 #include <iostream>
 #ifndef _WIN32
@@ -465,6 +466,23 @@ auto MicroCI::ReadConfig(const std::string &fileName) -> bool {
 
   initBash(CI);
 
+  // Sub-pipeline orchestration mode: a top-level 'subpipelines:' key replaces 'steps:'.
+  // The generated script enters each sub-directory (pushd), runs `microCI | bash`
+  // there (binary resolved from PATH) and returns (popd). The parent fails as soon
+  // as any sub-pipeline exits non-zero.
+  if (CI["subpipelines"]) {
+    if (CI["steps"]) {
+      errorConsoleBox({"The 'subpipelines' and 'steps' keys are mutually exclusive.",
+                       "",
+                       "Use 'subpipelines:' to orchestrate other .microCI.yml files,",
+                       "or 'steps:' to define the pipeline steps, but not both at once."});
+      invalidConfigurationDetected();
+      return false;
+    }
+    buildSubpipelinesScript(CI);
+    return mIsValid;
+  }
+
   // Imagem docker global (opcional)
   if (CI["docker"].IsScalar()) {
     mDefaultDockerImage = CI["docker"].as<std::string>();
@@ -739,6 +757,143 @@ void MicroCI::initBash(const YAML::Node &CI) {
   } else {
     mScript << "# Notification by Discord is not possible" << std::endl;
   }
+}
+
+// ----------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------
+void MicroCI::buildSubpipelinesScript(const YAML::Node &CI) {
+  const auto &subpipelines = CI["subpipelines"];
+
+  if (!subpipelines.IsSequence() or subpipelines.size() == 0) {
+    errorConsoleBox({"The 'subpipelines' key must be a non-empty list of sub-pipelines.",
+                     "",
+                     "Example:",
+                     "  subpipelines:",
+                     "    - dir: some/folder",
+                     "      params: -O my_only_step",
+                     "    - dir: another/folder"});
+    invalidConfigurationDetected();
+    return;
+  }
+
+  mScript << R"(
+# Execute sub-pipelines in the pipeline
+function main() {
+  date >> .microCI.log
+
+)";
+
+  for (const auto &entry : subpipelines) {
+    if (!entry["dir"] or !entry["dir"].IsScalar() or entry["dir"].as<std::string>().empty()) {
+      errorConsoleBox({"Every sub-pipeline entry requires a non-empty 'dir' property.",
+                       "",
+                       "Example:",
+                       "  subpipelines:",
+                       "    - dir: some/folder"});
+      invalidConfigurationDetected();
+      return;
+    }
+    const auto dir = entry["dir"].as<std::string>();
+
+    // 'params' is optional: a verbatim fragment of microCI CLI arguments
+    // (e.g. '-O my_only_step'). Trimmed of surrounding whitespace.
+    auto params = std::string{};
+    if (entry["params"]) {
+      if (!entry["params"].IsScalar()) {
+        errorConsoleBox({std::format("The 'params' property of the sub-pipeline '{}' must be a single-line string", dir)});
+        invalidConfigurationDetected();
+        return;
+      }
+      params = entry["params"].as<std::string>();
+      const auto firstNonBlank = params.find_first_not_of(" \t");
+      if (firstNonBlank == std::string::npos) {
+        params.clear();
+      } else {
+        const auto lastNonBlank = params.find_last_not_of(" \t");
+        params                  = params.substr(firstNonBlank, lastNonBlank - firstNonBlank + 1);
+      }
+    }
+
+    // Fail-fast validation: the directory must exist and carry its own .microCI.yml.
+    const auto dirPath = std::filesystem::path{dir};
+    if (!std::filesystem::exists(dirPath)) {
+      errorConsoleBox({std::format("The sub-pipeline directory '{}' was not found", dir)});
+      invalidConfigurationDetected();
+      return;
+    }
+    if (!std::filesystem::is_directory(dirPath)) {
+      errorConsoleBox({std::format("The sub-pipeline path '{}' is not a directory", dir)});
+      invalidConfigurationDetected();
+      return;
+    }
+    if (!std::filesystem::exists(dirPath / ".microCI.yml")) {
+      errorConsoleBox({std::format("The sub-pipeline directory '{}' does not contain a '.microCI.yml' file", dir)});
+      invalidConfigurationDetected();
+      return;
+    }
+
+    mScript << "  # ---- Sub-pipeline: " << dir << " ----" << std::endl;
+    // "Torn ticket stub" framing: the heavy top stub (with the U+2507 heavy
+    // triple-dash vertical, suggesting the box continues) opens the sub-pipeline,
+    // the heavy bottom stub closes it. Message lines are left-open (no right
+    // vertical, no padding). The border width matches the microCI banner (see
+    // sh/MicroCI.sh): 68 heavy horizontal characters between the corners.
+    const auto enterMsg = std::format(">>> Entering '{}'", dir);
+    const auto leftMsg = std::format("<<< Left '{}'", dir);
+    constexpr std::size_t kStubBarWidth = 68;  // microCI banner border width.
+    std::string bar;
+    bar.reserve(kStubBarWidth * 3);  // U+2501 is 3 bytes in UTF-8
+    for (std::size_t i = 0; i < kStubBarWidth; ++i) {
+      bar += "━";
+    }
+    const auto stubTop = std::format("┏{}┓", bar);
+    const auto stubBottom = std::format("┗{}┛", bar);
+    mScript << "  echo \"\"\n";
+    mScript << std::format("  echo \"{}\"\n", stubTop);
+    mScript << std::format("  echo \"┃ {}\"\n", enterMsg);
+    mScript << "  echo \"┇\"\n";
+    mScript << std::format("  pushd \"{}\" > /dev/null || {{ echo \"ERROR: cannot enter directory '{}'\" >&2; exit 1; }}\n", dir, dir);
+    if (params.empty()) {
+      mScript << "  microCI | bash\n";
+    } else {
+      mScript << std::format("  microCI {} | bash\n", params);
+    }
+    mScript << "  MICROCI_SUBPIPELINE_EXIT=$?\n";
+    mScript << "  popd > /dev/null || exit 1\n";
+    // Aggregate the sub-pipeline log into the top-level .microCI.log.
+    mScript << std::format("  if [ -f \"{}/.microCI.log\" ]; then\n", dir);
+    mScript << std::format("    {{ echo \"\"; echo \"========== Sub-pipeline log: {} ==========\"; cat \"{}/.microCI.log\"; }} >> .microCI.log\n", dir, dir);
+    mScript << "  fi\n";
+    mScript << "  if [ \"${MICROCI_SUBPIPELINE_EXIT}\" -ne 0 ]; then\n";
+    mScript << std::format("    echo \"ERROR: sub-pipeline '{}' failed with exit code ${{MICROCI_SUBPIPELINE_EXIT}}\" >&2\n", dir);
+    mScript << "    date >> .microCI.log\n";
+    mScript << "    exit \"${MICROCI_SUBPIPELINE_EXIT}\"\n";
+    mScript << "  fi\n";
+    mScript << "  echo \"┇\"\n";
+    mScript << std::format("  echo \"┃ {}\"\n", leftMsg);
+    mScript << std::format("  echo \"{}\"\n", stubBottom);
+    mScript << "  echo \"\"\n";
+    mScript << "\n";
+  }
+
+  mScript << R"(
+  date >> .microCI.log
+}
+
+# Entry point
+main
+
+# Usage
+# -----
+#
+# To execute this workflow inside a terminal use the following command:
+# microCI | bash
+#
+# To save the workflow as a bash script just redirect the output to a file:
+# microCI > build.sh
+
+)";
 }
 
 }  // namespace microci
