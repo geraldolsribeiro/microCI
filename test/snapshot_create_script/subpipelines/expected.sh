@@ -408,7 +408,10 @@ function main() {
   date >> .microCI.log
 
   # ---- Sub-pipeline: child_a ----
-  echo ">>> Entering sub-pipeline 'child_a'"
+  echo ""
+  echo "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
+  echo "┃ >>> Entering 'child_a'"
+  echo "┇"
   pushd "child_a" > /dev/null || {
     echo "ERROR: cannot enter directory 'child_a'" >&2
     exit 1
@@ -428,10 +431,16 @@ function main() {
     date >> .microCI.log
     exit "${MICROCI_SUBPIPELINE_EXIT}"
   fi
-  echo ">>> Left sub-pipeline 'child_a'"
+  echo "┇"
+  echo "┃ <<< Left 'child_a'"
+  echo "┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+  echo ""
 
   # ---- Sub-pipeline: child_b ----
-  echo ">>> Entering sub-pipeline 'child_b'"
+  echo ""
+  echo "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
+  echo "┃ >>> Entering 'child_b'"
+  echo "┇"
   pushd "child_b" > /dev/null || {
     echo "ERROR: cannot enter directory 'child_b'" >&2
     exit 1
@@ -451,10 +460,16 @@ function main() {
     date >> .microCI.log
     exit "${MICROCI_SUBPIPELINE_EXIT}"
   fi
-  echo ">>> Left sub-pipeline 'child_b'"
+  echo "┇"
+  echo "┃ <<< Left 'child_b'"
+  echo "┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+  echo ""
 
   # ---- Sub-pipeline: nested ----
-  echo ">>> Entering sub-pipeline 'nested'"
+  echo ""
+  echo "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓"
+  echo "┃ >>> Entering 'nested'"
+  echo "┇"
   pushd "nested" > /dev/null || {
     echo "ERROR: cannot enter directory 'nested'" >&2
     exit 1
@@ -474,7 +489,10 @@ function main() {
     date >> .microCI.log
     exit "${MICROCI_SUBPIPELINE_EXIT}"
   fi
-  echo ">>> Left sub-pipeline 'nested'"
+  echo "┇"
+  echo "┃ <<< Left 'nested'"
+  echo "┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+  echo ""
 
   date >> .microCI.log
 }

@@ -56,7 +56,9 @@ inserted into the generated `microCI <params> | bash` call for that entry.
 
 For each entry, the generated script:
 
-1. Prints a marker line, e.g. `>>> Entering sub-pipeline 'lib'`.
+1. Prints an "opening stub" banner: a heavy top border, the line
+   `┃ >>> Entering 'lib'`, and a `┇` continuation marker, surrounded by blank
+   lines. The border width matches the microCI banner.
 2. `pushd`s into the sub-pipeline directory.
 3. Runs `microCI <params> | bash` there, where `microCI` is resolved from the
    **`PATH`** of the machine executing the script.
@@ -64,8 +66,9 @@ For each entry, the generated script:
 5. Appends the sub-pipeline's `.microCI.log` to the parent's `.microCI.log`
    (see [Log aggregation](#log-aggregation)).
 6. If the sub-pipeline exited non-zero, prints an error and **fails the parent
-   with that same exit code**. Otherwise it prints `>>> Left sub-pipeline 'lib'`
-   and continues to the next entry.
+   with that same exit code**. Otherwise it prints a "closing stub" banner
+   (`┇`, `┃ <<< Left 'lib'`, heavy bottom border) and continues to the next
+   entry.
 
 Because each sub-pipeline is a full microCI run, it gets its own `.microCI.log`,
 its own banner, and its own generated script — exactly as if you had run it

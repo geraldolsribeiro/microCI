@@ -834,7 +834,25 @@ function main() {
     }
 
     mScript << "  # ---- Sub-pipeline: " << dir << " ----" << std::endl;
-    mScript << std::format("  echo \">>> Entering sub-pipeline '{}'\"\n", dir);
+    // "Torn ticket stub" framing: the heavy top stub (with the U+2507 heavy
+    // triple-dash vertical, suggesting the box continues) opens the sub-pipeline,
+    // the heavy bottom stub closes it. Message lines are left-open (no right
+    // vertical, no padding). The border width matches the microCI banner (see
+    // sh/MicroCI.sh): 68 heavy horizontal characters between the corners.
+    const auto enterMsg = std::format(">>> Entering '{}'", dir);
+    const auto leftMsg = std::format("<<< Left '{}'", dir);
+    constexpr std::size_t kStubBarWidth = 68;  // microCI banner border width.
+    std::string bar;
+    bar.reserve(kStubBarWidth * 3);  // U+2501 is 3 bytes in UTF-8
+    for (std::size_t i = 0; i < kStubBarWidth; ++i) {
+      bar += "━";
+    }
+    const auto stubTop = std::format("┏{}┓", bar);
+    const auto stubBottom = std::format("┗{}┛", bar);
+    mScript << "  echo \"\"\n";
+    mScript << std::format("  echo \"{}\"\n", stubTop);
+    mScript << std::format("  echo \"┃ {}\"\n", enterMsg);
+    mScript << "  echo \"┇\"\n";
     mScript << std::format("  pushd \"{}\" > /dev/null || {{ echo \"ERROR: cannot enter directory '{}'\" >&2; exit 1; }}\n", dir, dir);
     if (params.empty()) {
       mScript << "  microCI | bash\n";
@@ -852,7 +870,10 @@ function main() {
     mScript << "    date >> .microCI.log\n";
     mScript << "    exit \"${MICROCI_SUBPIPELINE_EXIT}\"\n";
     mScript << "  fi\n";
-    mScript << std::format("  echo \">>> Left sub-pipeline '{}'\"\n", dir);
+    mScript << "  echo \"┇\"\n";
+    mScript << std::format("  echo \"┃ {}\"\n", leftMsg);
+    mScript << std::format("  echo \"{}\"\n", stubBottom);
+    mScript << "  echo \"\"\n";
     mScript << "\n";
   }
 
