@@ -119,6 +119,7 @@ class MicroCI {
  private:
   void initBash(const YAML::Node &CI);
   void parsePluginStep(const YAML::Node &step);
+  void buildSubpipelinesScript(const YAML::Node &CI);
   void invalidConfigurationDetected();
   void LoadEnvironmentFromYamlFile(const std::string &fileName);
   void LoadEnvironmentFromEnvFile(const std::string &fileName);

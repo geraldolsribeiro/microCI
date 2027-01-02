@@ -1,0 +1,4 @@
+# Nested sub-pipeline fixture: this directory is itself an orchestrator.
+# Proves that a sub-pipeline may declare its own 'subpipelines' (recursion).
+subpipelines:
+  - dir: grandchild

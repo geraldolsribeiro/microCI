@@ -1,0 +1,8 @@
+# Minimal child pipeline fixture for the subpipelines snapshot test.
+steps:
+  - name: "Child B step"
+    docker: "debian:stable-slim"
+    plugin:
+      name: bash
+      bash: |
+        echo "Hello from child B"
